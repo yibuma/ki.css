@@ -19,15 +19,12 @@ The name is short for Keep It Clean, Simple, Small. Without the dot it is `kicss
 
 ```sh
 bun add github:yibuma/ki.css#v0.1.0
+cp -r node_modules/ki.css/{ki.css,fonts} public/
 ```
 
-If your tool bundles CSS, import it there:
+Link it as it is, and copy it again after an update. Do not let Bun bundle it: all six fonts would go into the stylesheet, and the page would stay empty until 600 KB are there.
 
-```css
-@import "ki.css";
-```
-
-If not, download it [from GitHub](https://github.com/yibuma/ki.css/tags), and copy `dist/` and `fonts/` into your site, side by side.
+Or download it [from GitHub](https://github.com/yibuma/ki.css/tags), and copy `ki.css` and `fonts/` into your site, side by side.
 
 ## Use it
 
@@ -41,7 +38,7 @@ This is a whole page:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>My site</title>
-  <link rel="stylesheet" href="dist/ki.css">
+  <link rel="stylesheet" href="ki.css">
 </head>
 <body>
   <main>
@@ -79,7 +76,7 @@ bun run dev   # serves the docs at http://localhost:4173, and builds again after
 bun test      # links, translations, Reference, the line grid, phone width, and what opens
 ```
 
-- `src/` is the source. Both commands join it into `dist/ki.css`, which is committed because people install straight from GitHub.
+- `src/` is the source. Both commands join it into `ki.css`, which is committed because people install straight from GitHub.
 - `docs/` has the text of each page, and `scripts/build.ts` puts the rest around it. `<!-- example: name -->` shows an example from `examples/`, with its code.
 - `docs/de/` and so on are translations, line by line. `<!-- as in English -->` stands for the next block of code, or the next demo, of the English page. A new post can be in English first.
 

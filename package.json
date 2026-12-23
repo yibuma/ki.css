@@ -5,15 +5,14 @@
   "description": "A small stylesheet for blogs, docs and homepages, set in one monospace font. No JavaScript.",
   "license": "MIT",
   "type": "module",
-  "style": "dist/ki.css",
+  "style": "ki.css",
   "exports": {
-    ".": "./dist/ki.css",
-    "./dist/*": "./dist/*",
+    ".": "./ki.css",
     "./fonts/*": "./fonts/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist",
+    "ki.css",
     "fonts"
   ],
   "scripts": {

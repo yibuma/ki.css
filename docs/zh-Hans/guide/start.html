@@ -9,12 +9,12 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>如果你的工具会打包 CSS，就在 CSS 里导入它。不会的话，见“文件”。</p>
+    <p>直接引入它，更新后再复制一次。不要让 Bun 打包它：六个字体会全部写进样式表，600 KB 加载完之前，页面一直是空白的。</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">文件</label>
   <div>
-    <p><a href="https://github.com/yibuma/ki.css/tags">从 GitHub</a> 下载，把 <code>dist/</code> 和 <code>fonts/</code> 复制到你的网站里，并排放在一起。</p>
+    <p><a href="https://github.com/yibuma/ki.css/tags">从 GitHub</a> 下载，把 <code>ki.css</code> 和 <code>fonts/</code> 复制到你的网站里，并排放在一起。</p>
     <!-- as in English -->
   </div>
 </div>
@@ -33,16 +33,17 @@
 </ul>
 <ol>
   <li>按 <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>（Mac 上是 <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>），保存类型选“仅 HTML”。在 Safari 里它叫“页面源码”。</li>
-  <li>在 <code>head</code> 里，让链接指向你自己的 <code>dist</code> 和 <code>fonts</code>。去掉 <code>site.css</code>：它只用来画我们示例的边框。</li>
+  <li>在 <code>head</code> 里，让链接指向你自己的 <code>ki.css</code> 和 <code>fonts</code>。去掉 <code>site.css</code>：它只用来画我们示例的边框。</li>
   <li>把我们的文字换成你的。Markdown 工具可以代劳：把这个页面当作它的模板。</li>
 </ol>
 
 <h2 id="fonts">提前加载字体</h2>
-<p>没有这几行，第一次访问时可能会先闪过另一种字体。把它们放在样式表前面。</p>
+<p>没有这几行，第一次访问时可能会先闪过另一种字体。把它们放在样式表后面：样式表很小，应该先到。</p>
 <!-- as in English -->
 <ul>
   <li>每个 <code>href</code> 指向的文件，必须和样式表用的是同一个。</li>
-  <li>访客只会加载三个文件里的两个：深色页面用的字重更细。</li>
+  <li>访客只会加载三个文件里的两个：深色页面用的字重更细。如果 <code>html</code> 上有 <code>data-theme</code>，就只留下这个主题和粗体的两行，并去掉 <code>media</code>。</li>
+  <li>有斜体文字时，会再加载一个 107 KB 的文件。</li>
 </ul>
 
 <h2 id="language">设置语言</h2>
@@ -56,9 +57,11 @@
 <h2 id="wrong">样子不对时</h2>
 <dl>
   <dt>字体不对</dt>
-  <dd>样式表会在 <code>dist/</code> 旁边找 <code>fonts/</code>。这两个文件夹要放在一起。</dd>
+  <dd>样式表会在自己旁边找 <code>fonts/</code>，两者要放在一起。不经过服务器、直接从磁盘打开的页面，可能加载不了字体。</dd>
   <dt>手机上字很小</dt>
   <dd><code>head</code> 里少了 <code>viewport</code> 那一行。</dd>
+  <dt>在 iPhone 上点输入框，页面会放大</dt>
+  <dd>文字小于 16px 时就会这样。加上 <code>input, select, textarea { font-size: 1rem }</code>。</dd>
   <dt>深色页面打开时闪白</dt>
   <dd><code>head</code> 里少了 <code>color-scheme</code> 那一行。</dd>
   <dt>页头没有排成一行</dt>

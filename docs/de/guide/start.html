@@ -9,12 +9,12 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>Wenn dein Tool CSS bündelt, importiere ki.css dort. Wenn nicht, siehe „Dateien“.</p>
+    <p>Binde es direkt ein und kopiere es nach jedem Update neu. Lass es nicht von Bun bündeln: Sonst landen alle sechs Schriften im Stylesheet, und die Seite bleibt leer, bis 600&nbsp;KB geladen sind.</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Dateien</label>
   <div>
-    <p>Lade es <a href="https://github.com/yibuma/ki.css/tags">von GitHub</a> herunter und kopiere <code>dist/</code> und <code>fonts/</code> nebeneinander in deine Website.</p>
+    <p>Lade es <a href="https://github.com/yibuma/ki.css/tags">von GitHub</a> herunter und kopiere <code>ki.css</code> und <code>fonts/</code> nebeneinander in deine Website.</p>
     <!-- as in English -->
   </div>
 </div>
@@ -33,16 +33,17 @@
 </ul>
 <ol>
   <li>Drücke <kbd><kbd>Strg</kbd>+<kbd>S</kbd></kbd>, am Mac <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>, und speichere die Seite als „Webseite, nur HTML“. In Safari heißt das „Quelltext der Seite“.</li>
-  <li>Lass die Links im <code>head</code> auf deine Ordner <code>dist</code> und <code>fonts</code> zeigen. Entferne <code>site.css</code>: Die Datei zeichnet nur die Rahmen um unsere Beispiele.</li>
+  <li>Lass die Links im <code>head</code> auf deine <code>ki.css</code> und deinen Ordner <code>fonts</code> zeigen. Entferne <code>site.css</code>: Die Datei zeichnet nur die Rahmen um unsere Beispiele.</li>
   <li>Setze deinen Text dort ein, wo unserer steht. Ein Markdown-Tool kann dir das abnehmen: Die Seite wird zu seiner Vorlage.</li>
 </ol>
 
 <h2 id="fonts">Schriften früh laden</h2>
-<p>Diese Zeilen gehören vor das Stylesheet. Ohne sie ist beim ersten Besuch womöglich kurz eine andere Schrift zu sehen.</p>
+<p>Ohne diese Zeilen ist beim ersten Besuch womöglich kurz eine andere Schrift zu sehen. Sie gehören hinter das Stylesheet: Es ist klein und soll zuerst ankommen.</p>
 <!-- as in English -->
 <ul>
   <li>Jedes <code>href</code> muss zu der Datei führen, die auch das Stylesheet lädt.</li>
-  <li>Der Browser lädt nur zwei der drei Dateien: Dunkle Seiten nutzen einen leichteren Schnitt.</li>
+  <li>Der Browser lädt nur zwei der drei Dateien: Dunkle Seiten nutzen einen leichteren Schnitt. Hat <code>html</code> ein <code>data-theme</code>, behalte nur die Zeile für dieses Theme und die für fetten Text, ohne <code>media</code>.</li>
+  <li>Kursiver Text lädt eine weitere Datei mit 107&nbsp;KB.</li>
 </ul>
 
 <h2 id="language">Sprache festlegen</h2>
@@ -56,9 +57,11 @@
 <h2 id="wrong">Wenn etwas falsch aussieht</h2>
 <dl>
   <dt>Es erscheint eine andere Schrift</dt>
-  <dd>Das Stylesheet sucht <code>fonts/</code> neben <code>dist/</code>. Lass beide Ordner nebeneinander.</dd>
+  <dd>Das Stylesheet sucht <code>fonts/</code> neben sich. Lass beide nebeneinander. Eine Seite, die ohne Server direkt von der Festplatte geöffnet ist, lädt sie womöglich nicht.</dd>
   <dt>Der Text ist auf dem Handy winzig</dt>
   <dd>Im <code>head</code> fehlt die Zeile mit <code>viewport</code>.</dd>
+  <dt>Ein iPhone vergrößert die Seite, wenn du ein Feld antippst</dt>
+  <dd>Das passiert, wenn der Text kleiner als 16px ist. Ergänze <code>input, select, textarea { font-size: 1rem }</code>.</dd>
   <dt>Eine dunkle Seite blitzt weiß auf</dt>
   <dd>Im <code>head</code> fehlt die Zeile mit <code>color-scheme</code>.</dd>
   <dt>Der Header steht nicht in einer Zeile</dt>

@@ -60,7 +60,7 @@ test("a translation has the tags, links and code of the English page, line by li
 });
 
 test("Reference has every class, attribute and token, with its value", () => {
-  const css = readFileSync("dist/ki.css", "utf8");
+  const css = readFileSync("ki.css", "utf8");
   const page = read("/guide/reference.html");
   const names = (text: string, pattern: RegExp) => [...new Set([...text.matchAll(pattern)].map(([, name]) => name))].sort();
 

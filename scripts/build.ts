@@ -1,4 +1,4 @@
-// Builds the stylesheet into dist/, then the docs site, with the stylesheet and its fonts, into _site/.
+// Builds the stylesheet, ki.css, then the docs site, with the stylesheet and its fonts, into _site/.
 import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 // ---- The stylesheet: src/index.css with the files it imports, without comments ----
@@ -8,13 +8,13 @@ const css = readFileSync("src/index.css", "utf8")
   .replace(/\/\*[^]*?\*\//g, "")
   .replace(/\n\s*\n/g, "\n")
   .trimStart();
-writeFileSync("dist/ki.css", css);
+writeFileSync("ki.css", css);
 
 // ---- The docs site: a file in docs/ has the title and the description of its page, an empty line, and what goes into main ----
 
 rmSync("_site", { recursive: true, force: true });
 cpSync("docs", "_site", { recursive: true });
-for (const dir of ["dist", "fonts"]) cpSync(dir, `_site/${dir}`, { recursive: true });
+for (const name of ["ki.css", "fonts"]) cpSync(name, `_site/${name}`, { recursive: true });
 
 // The languages of the docs, and their words for what is around the text. In tabs, $ is the heading above them.
 // English pages are in docs/ itself, the others in a folder for each language: docs/de/guide/start.html is docs/guide/start.html in German.
@@ -117,11 +117,11 @@ for (const file of files) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   ${indent(head, 2)}
+  <link rel="stylesheet" href="${root}ki.css">${main.includes("docs-demo") ? `
+  <link rel="stylesheet" href="${root}assets/site.css">` : ""}
   <link rel="preload" href="${root}fonts/ioskeley-mono/IoskeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: light)">
   <link rel="preload" href="${root}fonts/ioskeley-mono/IoskeleyMono-SemiLight.woff2" as="font" type="font/woff2" crossorigin media="(prefers-color-scheme: dark)">
   <link rel="preload" href="${root}fonts/ioskeley-mono/IoskeleyMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="${root}dist/ki.css">${main.includes("docs-demo") ? `
-  <link rel="stylesheet" href="${root}assets/site.css">` : ""}
 </head>
 <body>
   <header>${inGuide ? `

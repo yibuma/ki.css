@@ -9,12 +9,12 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>Si tu herramienta empaqueta el CSS, importa ki.css en tu hoja de estilos. Si no, ve a la pestaña “Archivos”.</p>
+    <p>Enlázalo tal cual y vuelve a copiarlo después de cada actualización. No dejes que Bun lo empaquete: las seis fuentes acabarían dentro de la hoja de estilos y la página seguiría en blanco hasta recibir 600 KB.</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Archivos</label>
   <div>
-    <p>Descárgalo <a href="https://github.com/yibuma/ki.css/tags">de GitHub</a> y copia las carpetas <code>dist/</code> y <code>fonts/</code> a tu sitio, una al lado de la otra.</p>
+    <p>Descárgalo <a href="https://github.com/yibuma/ki.css/tags">de GitHub</a> y copia <code>ki.css</code> y la carpeta <code>fonts/</code> a tu sitio, uno al lado de la otra.</p>
     <!-- as in English -->
   </div>
 </div>
@@ -33,16 +33,17 @@
 </ul>
 <ol>
   <li>Pulsa <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>, o <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd> en Mac, y guarda la página como “Página web (solo HTML)”. Safari lo llama “Código fuente de la página”.</li>
-  <li>En <code>head</code>, haz que los enlaces apunten a tus carpetas <code>dist</code> y <code>fonts</code>. Quita <code>site.css</code>: solo dibuja los marcos de nuestros ejemplos.</li>
+  <li>En <code>head</code>, haz que los enlaces apunten a tu <code>ki.css</code> y a tu carpeta <code>fonts</code>. Quita <code>site.css</code>: solo dibuja los marcos de nuestros ejemplos.</li>
   <li>Pon tu texto en lugar del nuestro. Una herramienta de Markdown puede hacerlo por ti, con la página como plantilla.</li>
 </ol>
 
 <h2 id="fonts">Precarga las fuentes</h2>
-<p>Sin estas líneas, en la primera visita puede verse otra fuente por un momento. Ponlas antes de la hoja de estilos.</p>
+<p>Sin estas líneas, en la primera visita puede verse otra fuente por un momento. Ponlas después de la hoja de estilos: es pequeña y debe llegar primero.</p>
 <!-- as in English -->
 <ul>
   <li>Cada <code>href</code> debe apuntar al mismo archivo que usa la hoja de estilos.</li>
-  <li>Cada visitante carga dos de los tres archivos: las páginas oscuras usan un grosor más fino.</li>
+  <li>Cada visitante carga dos de los tres archivos: las páginas oscuras usan un grosor más fino. Si <code>html</code> tiene <code>data-theme</code>, deja solo la línea de ese tema y la de la negrita, sin <code>media</code>.</li>
+  <li>El texto en cursiva carga un archivo más, de 107 KB.</li>
 </ul>
 
 <h2 id="language">Indica el idioma</h2>
@@ -56,9 +57,11 @@
 <h2 id="wrong">Si algo se ve mal</h2>
 <dl>
   <dt>La fuente es otra</dt>
-  <dd>La hoja de estilos busca <code>fonts/</code> junto a <code>dist/</code>. Deja las dos carpetas una al lado de la otra.</dd>
+  <dd>La hoja de estilos busca <code>fonts/</code> a su lado. No las separes. Una página abierta desde el disco, sin servidor, puede no cargar las fuentes.</dd>
   <dt>El texto se ve diminuto en un teléfono</dt>
   <dd>Falta la línea <code>viewport</code> en <code>head</code>.</dd>
+  <dt>Un iPhone amplía la página al tocar un campo</dt>
+  <dd>Lo hace cuando el texto mide menos de 16px. Añade <code>input, select, textarea { font-size: 1rem }</code>.</dd>
   <dt>Al abrir una página oscura, se ve un destello blanco</dt>
   <dd>Falta la línea <code>color-scheme</code> en <code>head</code>.</dd>
   <dt>La cabecera no queda en una sola línea</dt>

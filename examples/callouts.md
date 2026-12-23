@@ -6,11 +6,10 @@
 > laptop.
 
 > [!IMPORTANT]
-> Keep `dist` and `fonts` side by side.
+> Keep `ki.css` and `fonts` side by side.
 
 > [!WARNING]
 > Without `lang`, Chinese may be shown in a Japanese font.
 
 > [!CAUTION]
-> Do not change the files in `dist`. The next version
-> replaces them.
+> Do not change `ki.css`. The next version replaces it.

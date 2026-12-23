@@ -8,14 +8,15 @@
 <div class="kicss-tabs" role="group" aria-label="Get it from">
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
-    <pre data-language="sh" tabindex="0"><code>bun add github:yibuma/ki.css#v0.1.0</code></pre>
-    <p>If your tool bundles CSS, import it there. If not, see Files.</p>
-    <pre data-language="css" tabindex="0"><code>@import "ki.css";</code></pre>
+    <pre data-language="sh" tabindex="0"><code>bun add github:yibuma/ki.css#v0.1.0
+cp -r node_modules/ki.css/{ki.css,fonts} public/</code></pre>
+    <p>Link it as it is, and copy it again after an update. Do not let Bun bundle it: all six fonts would go into the stylesheet, and the page would stay empty until 600 KB are there.</p>
+    <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet" href="ki.css"&gt;</code></pre>
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Files</label>
   <div>
-    <p>Download it <a href="https://github.com/yibuma/ki.css/tags">from GitHub</a>, and copy <code>dist/</code> and <code>fonts/</code> into your site, side by side.</p>
-    <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet" href="dist/ki.css"&gt;</code></pre>
+    <p>Download it <a href="https://github.com/yibuma/ki.css/tags">from GitHub</a>, and copy <code>ki.css</code> and <code>fonts/</code> into your site, side by side.</p>
+    <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet" href="ki.css"&gt;</code></pre>
   </div>
 </div>
 
@@ -28,7 +29,7 @@
     content="width=device-width, initial-scale=1"&gt;
   &lt;meta name="color-scheme" content="light dark"&gt;
   &lt;title&gt;My site&lt;/title&gt;
-  &lt;link rel="stylesheet" href="dist/ki.css"&gt;
+  &lt;link rel="stylesheet" href="ki.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;main&gt;
@@ -49,12 +50,12 @@
 </ul>
 <ol>
   <li>Press <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>, on a Mac <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>, and save the page as HTML only. Safari calls it Page Source.</li>
-  <li>In <code>head</code>, let the links lead to your <code>dist</code> and <code>fonts</code>. Take out <code>site.css</code>: it only draws the frames around our examples.</li>
+  <li>In <code>head</code>, let the links lead to your <code>ki.css</code> and <code>fonts</code>. Take out <code>site.css</code>: it only draws the frames around our examples.</li>
   <li>Put your text where ours is. A Markdown tool can do that for you: the page becomes its layout.</li>
 </ol>
 
 <h2 id="fonts">Load the fonts early</h2>
-<p>Without these lines, a first visit may show another font for a moment. Put them before the stylesheet.</p>
+<p>Without these lines, a first visit may show another font for a moment. Put them after the stylesheet: it is small and should come first.</p>
 <pre data-language="html" tabindex="0"><code>&lt;link rel="preload"
   href="fonts/ioskeley-mono/IoskeleyMono-Regular.woff2"
   as="font" type="font/woff2" crossorigin
@@ -68,7 +69,8 @@
   as="font" type="font/woff2" crossorigin&gt;</code></pre>
 <ul>
   <li>Each <code>href</code> must lead to the same file as the stylesheet does.</li>
-  <li>A visitor loads two of the three: dark pages use a lighter weight.</li>
+  <li>A visitor loads two of the three: dark pages use a lighter weight. If <code>html</code> has <code>data-theme</code>, keep only the line for that theme and the one for bold, without <code>media</code>.</li>
+  <li>Text in italics loads one more file, of 107 KB.</li>
 </ul>
 
 <h2 id="language">Set the language</h2>
@@ -82,9 +84,11 @@
 <h2 id="wrong">When it looks wrong</h2>
 <dl>
   <dt>The font is another one</dt>
-  <dd>The stylesheet looks for <code>fonts/</code> next to <code>dist/</code>. Keep them side by side.</dd>
+  <dd>The stylesheet looks for <code>fonts/</code> next to it. Keep them side by side. A page opened from the disk, without a server, may not load them.</dd>
   <dt>The text is tiny on a phone</dt>
   <dd>The <code>viewport</code> line is missing in <code>head</code>.</dd>
+  <dt>An iPhone zooms in when you tap a field</dt>
+  <dd>It does so when the text is smaller than 16px. Add <code>input, select, textarea { font-size: 1rem }</code>.</dd>
   <dt>A dark page flashes white</dt>
   <dd>The <code>color-scheme</code> line is missing in <code>head</code>.</dd>
   <dt>The header is not in one line</dt>

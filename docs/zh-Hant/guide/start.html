@@ -9,12 +9,12 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>如果你的工具會打包 CSS，就在 CSS 裡匯入。不會的話，請看「檔案」。</p>
+    <p>直接載入它，更新後再複製一次。不要讓 Bun 打包它：六個字型會全部寫進樣式表，600 KB 載入完之前，頁面會一直空白。</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">檔案</label>
   <div>
-    <p><a href="https://github.com/yibuma/ki.css/tags">從 GitHub</a> 下載，把 <code>dist/</code> 和 <code>fonts/</code> 複製到你的網站，放在同一層。</p>
+    <p><a href="https://github.com/yibuma/ki.css/tags">從 GitHub</a> 下載，把 <code>ki.css</code> 和 <code>fonts/</code> 複製到你的網站，放在同一層。</p>
     <!-- as in English -->
   </div>
 </div>
@@ -33,16 +33,17 @@
 </ul>
 <ol>
   <li>按 <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>（Mac 上是 <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>）儲存網頁，存檔類型選「僅限網頁的 HTML 部分」。Safari 稱它為「網頁原始檔」。</li>
-  <li>在 <code>head</code> 裡，把連結改成指向你的 <code>dist</code> 和 <code>fonts</code>。拿掉 <code>site.css</code>：它只負責畫出範例的外框。</li>
+  <li>在 <code>head</code> 裡，把連結改成指向你的 <code>ki.css</code> 和 <code>fonts</code>。拿掉 <code>site.css</code>：它只負責畫出範例的外框。</li>
   <li>把我們的文字換成你的。Markdown 工具可以代勞：把這一頁當成它的版型就好。</li>
 </ol>
 
 <h2 id="fonts">提早載入字型</h2>
-<p>少了這幾行，第一次造訪時可能會閃過別的字型。請把它們放在樣式表前面。</p>
+<p>少了這幾行，第一次造訪時可能會閃過別的字型。請把它們放在樣式表後面：樣式表很小，應該先到。</p>
 <!-- as in English -->
 <ul>
   <li>每個 <code>href</code> 指向的檔案，都必須和樣式表用的相同。</li>
-  <li>訪客只會載入三個檔案中的兩個：深色頁面用的字重比較細。</li>
+  <li>訪客只會載入三個檔案中的兩個：深色頁面用的字重比較細。如果 <code>html</code> 上有 <code>data-theme</code>，就只留下這個主題和粗體的兩行，並拿掉 <code>media</code>。</li>
+  <li>有斜體文字時，會再載入一個 107 KB 的檔案。</li>
 </ul>
 
 <h2 id="language">設定語言</h2>
@@ -56,9 +57,11 @@
 <h2 id="wrong">看起來不對勁時</h2>
 <dl>
   <dt>字型不對</dt>
-  <dd>樣式表會在 <code>dist/</code> 旁邊尋找 <code>fonts/</code>。這兩個資料夾要放在同一層。</dd>
+  <dd>樣式表會在自己旁邊尋找 <code>fonts/</code>，兩者要放在同一層。不經過伺服器、直接從磁碟開啟的頁面，可能載入不了字型。</dd>
   <dt>手機上的字很小</dt>
   <dd><code>head</code> 裡少了 <code>viewport</code> 那一行。</dd>
+  <dt>在 iPhone 上點輸入欄位，頁面會放大</dt>
+  <dd>文字小於 16px 時就會這樣。加上 <code>input, select, textarea { font-size: 1rem }</code>。</dd>
   <dt>深色頁面會閃一下白色</dt>
   <dd><code>head</code> 裡少了 <code>color-scheme</code> 那一行。</dd>
   <dt>頁首沒有排成一行</dt>

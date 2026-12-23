@@ -21,7 +21,7 @@ jobs:
         with:
           fetch-depth: 0 # git-cliff reads all commits and tags
       - uses: oven-sh/setup-bun@v2
-      - run: bun test # builds dist/ too
+      - run: bun test # builds ki.css too
       # Without anything new, the tag is there already, and if main has changed meanwhile, the push is refused. Either
       # way nothing is published.
       - env:
