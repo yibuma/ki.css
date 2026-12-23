@@ -1,6 +1,6 @@
-Install `ki.css` and copy its two folders:
+Copy the two folders of `ki.css` into your site:
 
 ```sh
-npm install github:yibuma/ki.css
+cd my-site
 cp -r node_modules/ki.css/dist node_modules/ki.css/fonts public/
 ```

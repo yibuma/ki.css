@@ -34,7 +34,7 @@ jobs:
           tag=$(cliff --bumped-version --bump "$BUMP")
 
           bun pm pkg set version="${tag#v}"
-          version=${tag#v} perl -pi -e 's{(yibuma/ki\.css[#@]v?)[\d.]+}{$1$ENV{version}}' README.md docs/guide/start.html
+          version=${tag#v} perl -pi -e 's{(yibuma/ki\.css#v)[\d.]+}{$1$ENV{version}}' README.md docs/guide/start.html
           cliff --tag "$tag" --output CHANGELOG.md
 
           git config user.name "github-actions[bot]"

@@ -18,10 +18,8 @@ The name is short for Keep It Clean, Simple, Small. Without the dot it is `kicss
 ## Get it
 
 ```sh
-npm install github:yibuma/ki.css#v0.1.0 --allow-git=root
+bun add github:yibuma/ki.css#v0.1.0
 ```
-
-It comes from GitHub, not from the npm registry. From version 12, npm needs `allow-git=root` in the `.npmrc` of your project to install it again.
 
 If your tool bundles CSS, import it there:
 
@@ -29,11 +27,7 @@ If your tool bundles CSS, import it there:
 @import "ki.css";
 ```
 
-If not, download it [from GitHub](https://github.com/yibuma/ki.css/tags), and copy `dist/` and `fonts/` into your site, side by side. Or take it from a CDN:
-
-```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/yibuma/ki.css@0.1.0/dist/ki.css">
-```
+If not, download it [from GitHub](https://github.com/yibuma/ki.css/tags), and copy `dist/` and `fonts/` into your site, side by side.
 
 ## Use it
 
@@ -89,7 +83,7 @@ bun test      # links, translations, Reference, the line grid, phone width, and 
 - `docs/` has the text of each page, and `scripts/build.ts` puts the rest around it. `<!-- example: name -->` shows an example from `examples/`, with its code.
 - `docs/de/` and so on are translations, line by line. `<!-- as in English -->` stands for the next block of code, or the next demo, of the English page. A new post can be in English first.
 
-People install a tag, so a change reaches them with the next release. To make one, open [Actions → Release](https://github.com/yibuma/ki.css/actions/workflows/release.yml), choose *Run workflow*, then run `git pull`. The version and `CHANGELOG.md` come from the [commit messages](https://www.conventionalcommits.org): before 1.0.0, `feat` and a breaking change (`feat!`) make a new minor version, `fix` and `perf` a patch. Never move a tag that is on GitHub, because lockfiles and the CDN keep what it was.
+People install a tag, so a change reaches them with the next release. To make one, open [Actions → Release](https://github.com/yibuma/ki.css/actions/workflows/release.yml), choose *Run workflow*, then run `git pull`. The version and `CHANGELOG.md` come from the [commit messages](https://www.conventionalcommits.org): before 1.0.0, `feat` and a breaking change (`feat!`) make a new minor version, `fix` and `perf` a patch. Never move a tag that is on GitHub, because lockfiles keep what it was.
 
 ## Credits
 

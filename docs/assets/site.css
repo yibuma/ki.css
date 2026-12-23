@@ -1,7 +1,4 @@
-/*
- * Styles for this documentation site only. Not part of the package.
- * Unlayered, so these rules win over the framework's layers.
- */
+/* Only for this site, not a part of ki.css. In no layer, so these rules win over it. */
 
 /* A live example in a light frame. */
 .docs-demo {
