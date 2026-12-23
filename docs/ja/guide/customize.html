@@ -1,0 +1,108 @@
+<title>カスタマイズ · ki.css</title>
+<meta name="description" content="ki.css を自分好みにする方法：デザインの考え方、自分の CSS、色、ライトとダーク、サイズ、フォント。">
+
+<h1>カスタマイズ</h1>
+<p>数行の CSS で、好きなところを変えられます。変更がなじむように、まずデザインの考え方を紹介します。</p>
+
+<h2 id="why">このデザインの理由</h2>
+<ul>
+  <li>フォントは 1 つ、サイズは 2 つ。あとは、太さ、グレー、いくつかの記号で区別します。</li>
+  <li>余白は文字と行を単位にしているので、縦も横もそろいます。</li>
+  <li>記号は、Markdown で入力する ##、&gt;、-、``` と同じです。</li>
+  <li>色が付くのは、コールアウト、エラー、危険な操作のボタンだけです。</li>
+  <li>ポインターを合わせても、何も動きません。</li>
+  <li>メニューのリンクは 24px 以上離れているので、指でも押せます。</li>
+  <li>仕事はブラウザーに任せています。読み込むスクリプトも、壊れるスクリプトもありません。</li>
+  <li>1 行は、全角で 38 文字、半角で 64 文字です。欧文の本で昔から使われてきた、次の目安に近い長さです。</li>
+</ul>
+<blockquote>
+  <p>1 行 66 文字（スペースも 1 文字と数える）が理想的だと、広く考えられている。</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">自分の CSS</h2>
+<p>自分のファイルに書きます。どんなセレクターでも、ki.css より優先されます。例えば次のように書くと、見出しの <code>##</code> が消えます。</p>
+<!-- as in English -->
+<p>ki.css は、カスケードレイヤー <code>kicss</code> に入っています。自分の CSS もレイヤーに入れるなら、ki.css のレイヤーを先に書きます。</p>
+<!-- as in English -->
+<ul>
+  <li>自分で決める余白も、行と文字を単位にします。<code>1rlh</code> は 1 行分、<code>1ch</code> は半角 1 文字分です。</li>
+</ul>
+
+<h2 id="colors">色</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li><code>light-dark()</code> には 2 つの色を書きます。1 つ目がライト用、2 つ目がダーク用です。</li>
+  <li><code>@media</code> の行があるので、システムでコントラストを上げている読者には、白黒のまま表示されます。</li>
+  <li>文字と背景のコントラスト比は、4.5:1 以上必要です。<code>--kicss-fg</code> と <code>--kicss-muted</code> を確かめてください。</li>
+  <li>すべての色は「<a href="reference.html#tokens">リファレンス</a>」にあります。</li>
+</ul>
+
+<h2 id="themes">ライトとダーク</h2>
+<p><small>data-theme="light" または "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>この属性は、ふつうは必要ありません。ページは読者のシステム設定に従います。</li>
+  <li><code>html</code> に付けるとページ全体に、ほかの要素に付けるとその部分に効きます。</li>
+</ul>
+
+<h2 id="sizes">サイズ</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<!-- as in English -->
+<ul>
+  <li>余白はすべて、文字の大きさに合わせて広がります。<code>--kicss-measure</code> は本文の幅です。</li>
+  <li>中国語、日本語、韓国語の行の高さは、<code>--kicss-line-height-cjk</code> で決めます。</li>
+</ul>
+
+<h2 id="font">フォント</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<!-- as in English -->
+<ul>
+  <li>フォントは <code>@font-face</code> で読み込みます。事前読み込みするファイルも、そのフォントのものに変えます。</li>
+  <li>フォントをまったく読み込まないなら、<code>var(--kicss-font-system)</code> だけを書き、<code>--kicss-letter-top</code> を 0.38 にします。</li>
+  <li>ドキュメントページのタイトルが隣のメニューより上や下にずれるなら、<code>--kicss-letter-top</code> を変えます。ki.css では 0.29 です。中国語、日本語、韓国語には <code>--kicss-letter-top-cjk</code> を使い、こちらは 0.4 です。</li>
+  <li>合字（リガチャ）は無効なので、<code>=&gt;</code> は 2 文字のままです。つなげるには、<code>font-variant-ligatures: normal</code> を指定します。</li>
+</ul>
+
+<h2 id="cjk">中国語、日本語、韓国語</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>中国語、日本語、韓国語の文字は、システムのフォントで表示されます。Linux では Noto Sans CJK、ほかでは次のフォントです。</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>言語</th>
+      <th>Mac と iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>中国語（簡体字）</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>中国語（繁体字）</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>日本語</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>韓国語</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>別のフォントを使うなら、言語ごとに指定します。</p>
+<!-- as in English -->
+<ul>
+  <li>英数字のフォントが変わらないように、<code>var(--kicss-font)</code> を最初に書きます。</li>
+  <li>行の高さは少し大きく、<code>--kicss-line-height-cjk</code> は 1.25rem です。</li>
+</ul>

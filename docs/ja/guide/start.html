@@ -1,0 +1,77 @@
+<title>はじめに · ki.css</title>
+<meta name="description" content="ki.css の入手、最初のページを書くかコピーする方法、フォントの事前読み込み、言語の指定、表示がおかしいときに確認すること。">
+
+<h1>はじめに</h1>
+<p>スタイルシートを 1 つ読み込んだら、あとは素の HTML を書きます。クラスを使うのは、タブのように、HTML に専用の要素がないものだけです。</p>
+
+<h2 id="get">入手方法</h2>
+<div class="kicss-tabs" role="group" aria-label="入手先">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <!-- as in English -->
+    <p>npm 12 以降で再びインストールするには、プロジェクトの <code>.npmrc</code> に <code>allow-git=root</code> が必要です。</p>
+    <p>CSS をバンドルするツールを使っているなら、CSS の中でインポートします。使っていないなら、「ファイル」のタブを見てください。</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">ファイル</label>
+  <div>
+    <p><a href="https://github.com/yibuma/ki.css/tags">GitHub から</a>ダウンロードし、<code>dist/</code> と <code>fonts/</code> を、サイトの同じ場所に並べてコピーします。</p>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="page">ページの作成</h2>
+<!-- as in English -->
+<p>これでページが 1 つ完成です。ヘッダー、フッター、メニューについては「<a href="layout.html">レイアウト</a>」を参照してください。</p>
+
+<h2 id="copy">ページを丸ごとコピー</h2>
+<p>できあがったページから始めることもできます。このサイトのページは素の HTML なので、そのままコピーできます。作りたいものにいちばん近いページを選んでください。</p>
+<ul>
+  <li>サイトの<a href="../">トップページ</a></li>
+  <li><a href="../blog/">記事の一覧</a>のページ</li>
+  <li><a href="../blog/before-you-publish.html">記事</a>のページ</li>
+  <li>このページ（メニューと目次付き）</li>
+</ul>
+<ol>
+  <li><kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>（Mac では <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>）を押し、「ウェブページ、HTML のみ」を選んで保存します。Safari では「ページのソース」を選びます。</li>
+  <li><code>head</code> のリンクを書き換え、自分の <code>dist</code> と <code>fonts</code> を指すようにします。<code>site.css</code> の行は、このサイトの例に枠を付けるだけのものなので、消します。</li>
+  <li>文章を自分のものに差し替えます。Markdown ツールに任せることもできます。その場合は、保存したページをテンプレートにします。</li>
+</ol>
+
+<h2 id="fonts">フォントの事前読み込み</h2>
+<p>次のコードがないと、初めてのアクセスで、一瞬だけ別のフォントが表示されることがあります。スタイルシートより前に書いてください。</p>
+<!-- as in English -->
+<ul>
+  <li>どの <code>href</code> も、スタイルシートが読み込むのと同じファイルを指すようにします。</li>
+  <li>実際に読み込まれるのは、3 つのうち 2 つです。ダークモードでは、標準の代わりに少し細いフォントを使います。</li>
+</ul>
+
+<h2 id="language">言語の指定</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>ページの言語は <code>html</code> に指定します。別の言語の部分には、それぞれ指定します。</li>
+  <li>指定すると、中国語、日本語、韓国語はシステムのフォントで表示され、行間も広くなります。</li>
+</ul>
+
+<h2 id="wrong">表示がおかしいとき</h2>
+<dl>
+  <dt>フォントが違う</dt>
+  <dd>スタイルシートは、<code>dist/</code> の隣にある <code>fonts/</code> を探します。2 つは並べて置いてください。</dd>
+  <dt>スマートフォンで文字がとても小さい</dt>
+  <dd><code>head</code> に <code>viewport</code> の行がありません。</dd>
+  <dt>ダークモードなのに一瞬白く光る</dt>
+  <dd><code>head</code> に <code>color-scheme</code> の行がありません。</dd>
+  <dt>ヘッダーが 1 行に並ばない</dt>
+  <dd><code>header</code> と <code>footer</code> は、<code>body</code> の直下に置きます。ほかの要素で囲まないでください。</dd>
+  <dt>中国語、日本語、韓国語の表示が不自然</dt>
+  <dd><code>lang</code> がないか、間違っています。</dd>
+  <dt>コードに色が付く、または [!NOTE] がそのまま表示される</dt>
+  <dd>Markdown ツールの設定が必要です。「<a href="text.html#tools">Markdown ツール</a>」を参照してください。</dd>
+  <dt>自分の CSS が効かない</dt>
+  <dd>ki.css より前のレイヤーに入っています。「<a href="customize.html#css">自分の CSS</a>」を参照してください。</dd>
+</dl>

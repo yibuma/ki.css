@@ -1,0 +1,77 @@
+<title>开始 · ki.css</title>
+<meta name="description" content="把 ki.css 加到网站里，写或复制第一个页面，提前加载字体，设置语言，以及样子不对时检查什么。">
+
+<h1>开始</h1>
+<p>引入一份样式表，然后写纯 HTML。只有 HTML 里没有对应元素的东西才用类名，比如标签页。</p>
+
+<h2 id="get">获取</h2>
+<div class="kicss-tabs" role="group" aria-label="获取方式">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <!-- as in English -->
+    <p>从 npm 12 起，以后要再次安装，项目的 <code>.npmrc</code> 里需要有 <code>allow-git=root</code>。</p>
+    <p>如果你的工具会打包 CSS，就在 CSS 里导入它。不会的话，见“文件”。</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">文件</label>
+  <div>
+    <p><a href="https://github.com/yibuma/ki.css/tags">从 GitHub</a> 下载，把 <code>dist/</code> 和 <code>fonts/</code> 复制到你的网站里，并排放在一起。</p>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="page">写一个页面</h2>
+<!-- as in English -->
+<p>这就是一个完整的页面。页头、页脚和菜单见<a href="layout.html">布局</a>。</p>
+
+<h2 id="copy">复制我们的页面</h2>
+<p>也可以从更完整的页面开始。这个网站是纯 HTML，挑一个最接近你需要的：</p>
+<ul>
+  <li><a href="../">首页</a>；</li>
+  <li><a href="../blog/">文章列表</a>；</li>
+  <li>一篇<a href="../blog/before-you-publish.html">文章</a>；</li>
+  <li>或者本页，它有菜单和目录。</li>
+</ul>
+<ol>
+  <li>按 <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>（Mac 上是 <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>），保存类型选“仅 HTML”。在 Safari 里它叫“页面源码”。</li>
+  <li>在 <code>head</code> 里，让链接指向你自己的 <code>dist</code> 和 <code>fonts</code>。去掉 <code>site.css</code>：它只用来画我们示例的边框。</li>
+  <li>把我们的文字换成你的。Markdown 工具可以代劳：把这个页面当作它的模板。</li>
+</ol>
+
+<h2 id="fonts">提前加载字体</h2>
+<p>没有这几行，第一次访问时可能会先闪过另一种字体。把它们放在样式表前面。</p>
+<!-- as in English -->
+<ul>
+  <li>每个 <code>href</code> 指向的文件，必须和样式表用的是同一个。</li>
+  <li>访客只会加载三个文件里的两个：深色页面用的字重更细。</li>
+</ul>
+
+<h2 id="language">设置语言</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>写在 <code>html</code> 上，表示整个页面的语言；其他语言的部分要各自再写。</li>
+  <li>这样，中文、日文和韩文会用系统自带的字体，行距也更大。</li>
+</ul>
+
+<h2 id="wrong">样子不对时</h2>
+<dl>
+  <dt>字体不对</dt>
+  <dd>样式表会在 <code>dist/</code> 旁边找 <code>fonts/</code>。这两个文件夹要放在一起。</dd>
+  <dt>手机上字很小</dt>
+  <dd><code>head</code> 里少了 <code>viewport</code> 那一行。</dd>
+  <dt>深色页面打开时闪白</dt>
+  <dd><code>head</code> 里少了 <code>color-scheme</code> 那一行。</dd>
+  <dt>页头没有排成一行</dt>
+  <dd><code>header</code> 和 <code>footer</code> 必须直接放在 <code>body</code> 里，外面不能再套别的元素。</dd>
+  <dt>中文、日文或韩文看着别扭</dt>
+  <dd><code>lang</code> 没写，或者写错了。</dd>
+  <dt>代码有颜色，或者提示框以 [!NOTE] 开头</dt>
+  <dd>你的 Markdown 工具需要设置一下：见 <a href="text.html#tools">Markdown 工具</a>。</dd>
+  <dt>自己写的 CSS 不起作用</dt>
+  <dd>它所在的层声明得比我们的早：见<a href="customize.html#css">你自己的 CSS</a>。</dd>
+</dl>

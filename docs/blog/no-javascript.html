@@ -1,0 +1,132 @@
+<title>Tabs, menus and dialogs without JavaScript · ki.css</title>
+<meta name="description" content="How the tabs, menus, dialogs and error messages of this site work with HTML and CSS alone, and what is missing for it.">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="./">Blog</a></li>
+      <li aria-current="page">Without JavaScript</li>
+    </ol>
+  </nav>
+
+  <h1>Tabs, menus and dialogs without JavaScript</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>This site has tabs, menus, dialogs and forms that check themselves, but not one line of script. HTML and CSS can do all of it by now<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>. This is how.</p>
+
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">Tip</p>
+    <p>Turn JavaScript off in your browser and load this page again. Nothing changes.</p>
+  </div>
+
+  <p>In this post:</p>
+  <nav class="kicss-toc" aria-label="Contents">
+    <ul>
+      <li><a href="#tabs">Tabs are radio buttons</a></li>
+      <li><a href="#menus">Menus are popovers</a></li>
+      <li><a href="#dialogs">Dialogs open on command</a></li>
+      <li><a href="#errors">Errors wait until you are done</a></li>
+      <li><a href="#without">What we do without</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="tabs">Tabs are radio buttons</h2>
+  <p>One tab is open at a time, and the arrow keys lead to the next. Radio buttons have always worked like that. So a tab is a radio button and its label, and the panel comes right after them. These two show their own code:</p>
+  <div class="kicss-tabs" role="group" aria-label="The code of these tabs">
+    <input type="radio" name="code" id="code-html" checked><label for="code-html">HTML</label>
+    <div>
+      <pre tabindex="0"><code>&lt;input type="radio" name="code" id="html" checked&gt;
+&lt;label for="html"&gt;HTML&lt;/label&gt;
+&lt;div&gt;…&lt;/div&gt;
+&lt;input type="radio" name="code" id="css"&gt;
+&lt;label for="css"&gt;CSS&lt;/label&gt;
+&lt;div&gt;…&lt;/div&gt;</code></pre>
+    </div>
+    <input type="radio" name="code" id="code-css"><label for="code-css">CSS</label>
+    <div>
+      <pre tabindex="0"><code>input + label + div {
+  display: none;
+}
+<mark>input:checked</mark> + label + div {
+  display: block;
+}</code></pre>
+    </div>
+  </div>
+  <p>The stylesheet also hides the round buttons, but the keyboard still finds them.</p>
+
+  <h2 id="menus">Menus are popovers</h2>
+  <p>A popover is a part of the page that waits out of sight. A button that names its <code>id</code> opens it above everything else. <kbd>Esc</kbd> closes it, and so does a click elsewhere.</p>
+  <pre data-language="html" tabindex="0"><code>&lt;button <mark>popovertarget="docs-list"</mark>&gt;Docs&lt;/button&gt;
+&lt;nav id="docs-list" <mark>popover</mark>&gt;…&lt;/nav&gt;</code></pre>
+  <p>The languages at the top of this page open like that, and so do the docs:</p>
+  <div class="kicss-dropdown" style="display: flex; justify-content: flex-end; margin-block-end: 1rlh">
+    <button type="button" popovertarget="docs-list">Docs</button>
+    <nav id="docs-list" popover aria-label="Docs">
+      <ul>
+        <li><a href="../guide/start.html">Start</a></li>
+        <li><a href="../guide/text.html">Text</a></li>
+        <li><a href="../guide/layout.html">Layout</a></li>
+        <li><a href="../guide/forms.html">Forms</a></li>
+        <li><a href="../guide/customize.html">Customize</a></li>
+        <li><a href="../guide/reference.html">Reference</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p>On a phone the menu of the docs is a popover too. In a wide window the stylesheet shows the same menu as a column.</p>
+
+  <h2 id="dialogs">Dialogs open on command</h2>
+  <p>A dialog used to need one line of script. Now the button can say it all: <code>commandfor</code> names the dialog, and <code>command</code> tells it to open. Older browsers know neither, so our buttons name the dialog once more, as a popover. New browsers follow the first name, older ones the second.</p>
+  <pre data-language="html" tabindex="0"><code>&lt;button <mark>commandfor="about" command="show-modal"</mark>
+  <mark>popovertarget="about"</mark>&gt;Open it&lt;/button&gt;
+&lt;dialog id="about" popover&gt;…&lt;/dialog&gt;</code></pre>
+  <p><button type="button" commandfor="about" command="show-modal" popovertarget="about">Open it</button></p>
+  <dialog id="about" popover closedby="any" aria-labelledby="about-title">
+    <h2 id="about-title">What the browser does for you</h2>
+    <div>
+      <ul>
+        <li>It puts the dialog above everything else.</li>
+        <li>If it is new enough, it keeps clicks and keys away from the page behind.</li>
+        <li>It leads you back to the button when you close it.</li>
+      </ul>
+      <button type="button" commandfor="about" command="close" popovertarget="about" popovertargetaction="hide">Close</button>
+    </div>
+  </dialog>
+
+  <h2 id="errors">Errors wait until you are done</h2>
+  <p>Browsers have long known that an address needs an @. What is newer is <code>:user-invalid</code>. It matches only after the reader has left the field, or tried to send the form. So nobody is told that an address is wrong while still writing it.</p>
+  <pre data-language="css" tabindex="0"><code>.kicss-field:has(<mark>:user-invalid</mark>) label::before {
+  content: "! ";
+}</code></pre>
+  <p>Write a word without an @ and leave the field: a red ! appears. Come back, and you can read what to do.</p>
+  <div class="kicss-field">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="off" aria-describedby="email-error">
+    <small class="kicss-field-error" id="email-error">Enter an address like ada@example.com.</small>
+  </div>
+
+  <h2 id="without">What we do without</h2>
+  <p>Some things do need a script, so they are missing here:</p>
+  <ul>
+    <li>Tabs that remember, on the next page, which one you chose.</li>
+    <li>Contents that mark the part you are reading. Chrome can do that with CSS<sup><a href="#fn-2" id="fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup>, the others not yet.</li>
+    <li>A button that copies the code.</li>
+    <li>A search.</li>
+  </ul>
+  <p>For a blog, for docs or a homepage that is a small price. There is nothing to load, to update or to break.</p>
+
+  <hr>
+  <p>To use these parts, see <a href="../guide/layout.html#tabs">Tabs</a>, <a href="../guide/layout.html#dropdown">Drop-down</a>, <a href="../guide/forms.html#dialogs">Dialogs</a> and <a href="../guide/forms.html#errors">Errors</a> in the docs.</p>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">Footnotes</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Popovers work in all browsers since January 2025, buttons that open a dialog since December 2025. For the versions, see <a href="../guide/reference.html#browsers">Browsers</a>. <a href="#fnref-1" data-footnote-backref aria-label="Back to reference 1">↩</a></p>
+      </li>
+      <li id="fn-2">
+        <p>The property is called <code>scroll-target-group</code>. <a href="#fnref-2" data-footnote-backref aria-label="Back to reference 2">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

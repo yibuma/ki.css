@@ -1,0 +1,109 @@
+<title>公開する前に · ki.css</title>
+<meta name="description" content="新しいページのチェックリスト：文章、画像、スマートフォン、キーボード、ダークモード、ほかの言語。">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="../">ホーム</a></li>
+      <li><a href="./">ブログ</a></li>
+      <li aria-current="page">公開する前に</li>
+    </ol>
+  </nav>
+
+  <h1>公開する前に</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>書いた本人の環境では、ページはきれいに見えるものです。このリストで確かめるのは、それ以外の環境、つまりスマートフォン、ダークモード、キーボード、ほかの言語です。終わった項目から、チェックを付けていきましょう。</p>
+
+  <div class="markdown-alert markdown-alert-note">
+    <p class="markdown-alert-title">補足</p>
+    <p>チェックは保存されません。次のページでは、また最初から始めます。</p>
+  </div>
+
+  <h2 id="words">文章</h2>
+  <ul>
+    <li><label><input type="checkbox"> タイトルを読めば、何のページかわかります。</label></li>
+    <li><label><input type="checkbox"> どのリンクも、行き先を示しています。「こちら」は行き先ではありません。</label></li>
+    <li><label><input type="checkbox"> 略語には説明があります。例えば、<abbr title="カスケーディングスタイルシート（Cascading Style Sheets）">CSS</abbr> にポインターを合わせてみてください。</label></li>
+    <li><label><input type="checkbox"> CO<sub>2</sub> や 10<sup>3</sup> の小さい数字は、本当に小さくなっています。</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">ヒント</p>
+    <p>声に出して読んでみてください。息が続かないところは、文が長すぎます。</p>
+  </div>
+
+  <h2 id="pictures">画像、表、コード</h2>
+  <ul>
+    <li><label><input type="checkbox"> どの画像にも、次のものがあります。</label>
+      <ul>
+        <li><label><input type="checkbox"> 内容を説明する <code>alt</code></label></li>
+        <li><label><input type="checkbox"> 文章がずれるのを防ぐ <code>width</code> と <code>height</code></label></li>
+      </ul>
+    </li>
+    <li><label><input type="checkbox"> スクロールするもの（長いコードと幅の広い表）には、<code>tabindex="0"</code> があります。</label></li>
+  </ul>
+
+  <h2 id="phone">スマートフォン</h2>
+  <ul>
+    <li><label><input type="checkbox"> 右側に何もはみ出していません。</label></li>
+    <li><label><input type="checkbox"> タイトルが切りのよいところで改行されています。1 行に入るのは、全角で 13 文字、半角で 22 文字です<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>。</label></li>
+  </ul>
+
+  <h2 id="keyboard">キーボード</h2>
+  <ol>
+    <li>ページの先頭をクリックしたら、あとはマウスに触りません。</li>
+    <li>ページの最後まで <kbd>Tab</kbd> を押していきます。
+      <ol>
+        <li>今どこにいるかが、いつもわかります。</li>
+        <li>リンク、入力欄、ボタンが 1 つも飛ばされません。</li>
+      </ol>
+    </li>
+    <li>メニューを <kbd>Enter</kbd> で開き、<kbd>Esc</kbd> で閉じます。</li>
+  </ol>
+  <div class="markdown-alert markdown-alert-important">
+    <p class="markdown-alert-title">重要</p>
+    <p>Mac の Safari は、設定を変えるまでリンクを飛ばします。Safari の設定の「詳細」で有効にしてください。</p>
+  </div>
+
+  <h2 id="dark">ダークモード</h2>
+  <ul>
+    <li><label><input type="checkbox"> システムをダークモードにしても、ページは問題なく見えます。</label></li>
+    <li><label><input type="checkbox"> 画像も問題なく見えます。</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-warning">
+    <p class="markdown-alert-title">警告</p>
+    <p>背景が白い画像は、暗い部屋の電灯のようにまぶしく見えます。背景は透明にしてください。</p>
+  </div>
+
+  <h2 id="languages">ほかの言語</h2>
+  <ul>
+    <li><label><input type="checkbox"> <code>html</code> に正しい <code>lang</code> があり、別の言語の部分にもそれぞれ付いています。</label></li>
+  </ul>
+  <p>言語の指定で、字の形まで変わります。同じ文字を、中国語、日本語の順に並べました：<span lang="zh-Hans">直</span>&nbsp;<span lang="ja">直</span></p>
+
+  <h2 id="after">公開した後</h2>
+  <p>それでも間違いが見つかったら、変えたところがわかるように直します。例：船は <del>9:00</del> <ins>10:00</ins> に出ます。</p>
+  <div class="markdown-alert markdown-alert-caution">
+    <p class="markdown-alert-title">注意</p>
+    <p>一度公開したものは、ページを削除しても、どこかのアーカイブに残ることがあります。</p>
+  </div>
+
+  <h2 id="questions">よくある質問</h2>
+  <details>
+    <summary>チェックしてくれるツールはありますか？</summary>
+    <p>一部ならあります。Chrome に付属する Lighthouse は、コントラストの低い色や、名前のない要素を見つけます。ただし、<code>alt</code> の内容が正しいかどうかはわかりません。</p>
+  </details>
+  <details>
+    <summary>ki.css に任せればよいのでは？</summary>
+    <p>任せられるのは、色、サイズ、キーボードで操作するときの見た目です。文章、画像、<code>lang</code> は、書く人の仕事です。</p>
+  </details>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">脚注</h2>
+    <ol>
+      <li id="fn-1">
+        <p>幅 360 ピクセルの機種の場合です。多くのスマートフォンがこの幅です。<a href="#fnref-1" data-footnote-backref aria-label="本文の注 1 に戻る">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

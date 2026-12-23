@@ -1,0 +1,50 @@
+/*
+ * Opens without JavaScript (examples/dialog.html). A browser that does not know commandfor opens the same element as a
+ * popover, with the page behind still within reach of the keyboard.
+ *
+ * It covers the whole column of text behind it, so no word shows cut off at its sides. The shadow is half a line of
+ * background, which keeps the text off the frame.
+ */
+dialog {
+  inline-size: calc(var(--kicss-measure) + 4ch);
+  max-inline-size: calc(100% - 4ch);
+  padding: calc(1rlh - 1px) calc(2ch - 1px);
+  color: inherit;
+  background-color: var(--kicss-bg);
+  border: 1px solid var(--kicss-rule);
+  box-shadow: 0 0 0 0.5rlh var(--kicss-bg);
+
+  /* The page behind fades toward its own background, and does not scroll. */
+  &::backdrop {
+    background-color: color-mix(in srgb, var(--kicss-bg) 90%, transparent);
+  }
+
+  :root:has(&:modal) {
+    overflow: hidden;
+  }
+
+  /* The title names the dialog, not a section of the page, so it goes without the mark of a heading. */
+  > h2::before {
+    content: none;
+  }
+
+  /*
+   * What follows the title scrolls when the window is too low for it. It reaches the frame, so the scrollbar lies
+   * against that. The pixel at the top is for a button, which reaches that much higher in forced colors.
+   */
+  > :is(form, div):last-child {
+    max-block-size: calc(100dvh - 7rlh);
+    margin: -1px calc(1px - 2ch) calc(1px - 1rlh);
+    padding: 1px calc(2ch - 1px) calc(1rlh - 1px);
+    overflow-y: auto;
+  }
+
+  /* One that may scroll gets tabindex="0"; on keyboard focus the frame darkens. */
+  > :is(form, div):focus-visible {
+    outline: none;
+  }
+
+  &:has(> :is(form, div):focus-visible) {
+    border-color: var(--kicss-fg);
+  }
+}

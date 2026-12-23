@@ -1,0 +1,117 @@
+<title>JavaScript なしで動くタブ・メニュー・ダイアログ · ki.css</title>
+<meta name="description" content="このサイトのタブ、メニュー、ダイアログ、エラーメッセージが HTML と CSS だけで動く仕組みと、そのためにあきらめたもの。">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="../">ホーム</a></li>
+      <li><a href="./">ブログ</a></li>
+      <li aria-current="page">JavaScript なし</li>
+    </ol>
+  </nav>
+
+  <h1>JavaScript なしで動くタブ・メニュー・ダイアログ</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>このサイトには、タブ、メニュー、ダイアログ、入力をチェックするフォームがありますが、スクリプトは 1 行もありません。今では、どれも HTML と CSS だけで作れます<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>。その方法を紹介します。</p>
+
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">ヒント</p>
+    <p>ブラウザーの JavaScript をオフにして、このページを再読み込みしてみてください。何も変わりません。</p>
+  </div>
+
+  <p>この記事の内容：</p>
+  <nav class="kicss-toc" aria-label="目次">
+    <ul>
+      <li><a href="#tabs">タブの正体はラジオボタン</a></li>
+      <li><a href="#menus">メニューの正体はポップオーバー</a></li>
+      <li><a href="#dialogs">ダイアログはコマンドひとつで開く</a></li>
+      <li><a href="#errors">エラーは入力が終わるまで待つ</a></li>
+      <li><a href="#without">あきらめたもの</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="tabs">タブの正体はラジオボタン</h2>
+  <p>タブは一度に 1 つだけ開き、矢印キーで次のタブに移ります。ラジオボタンは、もともとそういう動きをします。そこで、ラジオボタンとそのラベルをタブにし、すぐ後にパネルを置きます。次の 2 つのタブには、自分自身のコードが表示されます。</p>
+  <div class="kicss-tabs" role="group" aria-label="このタブのコード">
+    <input type="radio" name="code" id="code-html" checked><label for="code-html">HTML</label>
+    <div>
+      <!-- as in English -->
+    </div>
+    <input type="radio" name="code" id="code-css"><label for="code-css">CSS</label>
+    <div>
+      <!-- as in English -->
+    </div>
+  </div>
+  <p>丸いボタンはスタイルシートで隠していますが、キーボードでは変わらず操作できます。</p>
+
+  <h2 id="menus">メニューの正体はポップオーバー</h2>
+  <p>ポップオーバーは、見えないところで待っている、ページの一部です。その <code>id</code> を指定したボタンを押すと、いちばん手前に開きます。<kbd>Esc</kbd> を押すか、ほかの場所をクリックすると閉じます。</p>
+  <!-- as in English -->
+  <p>このページの上部にある言語の一覧は、この方法で開きます。次の「ドキュメント」も同じです。</p>
+  <div class="kicss-dropdown" style="display: flex; justify-content: flex-end; margin-block-end: 1rlh">
+    <button type="button" popovertarget="docs-list">ドキュメント</button>
+    <nav id="docs-list" popover aria-label="ドキュメント">
+      <ul>
+        <li><a href="../guide/start.html">はじめに</a></li>
+        <li><a href="../guide/text.html">本文</a></li>
+        <li><a href="../guide/layout.html">レイアウト</a></li>
+        <li><a href="../guide/forms.html">フォーム</a></li>
+        <li><a href="../guide/customize.html">カスタマイズ</a></li>
+        <li><a href="../guide/reference.html">リファレンス</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p>スマートフォンでは、ドキュメントのメニューもポップオーバーです。広いウィンドウでは、スタイルシートが同じメニューを左の列に表示します。</p>
+
+  <h2 id="dialogs">ダイアログはコマンドひとつで開く</h2>
+  <p>以前は、ダイアログを開くのにスクリプトが 1 行必要でした。今では、ボタンだけで済みます。<code>commandfor</code> でダイアログを指定し、<code>command</code> で開くように伝えます。古いブラウザーはどちらも知らないので、このサイトのボタンは、同じダイアログをポップオーバーとしてもう一度指定しています。新しいブラウザーは 1 つ目の指定に、古いブラウザーは 2 つ目の指定に従います。</p>
+  <!-- as in English -->
+  <p><button type="button" commandfor="about" command="show-modal" popovertarget="about">開く</button></p>
+  <dialog id="about" popover closedby="any" aria-labelledby="about-title">
+    <h2 id="about-title">ブラウザーがしてくれること</h2>
+    <div>
+      <ul>
+        <li>ダイアログを、いちばん手前に表示します。</li>
+        <li>新しいブラウザーなら、クリックやキー操作が後ろのページに届かないようにします。</li>
+        <li>ダイアログを閉じると、フォーカスを元のボタンに戻します。</li>
+      </ul>
+      <button type="button" commandfor="about" command="close" popovertarget="about" popovertargetaction="hide">閉じる</button>
+    </div>
+  </dialog>
+
+  <h2 id="errors">エラーは入力が終わるまで待つ</h2>
+  <p>メールアドレスに @ が必要なことは、ブラウザーも昔から知っています。新しいのは <code>:user-invalid</code> です。入力欄を離れた後か、フォームを送信しようとした後にだけ一致します。そのため、まだ入力している途中で「間違っています」と言われることはありません。</p>
+  <!-- as in English -->
+  <p>@ のない言葉を入力して、入力欄を離れてみてください。赤い ! が現れます。入力欄に戻ると、どうすればよいかが表示されます。</p>
+  <div class="kicss-field">
+    <label for="email">メールアドレス</label>
+    <input id="email" type="email" autocomplete="off" aria-describedby="email-error">
+    <small class="kicss-field-error" id="email-error">ada@example.com のように入力してください。</small>
+  </div>
+
+  <h2 id="without">あきらめたもの</h2>
+  <p>スクリプトがどうしても必要なものもあります。そのため、このサイトには次のものがありません。</p>
+  <ul>
+    <li>どれを選んだかを、次のページでも覚えているタブ。</li>
+    <li>今読んでいるところを示す目次。Chrome なら CSS だけでできますが<sup><a href="#fn-2" id="fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup>、ほかのブラウザーではまだできません。</li>
+    <li>コードをコピーするボタン。</li>
+    <li>検索。</li>
+  </ul>
+  <p>ブログ、ドキュメント、個人サイトなら、このくらいは安いものです。その代わり、読み込むものも、更新するものも、壊れるものもありません。</p>
+
+  <hr>
+  <p>これらの部品の使い方は、ドキュメントの「<a href="../guide/layout.html#tabs">タブ</a>」「<a href="../guide/layout.html#dropdown">ドロップダウン</a>」「<a href="../guide/forms.html#dialogs">ダイアログ</a>」「<a href="../guide/forms.html#errors">エラー</a>」を参照してください。</p>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">脚注</h2>
+    <ol>
+      <li id="fn-1">
+        <p>ポップオーバーは 2025 年 1 月から、ダイアログを開くボタンは 2025 年 12 月から、すべてのブラウザーで使えます。バージョンは「<a href="../guide/reference.html#browsers">対応ブラウザー</a>」を参照してください。<a href="#fnref-1" data-footnote-backref aria-label="本文の注 1 に戻る">↩</a></p>
+      </li>
+      <li id="fn-2">
+        <p>プロパティの名前は <code>scroll-target-group</code> です。<a href="#fnref-2" data-footnote-backref aria-label="本文の注 2 に戻る">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

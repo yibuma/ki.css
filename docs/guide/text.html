@@ -1,0 +1,132 @@
+<title>Text · ki.css</title>
+<meta name="description" content="Everything that goes into an article, in Markdown and in HTML: headings, lists, quotes, callouts, code, tables, figures, footnotes.">
+
+<h1>Text</h1>
+<p>Everything that goes into an article. Write it in Markdown or in HTML; the result is the same. Where only HTML is shown, Markdown has no sign for it, so write the HTML in your Markdown file. For a whole article, see <a href="../blog/before-you-publish.html">Before you publish</a>.</p>
+
+<h2 id="headings">Headings</h2>
+<p><small>h1 to h6, hr</small></p>
+<!-- example: headings -->
+<ul>
+  <li>One <code>h1</code> per page.</li>
+  <li>In HTML, leave out the <code>##</code>. The stylesheet draws it, and screen readers skip it.</li>
+</ul>
+
+<h2 id="words">Links and emphasis</h2>
+<p><small>a, strong, em, del, ins, mark, sub, sup, abbr, small</small></p>
+<!-- example: words -->
+<ul>
+  <li>An <code>a</code> without <code>href</code> stands for a page that is not written yet. It looks like a link and does nothing.</li>
+</ul>
+
+<h2 id="lists">Lists</h2>
+<p><small>ul, ol, li</small></p>
+<!-- example: lists -->
+<ul>
+  <li>In Markdown, indent a nested list by two spaces under a bullet, by three under a number.</li>
+</ul>
+
+<h2 id="tasks">Task lists</h2>
+<p><small>input type="checkbox" in a li</small></p>
+<!-- example: tasks -->
+<ul>
+  <li>In HTML, put the box and its text in a <code>label</code>, so that screen readers read them together.</li>
+  <li>Without <code>disabled</code>, your readers can tick the boxes.</li>
+</ul>
+
+<h2 id="terms">Terms</h2>
+<p><small>dl, dt, dd</small></p>
+<!-- example: terms -->
+
+<h2 id="quotes">Quotes</h2>
+<p><small>blockquote</small></p>
+<!-- example: quote -->
+
+<h2 id="callouts">Callouts</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>In HTML you can also give it a title and a color of your own:</p>
+<!-- example: callout-own -->
+<ul>
+  <li>If your page shows <code>[!NOTE]</code>, your Markdown tool needs a plugin: see <a href="#tools">Markdown tools</a>.</li>
+</ul>
+
+<h2 id="code">Code</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>Long lines scroll. Put <code>tabindex="0"</code> on the <code>pre</code>, so that the keyboard can scroll them too.</li>
+  <li>To point at a part of the code, put it in <code>mark</code>.</li>
+  <li>Few Markdown tools write <code>data-language</code>, so the language may be missing there.</li>
+</ul>
+
+<h2 id="keys">Keys</h2>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>For keys pressed together, put one more <code>kbd</code> around them all.</li>
+</ul>
+
+<h2 id="tables">Tables</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>A table that is too wide scrolls:</p>
+<!-- example: table-wide -->
+<ul>
+  <li>Numbers line up on the right: <code>---:</code> in Markdown. Use <code>:---:</code> for the middle.</li>
+  <li>With <code>tabindex="0"</code> the keyboard can scroll it too.</li>
+  <li>Only HTML has a <code>caption</code>.</li>
+</ul>
+
+<h2 id="figures">Figures</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>In <code>alt</code>, say what the picture shows, for readers who cannot see it.</li>
+  <li><code>width</code> and <code>height</code> keep the text from jumping while the picture loads.</li>
+</ul>
+
+<h2 id="footnotes">Footnotes</h2>
+<p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
+<!-- example: footnotes -->
+<ul>
+  <li>In Markdown, the name can be any word, such as <code>[^font]</code>. The page still counts 1, 2, 3.</li>
+</ul>
+
+<h2 id="details">Details</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>To write Markdown inside, leave a blank line after <code>summary</code>.</li>
+</ul>
+
+<h2 id="tools">Markdown tools</h2>
+<p>Not every tool knows callouts, footnotes and task lists. Where one is missing, add a plugin. For callouts, take one that writes the class <code>markdown-alert</code>, as GitHub does.</p>
+<div class="kicss-tabs" role="group" aria-label="Settings for">
+  <input type="radio" name="tools" id="tools-eleventy" checked><label for="tools-eleventy">Eleventy</label>
+  <div>
+    <p>In <code>eleventy.config.js</code>, for all three:</p>
+    <pre data-language="js" tabindex="0"><code>import footnotes from "markdown-it-footnote";
+import taskLists from "markdown-it-task-lists";
+import alerts from "markdown-it-github-alerts";
+
+export default (config) =&gt; {
+  config.amendLibrary("md", (md) =&gt;
+    md.use(footnotes).use(taskLists).use(alerts),
+  );
+};</code></pre>
+  </div>
+  <input type="radio" name="tools" id="tools-hugo"><label for="tools-hugo">Hugo</label>
+  <div>
+    <p>In <code>hugo.toml</code>, for HTML in Markdown and for code in one color:</p>
+    <pre data-language="toml" tabindex="0"><code>[markup.goldmark.renderer]
+  unsafe = true
+[markup.highlight]
+  codeFences = false</code></pre>
+    <p>In <code>layouts/_markup/render-blockquote-alert.html</code>, for callouts:</p>
+    <pre data-language="html" tabindex="0"><code>&lt;div class="markdown-alert markdown-alert-{{ .AlertType }}"&gt;
+  &lt;p class="markdown-alert-title"&gt;{{ .AlertType }}&lt;/p&gt;
+  {{ .Text }}
+&lt;/div&gt;</code></pre>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+/* Markdown's bullets, one for each level. A list inside a numbered list is a level deeper too. */
+ul {
+  padding-inline-start: 2ch;
+  list-style-type: "- ";
+}
+
+:where(ul, ol) ul {
+  list-style-type: "* ";
+}
+
+:where(ul, ol) :where(ul, ol) ul {
+  list-style-type: "+ ";
+}
+
+ol {
+  padding-inline-start: 3ch;
+}
+
+li {
+  /* Bullets and numbers are marks, so they are gray like the other marks. */
+  &::marker {
+    color: var(--kicss-muted);
+  }
+
+  /* Tasks: the box replaces the bullet. Markdown tools put it in a paragraph when blank lines separate the items. */
+  &:has(> input[type="checkbox"]:first-child, > :is(label, p):first-child > input[type="checkbox"]:first-child) {
+    list-style-type: none;
+  }
+
+  /* A done task gets a check mark of two borders, turned: the font has none, and on paper there are no backgrounds. */
+  > input[type="checkbox"]:checked,
+  > :is(label, p) > input[type="checkbox"]:checked {
+    background-color: transparent;
+    box-shadow: none;
+
+    &::before {
+      display: block;
+      inline-size: 40%;
+      block-size: 75%;
+      margin-inline: auto;
+      border: solid;
+      border-width: 0 1.5px 1.5px 0;
+      content: "";
+      rotate: 45deg;
+    }
+  }
+}
+
+dt {
+  font-weight: var(--kicss-font-weight-bold);
+}
+
+dd {
+  margin-inline-start: 2ch;
+}

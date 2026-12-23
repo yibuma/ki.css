@@ -1,0 +1,144 @@
+<title>布局 · ki.css</title>
+<meta name="description" content="怎样搭一个页面：页头和页脚、首页、文章列表、文章、带菜单的文档、目录、面包屑、标签页、下拉菜单、分栏。">
+
+<h1>布局</h1>
+<p>怎样搭一个页面。示例都来自这个网站，所以每一个都能看到实际的样子。想直接用整个页面，见<a href="start.html#copy">复制我们的页面</a>。</p>
+
+<h2 id="page">页面</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>这就是本页的页头和页脚。你的也要直接放在 <code>body</code> 里。</li>
+  <li>第一项靠左，其余的靠右。</li>
+  <li>页头和页脚里的链接没有下划线，所以每个链接要自成一项：夹在句子里，没人看得出是链接。</li>
+</ul>
+
+<h2 id="home">首页</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>标题用 <code>br</code> 换行：手机上一行放得下 13 个汉字，或者 22 个字母。</li>
+  <li>后面的每个部分都用 <code>h2</code> 开头，就像我们的<a href="../">首页</a>。</li>
+</ul>
+
+<h2 id="posts">文章列表</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>留给日期的位置有十个半角字符宽。</li>
+  <li>这就是我们的<a href="../blog/">博客</a>。每过一年，就多一个 <code>h2</code> 和一个列表。</li>
+</ul>
+
+<h2 id="post">文章</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>文章里可以写什么，见<a href="text.html">正文</a>，或者看这篇完整的文章：<a href="../blog/before-you-publish.html">发布之前</a>。</li>
+</ul>
+
+<h2 id="docs">文档</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="三个并排的方框：一个窄的，一个宽的，又一个窄的。">
+  <figcaption>宽窗口里的本页：菜单、正文、目录。</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>把 <code>div</code> 直接放在 <code>body</code> 里，跟在 <code>header</code> 后面。</li>
+  <li>在手机上，按钮会打开菜单，盖在正文上面。它只显示一个符号 <code>[≡]</code>，所以要给它写 <code>aria-label</code>。</li>
+  <li>窗口至少 37.5rem 宽时显示菜单，至少 44rem 宽时显示目录。菜单和它最长的一项一样宽，剩下的都给目录。窗口够宽时，两栏都是 24 个字母（14 个汉字）宽，更长的项会换行。</li>
+  <li>把目录放在 <code>main</code> 前面，这样用键盘会先走到目录。</li>
+</ul>
+
+<h2 id="navigation">选哪种导航</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>要显示的</th>
+      <th>用什么</th>
+      <th>例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>网站的各个部分</td>
+      <td>页头</td>
+      <td>上面的“文档”和“博客”</td>
+    </tr>
+    <tr>
+      <td>一个部分里的各个页面</td>
+      <td>菜单</td>
+      <td>开始、正文、布局</td>
+    </tr>
+    <tr>
+      <td>一个页面里的各个标题</td>
+      <td>目录</td>
+      <td>放得下时在右边</td>
+    </tr>
+    <tr>
+      <td>回到上一级的路径</td>
+      <td>面包屑</td>
+      <td><a href="../blog/0-1-0.html">每篇文章都有</a></td>
+    </tr>
+    <tr>
+      <td>一组选项</td>
+      <td>下拉菜单</td>
+      <td>上面的语言</td>
+    </tr>
+    <tr>
+      <td>同一内容的几种形式</td>
+      <td>标签页</td>
+      <td><a href="start.html#get">npm、CDN、文件</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> 把当前页面标成粗体。</li>
+  <li>在同一部分的其他页面上，用 <code>aria-current="true"</code> 标出通向这个部分的链接，就像上面的“文档”。</li>
+  <li>菜单一直都在，就不需要面包屑，这份文档就没有。</li>
+</ul>
+
+<h2 id="contents">目录</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>不用写 <code>##</code>：样式表会自动加上。</li>
+  <li>只有 Chrome 会标出你正在读的部分。</li>
+  <li>长文章也可以有目录，<a href="../blog/no-javascript.html">放在开头几行后面</a>。</li>
+</ul>
+
+<h2 id="breadcrumb">面包屑</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>放在 <code>h1</code> 上面。最后一项就是页面自己，不需要链接。</li>
+</ul>
+
+<h2 id="tabs">标签页</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>切换页面里一部分内容的标签页，用单选按钮：</p>
+<!-- example: tabs-panels -->
+<p>通向各个页面的标签页，用链接：</p>
+<!-- example: tabs -->
+<ul>
+  <li>每个标签页依次写一个单选按钮、它的 <code>label</code> 和一个 <code>div</code>。默认选中第一个。</li>
+  <li>整组用同一个 <code>name</code>。每个 <code>id</code> 在页面上只出现一次。</li>
+  <li>标签页的名字要短：一行放不下就会换行。用链接的那种不换行，可以滚动。</li>
+</ul>
+
+<h2 id="dropdown">下拉菜单</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>在页头里，把它放在 <code>nav</code> 后面。</li>
+  <li><code>popovertarget</code> 写的是列表的 <code>id</code>。</li>
+  <li>两个字母说明不了什么。在 <code>aria-label</code> 里加上完整的词，同时保留这两个字母，语音控制才找得到按钮。</li>
+  <li>每种语言的名称都用它自己的文字写，并加上 <code>lang</code> 和 <code>hreflang</code>。</li>
+</ul>
+
+<h2 id="columns">分栏</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>每栏至少 16 个字母（9 个汉字）宽。想改的话，在列表上设置 <code>--kicss-column-width</code>。</li>
+</ul>

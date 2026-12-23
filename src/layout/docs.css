@@ -1,0 +1,168 @@
+/*
+ * The docs layout, with as many columns as fit: the text alone, with the menu from 37.5rem, with the contents too from
+ * 44rem. The text takes its measure first, then the menu its longest item, then the contents 14 to 24 characters, and
+ * the menu what is left, up to 24 too.
+ *
+ * The contents come before main in the markup, so keyboard focus reaches them first. Where their column does not fit
+ * they are left out: folded above the text, they would be out of sight after the first screen.
+ */
+
+.kicss-docs {
+  display: flex;
+  column-gap: 4ch;
+  align-items: flex-start;
+
+  > * {
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  /* The colors replace those browsers give a popover. */
+  > .kicss-docs-nav {
+    color: inherit;
+    background-color: var(--kicss-bg);
+  }
+
+  > .kicss-toc {
+    display: none;
+    order: 1;
+  }
+
+  > main {
+    flex: 0 1 var(--kicss-measure);
+  }
+}
+
+.kicss-docs-nav > * :is(ul, ol) {
+  padding-inline-start: 2ch;
+}
+
+/* The toggle looks like that of a drop-down (dropdown.css). Its ::after gives a finger room around it. */
+.kicss-docs-toggle {
+  position: relative;
+  margin-inline-end: -1ch;
+
+  &::before {
+    content: "[≡]";
+  }
+
+  &::after {
+    position: absolute;
+    inset-block: -1rlh;
+    inset-inline: -2ch -1ch;
+    content: "";
+  }
+
+  html:has(.kicss-docs-nav:popover-open) &::before {
+    content: "[×]";
+  }
+}
+
+/* Open, the menu is a panel under the header. It stays one when the phone is turned on its side, until it closes. */
+.kicss-docs > .kicss-docs-nav:popover-open {
+  position: fixed;
+  inset: 3rlh 0 auto;
+  inline-size: auto;
+  max-inline-size: none;
+  max-block-size: calc(100dvh - 4.5rlh);
+  padding: calc(0.5rlh - 1px) max(var(--kicss-gutter), (100% - var(--kicss-measure)) / 2);
+  border: solid var(--kicss-rule);
+  border-width: 1px 0;
+  box-shadow: 0 0.5rlh var(--kicss-bg);
+
+  li {
+    margin: 0;
+  }
+
+  a {
+    display: block;
+    padding-block: 0.5rlh;
+  }
+}
+
+/* The header with the toggle stays at the top. It reaches over the body's padding, so the text passes under it unseen. */
+@media (width < 37.5rem) {
+  html:has(.kicss-docs-toggle) {
+    scroll-padding-block-start: 4rlh;
+  }
+
+  body > header:has(> .kicss-docs-toggle) {
+    position: sticky;
+    inset-block-start: -1rlh;
+    z-index: 1;
+    margin: -2rlh calc(-1 * var(--kicss-gutter)) 1rlh;
+    padding: 2rlh var(--kicss-gutter) 1rlh;
+    background-color: var(--kicss-bg);
+  }
+
+  /* The panel starts where the header ends, also where the header wraps. */
+  @supports (anchor-name: --_kicss-header) and (position-anchor: --_kicss-header) and (position-area: block-end span-all) {
+    body > header:has(> .kicss-docs-toggle) {
+      anchor-name: --_kicss-header;
+    }
+
+    .kicss-docs > .kicss-docs-nav:popover-open {
+      position-anchor: --_kicss-header;
+      position-area: block-end span-all;
+      inset: 0;
+      justify-self: stretch;
+      max-block-size: calc(100% - 0.5rlh);
+    }
+  }
+}
+
+/*
+ * With a basis of auto the menu is as wide as its longest item, and with 9999 it gives way long before the text. Not on
+ * paper, where there is only the text.
+ */
+@media screen and (width >= 37.5rem) {
+  body:has(> .kicss-docs) {
+    max-inline-size: calc(var(--kicss-measure) + 28ch + 2 * var(--kicss-gutter));
+  }
+
+  .kicss-docs-toggle {
+    display: none;
+  }
+
+  /* In its column the menu shows without being open. The rest undoes what browsers give a popover. */
+  .kicss-docs > .kicss-docs-nav {
+    display: block;
+    position: sticky;
+    inset: 1rlh auto auto;
+    flex: 1 9999 auto;
+    inline-size: auto;
+    min-inline-size: min-content;
+    max-inline-size: 24ch;
+    max-block-size: calc(100dvh - 2rlh);
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+  }
+}
+
+/*
+ * Headings are longer than the words of a menu, so the contents get what is left over first. 14 characters hold a
+ * prefix and a word of 11 letters. With both at 24, the text is in the middle of the window.
+ */
+@media screen and (width >= 44rem) {
+  body:has(> .kicss-docs > .kicss-toc) {
+    max-inline-size: calc(var(--kicss-measure) + 56ch + 2 * var(--kicss-gutter));
+  }
+
+  .kicss-docs > .kicss-toc {
+    display: block;
+    position: sticky;
+    inset-block-start: 1rlh;
+    flex: 9999 0 14ch;
+    max-inline-size: 24ch;
+    max-block-size: calc(100dvh - 2rlh);
+    overflow-y: auto;
+  }
+}
+
+/* On paper there is no menu to open. */
+@media print {
+  .kicss-docs-toggle {
+    display: none;
+  }
+}

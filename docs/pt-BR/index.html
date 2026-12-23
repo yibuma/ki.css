@@ -1,0 +1,70 @@
+<title>ki.css: tudo monoespaçado</title>
+<meta name="description" content="Uma pequena folha de estilos para blogs, documentação e sites pessoais, em uma única fonte monoespaçada. Para Markdown e HTML puro. Sem JavaScript.">
+
+<section class="kicss-hero">
+  <h1>ki.css<br>Tudo monoespaçado.</h1>
+  <p>Uma pequena folha de estilos para blogs, documentação e sites pessoais: cerca de 7 KB com compressão, sem JavaScript. Escreva em Markdown ou em HTML puro, acrescente uma linha, e o seu site fica com a cara deste.</p>
+  <!-- as in English -->
+  <p><a href="guide/start.html">Ler a documentação</a></p>
+</section>
+
+<h2 id="see">Veja</h2>
+<div class="kicss-tabs" role="group" aria-label="O mesmo artigo como">
+  <input type="radio" name="see" id="see-page" checked><label for="see-page">Página</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-markdown"><label for="see-markdown">Markdown</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-html"><label for="see-html">HTML</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="try">Experimente</h2>
+<p>Nada aqui usa script. Para tirar a dúvida, desative o JavaScript.</p>
+
+<h3 id="colors">Claro, escuro, mais contraste</h3>
+<p>A página segue o sistema de quem lê. Aqui, quem escolhe é você:</p>
+<div class="kicss-tabs" role="group" aria-label="Cores">
+  <input type="radio" name="colors" id="colors-light" checked><label for="colors-light">Claro</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-dark"><label for="colors-dark">Escuro</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-contrast"><label for="colors-contrast">Mais contraste</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h3 id="form">Um formulário que se valida sozinho</h3>
+<p>Clique em “Send”: o e-mail está incompleto. Este formulário é só para experimentar, então nada é enviado.</p>
+<!-- as in English -->
+
+<h3 id="dialog">Um diálogo</h3>
+<p>O botão abre, e <kbd>Esc</kbd> fecha.</p>
+<p><button type="button" commandfor="hello" command="show-modal" popovertarget="hello">Abrir</button></p>
+<dialog id="hello" popover closedby="any" aria-labelledby="hello-title">
+  <h2 id="hello-title">Olá</h2>
+  <div>
+    <p>Quem abriu isto foi o próprio navegador. A explicação está em <a href="blog/no-javascript.html">Abas, menus e diálogos sem JavaScript</a>.</p>
+    <button type="button" commandfor="hello" command="close" popovertarget="hello" popovertargetaction="hide" autofocus>Fechar</button>
+  </div>
+</dialog>
+
+<h2 id="blog">Do blog</h2>
+<ul class="kicss-posts">
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/before-you-publish.html">Antes de publicar</a></li>
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/no-javascript.html">Abas, menus e diálogos sem JavaScript</a></li>
+  <li><time datetime="2026-12-21">2026-12-21</time> <a href="blog/0-1-0.html">ki.css 0.1.0, a primeira versão</a></li>
+</ul>
+
+<h2 id="take">Leve para o seu site</h2>
+<p>Este site é a demonstração. Todas as páginas são HTML puro com a mesma folha de estilos: <a href="guide/start.html#copy">copie uma das nossas páginas</a> e coloque o seu texto.</p>

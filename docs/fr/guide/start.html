@@ -1,0 +1,77 @@
+<title>Démarrer · ki.css</title>
+<meta name="description" content="Ajouter ki.css à un site, écrire ou copier une première page, précharger la police, indiquer la langue, et savoir quoi vérifier en cas de problème.">
+
+<h1>Démarrer</h1>
+<p>Ajoutez une feuille de style et écrivez du HTML pur. Les classes ne servent que là où HTML n’a pas d’élément adapté, comme pour les onglets.</p>
+
+<h2 id="get">Installer</h2>
+<div class="kicss-tabs" role="group" aria-label="Installer via">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <!-- as in English -->
+    <p>À partir de la version 12, npm a besoin de <code>allow-git=root</code> dans le fichier <code>.npmrc</code> de votre projet pour le réinstaller.</p>
+    <p>Si votre outil regroupe vos fichiers CSS, importez ki.css dans l’un d’eux. Sinon, consultez l’onglet «&nbsp;Fichiers&nbsp;».</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">Fichiers</label>
+  <div>
+    <p>Téléchargez-le <a href="https://github.com/yibuma/ki.css/tags">depuis GitHub</a>, puis copiez les dossiers <code>dist/</code> et <code>fonts/</code> dans votre site, côte à côte.</p>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="page">Écrire une page</h2>
+<!-- as in English -->
+<p>Voilà une page complète. Pour un en-tête, un pied de page et un menu, consultez <a href="layout.html">Mise en page</a>.</p>
+
+<h2 id="copy">Copier une de nos pages</h2>
+<p>Ou partez d’une base plus complète. Ce site est en HTML pur, prenez donc la page la plus proche de la vôtre&nbsp;:</p>
+<ul>
+  <li>la <a href="../">page d’accueil</a>,</li>
+  <li>la <a href="../blog/">liste des articles</a>,</li>
+  <li>un <a href="../blog/before-you-publish.html">article</a>,</li>
+  <li>ou cette page-ci, avec un menu et un sommaire.</li>
+</ul>
+<ol>
+  <li>Appuyez sur <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>, ou <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd> sur un Mac, et enregistrez la page en «&nbsp;HTML uniquement&nbsp;». Dans Safari, ce format s’appelle «&nbsp;Source de la page&nbsp;».</li>
+  <li>Dans <code>head</code>, faites pointer les liens vers vos dossiers <code>dist</code> et <code>fonts</code>. Retirez <code>site.css</code>&nbsp;: ce fichier ne sert qu’à dessiner les cadres autour de nos exemples.</li>
+  <li>Mettez votre texte à la place du nôtre. Un outil Markdown peut le faire pour vous&nbsp;: la page lui sert alors de modèle.</li>
+</ol>
+
+<h2 id="fonts">Précharger la police</h2>
+<p>Sans ces lignes, une première visite peut afficher un instant une autre police. Placez-les avant la feuille de style.</p>
+<!-- as in English -->
+<ul>
+  <li>Chaque <code>href</code> doit pointer vers le fichier qu’utilise la feuille de style.</li>
+  <li>Le navigateur ne charge que deux des trois fichiers&nbsp;: les pages sombres utilisent une graisse plus fine.</li>
+</ul>
+
+<h2 id="language">Indiquer la langue</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>Placez cet attribut sur <code>html</code> pour toute la page, et sur chaque passage dans une autre langue.</li>
+  <li>Le chinois, le japonais et le coréen utilisent alors les polices du système, avec plus d’espace entre les lignes.</li>
+</ul>
+
+<h2 id="wrong">En cas de problème</h2>
+<dl>
+  <dt>La police n’est pas la bonne</dt>
+  <dd>La feuille de style cherche <code>fonts/</code> à côté de <code>dist/</code>. Gardez les deux dossiers côte à côte.</dd>
+  <dt>Le texte est minuscule sur un téléphone</dt>
+  <dd>La ligne <code>viewport</code> manque dans <code>head</code>.</dd>
+  <dt>Une page sombre s’ouvre sur un flash blanc</dt>
+  <dd>La ligne <code>color-scheme</code> manque dans <code>head</code>.</dd>
+  <dt>L’en-tête n’est pas sur une seule ligne</dt>
+  <dd><code>header</code> et <code>footer</code> doivent être directement dans <code>body</code>, sans rien autour.</dd>
+  <dt>Le chinois, le japonais ou le coréen s’affiche bizarrement</dt>
+  <dd><code>lang</code> est absent ou incorrect.</dd>
+  <dt>Le code est en couleurs, ou un encadré commence par [!NOTE]</dt>
+  <dd>Votre outil Markdown a besoin d’un réglage&nbsp;: voir <a href="text.html#tools">Outils Markdown</a>.</dd>
+  <dt>Votre propre CSS ne change rien</dt>
+  <dd>Il est dans une couche qui vient avant la nôtre&nbsp;: voir <a href="customize.html#css">Votre propre CSS</a>.</dd>
+</dl>

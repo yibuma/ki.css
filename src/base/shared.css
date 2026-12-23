@@ -1,0 +1,89 @@
+/* Rules that several elements and components have in common, each written once. */
+
+/* A blank line between blocks. Hugo and Jekyll wrap a code block in a div or two; the outer one is the block. */
+:where(p, ul, ol, dl, pre, blockquote, table, figure, details, hr, address, h1, h2, h3, h4, h5, h6, form, fieldset, input, select, textarea, progress, meter, .highlight, .highlighter-rouge, .markdown-alert, .kicss-breadcrumb, .kicss-field, .kicss-tabs) {
+  margin: 0 0 1rlh;
+
+  &:where(:last-child) {
+    margin-block-end: 0;
+  }
+}
+
+/* But not in a field, where the label, the control and its error follow one another. */
+:where(.kicss-field > *) {
+  margin: 0;
+}
+
+/* Lists of links have no marks and no indent; in navigation, no blank line either. */
+:is(body > header, body > footer, .kicss-breadcrumb, .kicss-docs-nav, .kicss-dropdown, .kicss-toc) :is(ul, ol),
+.kicss-tabs > ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kicss-columns,
+.kicss-posts {
+  padding: 0;
+  list-style: none;
+}
+
+/* Links below one another are half a line apart: 24px, the least WCAG 2.2 allows for targets this short (2.5.8). */
+:is(.kicss-docs-nav, .kicss-dropdown, .kicss-toc) li + li,
+:is(.kicss-docs-nav, .kicss-toc) > * * li,
+.kicss-posts > li + li {
+  margin-block-start: 0.5rlh;
+}
+
+/* Keyboard focus is an underline of 3px in the color of the text. */
+:is(a:not(:has(img, svg, video)), summary, .kicss-dropdown > button, .kicss-docs-toggle):focus-visible,
+.kicss-tabs > :focus-visible + label,
+pre:focus-visible::before,
+pre:focus-visible::after {
+  outline: none;
+  text-decoration-line: underline;
+  text-decoration-thickness: 3px;
+  text-decoration-color: currentColor;
+}
+
+/* What opens has a gray [+] before it, or [-] while it is open. */
+:is(summary, .kicss-dropdown > button)::before {
+  color: var(--kicss-muted);
+  font-weight: var(--kicss-font-weight);
+  content: "[+] " / "";
+}
+
+:is(details[open] > summary, .kicss-dropdown:has(> :popover-open) > button)::before {
+  content: "[-] " / "";
+}
+
+/*
+ * A scrollbar of our own stays visible where macOS would hide it: a 2px line at the outer edge of 6px, and all 6px under
+ * the pointer. Firefox cannot draw that, so it gets a thin gray one.
+ */
+:is(pre, table, .kicss-tabs > ul, dialog > :is(form, div)) {
+  &::-webkit-scrollbar {
+    inline-size: 6px;
+    block-size: 6px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--kicss-muted) padding-box;
+    border: 0 solid transparent;
+    border-block-start-width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:vertical {
+    border-block-start-width: 0;
+    border-inline-start-width: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb:is(:hover, :active) {
+    border-width: 0;
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--kicss-muted) transparent;
+  }
+}

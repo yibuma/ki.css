@@ -1,0 +1,55 @@
+/* Room for the scrollbar on a short page too, so the centered column stays put from page to page. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* The body is the content column, centered, with text aligned to the start. */
+body {
+  max-inline-size: calc(var(--kicss-measure) + 2 * var(--kicss-gutter));
+  margin: 0 auto;
+  padding: 2rlh var(--kicss-gutter);
+}
+
+/* Site header and footer: one line each, wrapping on narrow screens. */
+body > header,
+body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 4ch;
+
+  > * {
+    margin: 0;
+  }
+
+  /* All links in the same line, but for the list of a drop-down. */
+  :is(nav, ul, ol):not([popover], [popover] *) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2ch;
+  }
+}
+
+/*
+ * The site name stays on the left and the rest goes to the right, on a wrapped line too. The toggle of the docs menu
+ * stands before the name, so it does not count.
+ */
+body > header {
+  justify-content: flex-end;
+  column-gap: 2ch;
+  margin-block-end: 2rlh;
+
+  > :nth-child(1 of :not(.kicss-docs-toggle)) {
+    margin-inline-end: auto;
+  }
+
+  > :nth-child(2 of :not(.kicss-docs-toggle)) {
+    margin-inline-start: 2ch;
+  }
+}
+
+body > footer {
+  margin-block-start: 3rlh;
+  color: var(--kicss-muted);
+}

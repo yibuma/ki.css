@@ -1,0 +1,108 @@
+<title>Anpassen · ki.css</title>
+<meta name="description" content="So passt du ki.css an: die Ideen dahinter, eigenes CSS, Farben, hell und dunkel, Größen, Schriften.">
+
+<h1>Anpassen</h1>
+<p>Ändere mit ein paar Zeilen CSS, was du willst. Zuerst kommen die Ideen hinter der Gestaltung, damit deine Änderungen dazu passen.</p>
+
+<h2 id="why">Warum es so aussieht</h2>
+<ul>
+  <li>Eine Schrift, zwei Größen. Den Rest machen Schriftstärke, Grau und ein paar Symbole.</li>
+  <li>Abstände sind in Zeichen und Zeilen gezählt, deshalb steht alles bündig.</li>
+  <li>Die Symbole kennst du aus Markdown: ##, &gt;, -, ```.</li>
+  <li>Farbe haben nur Hinweiskästen, Fehler und gefährliche Aktionen.</li>
+  <li>Nichts verrutscht, wenn du darauf zeigst.</li>
+  <li>Links in einem Menü liegen 24px auseinander, damit ein Finger sie trifft.</li>
+  <li>Die Arbeit macht der Browser: kein Skript, das lädt, und keins, das kaputtgeht.</li>
+  <li>Eine Zeile fasst 64 Zeichen, nah an einer alten Regel für Bücher:</li>
+</ul>
+<blockquote>
+  <p>Eine Zeile mit 66 Zeichen (Buchstaben und Leerzeichen zusammengezählt) gilt weithin als ideal.</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">Eigenes CSS</h2>
+<p>Schreibe es in eine eigene Datei. Es hat Vorrang vor unserem, egal mit welchem Selektor. So verschwindet zum Beispiel das <code>##</code> vor Überschriften:</p>
+<!-- as in English -->
+<p>Unseres liegt in der Kaskadenschicht <code>kicss</code>. Liegt deins auch in einer, nenne unsere zuerst:</p>
+<!-- as in English -->
+<ul>
+  <li>Zähle auch deine Abstände in Zeilen und Zeichen: <code>1rlh</code> ist eine Zeile, <code>1ch</code> ein Zeichen.</li>
+</ul>
+
+<h2 id="colors">Farben</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li><code>light-dark()</code> nimmt zwei Farben: die erste für hell, die zweite für dunkel.</li>
+  <li>Dank der Zeile mit <code>@media</code> bleibt es bei Schwarz und Weiß, wenn jemand im System mehr Kontrast eingestellt hat.</li>
+  <li>Text braucht einen Kontrast von 4,5:1 zum Hintergrund. Prüfe <code>--kicss-fg</code> und <code>--kicss-muted</code>.</li>
+  <li>Alle Farben stehen in der <a href="reference.html#tokens">Referenz</a>.</li>
+</ul>
+
+<h2 id="themes">Hell und dunkel</h2>
+<p><small>data-theme="light" oder "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>Du brauchst sie selten: Eine Seite richtet sich nach dem System, auf dem sie gelesen wird.</li>
+  <li>Am <code>html</code>-Element gelten sie für die ganze Seite, an einem anderen nur für diesen Teil.</li>
+</ul>
+
+<h2 id="sizes">Größen</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<!-- as in English -->
+<ul>
+  <li>Alle Abstände wachsen mit dem Text. <code>--kicss-measure</code> ist seine Breite.</li>
+  <li>Für Chinesisch, Japanisch und Koreanisch gibt es <code>--kicss-line-height-cjk</code>.</li>
+</ul>
+
+<h2 id="font">Schrift</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<!-- as in English -->
+<ul>
+  <li>Binde sie mit <code>@font-face</code> ein und lade ihre Dateien früh, nicht unsere.</li>
+  <li>Willst du gar keine Schrift laden, schreibe nur <code>var(--kicss-font-system)</code> und setze <code>--kicss-letter-top</code> auf 0.38.</li>
+  <li>Sitzt der Titel einer Dokumentationsseite höher oder tiefer als das Menü daneben, ändere <code>--kicss-letter-top</code>. Unser Wert ist 0.29. Für Chinesisch, Japanisch und Koreanisch gibt es <code>--kicss-letter-top-cjk</code> mit dem Wert 0.4.</li>
+  <li>Ligaturen sind aus, <code>=&gt;</code> bleibt also zwei Zeichen. Willst du sie verbinden, setze <code>font-variant-ligatures: normal</code>.</li>
+</ul>
+
+<h2 id="cjk">Chinesisch, Japanisch und Koreanisch</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>Die Schriftzeichen dieser Sprachen kommen aus den Schriften des Systems. Unter Linux ist das Noto Sans CJK, sonst eine von diesen:</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Sprache</th>
+      <th>Mac und iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chinesisch vereinfacht</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>Chinesisch traditionell</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>Japanisch</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>Koreanisch</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>Eine andere Schrift legst du für die jeweilige Sprache fest:</p>
+<!-- as in English -->
+<ul>
+  <li>Lass <code>var(--kicss-font)</code> vorn stehen, damit lateinische Buchstaben und Ziffern gleich bleiben.</li>
+  <li>Zeilen in diesen Sprachen sind höher: <code>--kicss-line-height-cjk</code> ist 1.25rem.</li>
+</ul>

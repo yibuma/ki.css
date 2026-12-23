@@ -1,0 +1,109 @@
+<title>Avant de publier · ki.css</title>
+<meta name="description" content="Une liste de contrôle pour une nouvelle page&nbsp;: les mots, les images, le téléphone, le clavier, le mode sombre, les autres langues.">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="Fil d’Ariane">
+    <ol>
+      <li><a href="../">Accueil</a></li>
+      <li><a href="./">Blog</a></li>
+      <li aria-current="page">Avant de publier</li>
+    </ol>
+  </nav>
+
+  <h1>Avant de publier</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>Une page s’affiche toujours bien là où vous l’avez écrite. Cette liste s’occupe du reste&nbsp;: un téléphone, le mode sombre, un clavier, une autre langue. Cochez les cases au fur et à mesure.</p>
+
+  <div class="markdown-alert markdown-alert-note">
+    <p class="markdown-alert-title">Note</p>
+    <p>Vos coches ne sont pas enregistrées. Pour la page suivante, vous repartez de zéro.</p>
+  </div>
+
+  <h2 id="words">Les mots</h2>
+  <ul>
+    <li><label><input type="checkbox"> Le titre dit de quoi parle la page.</label></li>
+    <li><label><input type="checkbox"> Chaque lien dit où il mène. «&nbsp;Ici&nbsp;» n’est pas une destination.</label></li>
+    <li><label><input type="checkbox"> Les abréviations sont expliquées. Survolez <abbr title="Cascading Style Sheets, feuilles de style en cascade">CSS</abbr> pour voir comment.</label></li>
+    <li><label><input type="checkbox"> Les petits chiffres sont vraiment petits&nbsp;: CO<sub>2</sub>, 10<sup>3</sup>.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">Astuce</p>
+    <p>Lisez votre texte à voix haute. Là où vous manquez de souffle, la phrase est trop longue.</p>
+  </div>
+
+  <h2 id="pictures">Les images, les tableaux, le code</h2>
+  <ul>
+    <li><label><input type="checkbox"> Chaque image a</label>
+      <ul>
+        <li><label><input type="checkbox"> un <code>alt</code> qui dit ce qu’elle montre,</label></li>
+        <li><label><input type="checkbox"> un <code>width</code> et un <code>height</code>, pour que le texte ne saute pas.</label></li>
+      </ul>
+    </li>
+    <li><label><input type="checkbox"> Ce qui défile a <code>tabindex="0"</code>&nbsp;: le code long et les tableaux larges.</label></li>
+  </ul>
+
+  <h2 id="phone">Sur un téléphone</h2>
+  <ul>
+    <li><label><input type="checkbox"> Rien ne dépasse à droite.</label></li>
+    <li><label><input type="checkbox"> Le titre se coupe au bon endroit. Une ligne de titre contient 22&nbsp;caractères<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</label></li>
+  </ul>
+
+  <h2 id="keyboard">Au clavier</h2>
+  <ol>
+    <li>Cliquez en haut de la page, puis laissez la souris tranquille.</li>
+    <li>Appuyez sur <kbd>Tab</kbd> jusqu’à la fin de la page&nbsp;:
+      <ol>
+        <li>Vous voyez toujours où vous êtes.</li>
+        <li>Aucun lien, aucun champ, aucun bouton n’est oublié.</li>
+      </ol>
+    </li>
+    <li>Ouvrez un menu avec <kbd>Entrée</kbd> et fermez-le avec <kbd>Échap</kbd>.</li>
+  </ol>
+  <div class="markdown-alert markdown-alert-important">
+    <p class="markdown-alert-title">Important</p>
+    <p>Sur un Mac, Safari saute les liens tant que vous n’avez pas activé l’option dans ses réglages, sous «&nbsp;Avancés&nbsp;».</p>
+  </div>
+
+  <h2 id="dark">En mode sombre</h2>
+  <ul>
+    <li><label><input type="checkbox"> La page s’affiche bien quand votre système est en mode sombre.</label></li>
+    <li><label><input type="checkbox"> Les images aussi.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-warning">
+    <p class="markdown-alert-title">Avertissement</p>
+    <p>Une image à fond blanc, c’est une lampe dans une pièce sombre. Supprimez le fond.</p>
+  </div>
+
+  <h2 id="languages">Dans d’autres langues</h2>
+  <ul>
+    <li><label><input type="checkbox"> <code>html</code> a le bon <code>lang</code>, et chaque passage dans une autre langue aussi.</label></li>
+  </ul>
+  <p>Cela change même le dessin des lettres. Voici un même caractère, d’abord en chinois, puis en japonais&nbsp;: <span lang="zh-Hans">直</span>&nbsp;<span lang="ja">直</span></p>
+
+  <h2 id="after">Une fois en ligne</h2>
+  <p>Il restait une erreur&nbsp;? Montrez ce que vous avez changé&nbsp;: «&nbsp;Le bateau part à <del>neuf</del> <ins>dix</ins>&nbsp;heures.&nbsp;»</p>
+  <div class="markdown-alert markdown-alert-caution">
+    <p class="markdown-alert-title">Attention</p>
+    <p>Ce qui a été en ligne une fois peut rester dans une archive, même si vous supprimez la page.</p>
+  </div>
+
+  <h2 id="questions">Questions</h2>
+  <details>
+    <summary>Y a-t-il un outil pour cela&nbsp;?</summary>
+    <p>En partie. Lighthouse, fourni avec Chrome, trouve les contrastes trop faibles et les éléments sans nom. Il ne peut pas savoir si un <code>alt</code> dit vrai.</p>
+  </details>
+  <details>
+    <summary>ki.css ne s’en occupe pas&nbsp;?</summary>
+    <p>Si, de sa part du travail&nbsp;: les couleurs, les tailles, et ce que vous voyez quand vous utilisez le clavier. Les mots, les images et <code>lang</code>, c’est la vôtre.</p>
+  </details>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">Notes de bas de page</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Sur un téléphone de 360&nbsp;pixels de large, comme il y en a beaucoup. <a href="#fnref-1" data-footnote-backref aria-label="Retour à l’appel de note 1">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

@@ -1,0 +1,55 @@
+/*
+ * Ioskeley Mono v2.2.0 by Ahmed Hatem, unmodified. The text is 350 in dark mode and 400 in light mode, and 700 is bold; a
+ * page downloads only the faces it uses. The paths lead from dist/ as well as from here.
+ *
+ * fallback waits 0.1s for the font, enough for a cached one, so a page does not redraw its text when it is loaded again.
+ * font-size-adjust would also keep the lines of a first visit, but in Safari it shrinks emoji to less than half.
+ */
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 350;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-SemiLight.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 350;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-SemiLightItalic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-Regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-Bold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("../fonts/ioskeley-mono/IoskeleyMono-BoldItalic.woff2") format("woff2");
+}

@@ -1,0 +1,369 @@
+/* Labels sit on their own line above the control. */
+label {
+  display: block;
+}
+
+/* Older versions of Firefox fade it as well. */
+::placeholder {
+  color: var(--kicss-muted);
+  opacity: 1;
+}
+
+/* ---- Text fields, selects and text areas ---- */
+
+/*
+ * A field is a dashed line, a blank to fill in. The style of the line says where you are, its color whether the value is
+ * right, so an invalid one keeps its red. With the line, a field is one line taller than its text.
+ */
+input:is(:not([type]), [type="text"], [type="email"], [type="password"], [type="search"], [type="url"], [type="tel"], [type="number"], [type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]),
+select,
+textarea {
+  display: block;
+  inline-size: 100%;
+  padding: 0.5rlh 0 calc(0.5rlh - 1px);
+  background: transparent;
+  border: 0 dashed var(--kicss-muted);
+  border-block-end-width: 1px;
+  border-radius: 0;
+  appearance: none;
+
+  &:enabled:not(:user-invalid, [aria-invalid="true"]):is(:hover, :focus-visible) {
+    border-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-style: solid;
+  }
+
+  &:disabled {
+    border-color: var(--kicss-rule);
+  }
+}
+
+/* The parts of a date or a time are taller than a line; keep these fields as tall as the others. */
+input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
+  block-size: calc(1lh + 1rlh);
+
+  /* An iPhone centers the value. */
+  &::-webkit-date-and-time-value {
+    text-align: inherit;
+  }
+}
+
+/* The native size and cols attributes give a width in characters. */
+input[size],
+textarea[cols] {
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+
+/* A small down-pointing triangle, drawn in the text color. */
+select:not([multiple], [size]:not([size="1"])) {
+  padding-inline-end: 3ch;
+  background: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0) right 1ch center / 1ch 0.5ch no-repeat;
+}
+
+/* List boxes and text areas show several lines, so they get a full frame. */
+select:is([multiple], [size]:not([size="1"])),
+textarea {
+  padding: calc(0.5rlh - 1px) calc(1ch - 1px);
+  border-width: 1px;
+}
+
+/* One line for each option. Safari keeps its own height, a third of a pixel short of a line. */
+select:is([multiple], [size]:not([size="1"])) option {
+  min-block-size: 1rlh;
+  padding-block: 0;
+}
+
+textarea {
+  resize: vertical;
+
+  &:not([rows]) {
+    min-block-size: calc(4lh + 1rlh);
+  }
+
+  &:not([rows], [cols]) {
+    field-sizing: content;
+  }
+}
+
+/* ---- Checkboxes and radio buttons ---- */
+
+/* The space after the box in the markup separates it from its text. */
+input:is([type="checkbox"], [type="radio"]) {
+  inline-size: 1em;
+  block-size: 1em;
+  margin: 0;
+  vertical-align: -0.15em;
+  background-color: transparent;
+  border: 1px solid;
+  border-radius: 0;
+  appearance: none;
+  cursor: pointer;
+
+  /* <input id="x" type="checkbox"> <label for="x">: keep the text on the same line. */
+  + label {
+    display: inline;
+  }
+
+  &[type="radio"] {
+    border-radius: 50%;
+  }
+
+  &:enabled:not(:checked):hover {
+    background-color: var(--kicss-fill);
+  }
+
+  /* Checked: filled, with a gap of background color inside the border. */
+  &:checked {
+    background-color: currentColor;
+    box-shadow: inset 0 0 0 2px var(--kicss-bg);
+  }
+
+  &[type="checkbox"]:indeterminate {
+    background: linear-gradient(currentColor 0 0) center / calc(100% - 4px) 2px no-repeat;
+  }
+
+  /* Disabled: a gray tile without a frame. Not in a list, where a box is a task: Markdown tools disable all of those. */
+  @media (forced-colors: none) {
+    &:disabled:not(li *) {
+      --_kicss-tile: color-mix(in srgb, var(--kicss-fg) 20%, var(--kicss-bg));
+      border-color: var(--_kicss-tile);
+
+      &:not(:checked) {
+        background-color: var(--_kicss-tile);
+      }
+
+      /* The tile is the border here. A shadow, as above, would leave a dark rim on a radio button. */
+      &:checked {
+        background-clip: padding-box;
+        border-width: 3px;
+        box-shadow: none;
+      }
+    }
+  }
+
+  &:disabled:not(li *) + label,
+  label:has(> &:disabled):not(li *) {
+    color: var(--kicss-muted);
+
+    @media (forced-colors: active) {
+      color: GrayText;
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-width: 2px;
+  }
+
+  &:is(:user-invalid, [aria-invalid="true"]) {
+    border-style: dashed;
+  }
+}
+
+/*
+ * Text beside a box wraps under itself, not under the box. The two are in a label, or in a list item or its paragraph, as
+ * Markdown tools write a task.
+ */
+:is(label, li, li > p):has(> input:is([type="checkbox"], [type="radio"]):first-child) {
+  padding-inline-start: calc(1em + 1ch);
+  text-indent: calc(-1em - 1ch);
+
+  > * {
+    text-indent: 0;
+  }
+
+  > :is(ul, ol) {
+    margin-inline-start: calc(-1em - 1ch);
+  }
+}
+
+/* ---- Bars, sliders and colors ---- */
+
+/* A bar takes a line, and is 1em tall in the middle of it: the rest is a border you cannot see, so its frame is a shadow. */
+progress,
+meter {
+  display: block;
+  inline-size: 100%;
+  block-size: 1rlh;
+  background: transparent;
+  border: solid transparent;
+  border-width: calc((1rlh - 1em) / 2) 0;
+  box-shadow: inset 0 0 0 1px;
+  appearance: none;
+}
+
+/* Chromium centers a half-height bar in the middle grid row; fill the whole box instead. */
+progress::-webkit-progress-bar,
+meter::-webkit-meter-bar {
+  grid-row: 1 / -1;
+  background: transparent;
+}
+
+progress::-webkit-progress-value,
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value {
+  background: currentColor;
+}
+
+progress::-moz-progress-bar,
+meter::-moz-meter-bar {
+  background: currentColor;
+}
+
+input[type="range"] {
+  display: block;
+  inline-size: 100%;
+  block-size: 1rlh;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+
+  &::-webkit-slider-runnable-track {
+    block-size: 1px;
+    background: currentColor;
+  }
+
+  /* An iPhone gives it a shadow. */
+  &::-webkit-slider-thumb {
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: calc(0.5px - 0.5em);
+    background: currentColor;
+    box-shadow: none;
+    appearance: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    &::-webkit-slider-runnable-track {
+      block-size: 2px;
+    }
+
+    &::-webkit-slider-thumb {
+      margin-block-start: calc(1px - 0.5em);
+    }
+  }
+}
+
+/* The same in Firefox, where the thumb is 1em square already. Not nested; index.css says why. */
+input[type="range"]::-moz-range-track {
+  block-size: 1px;
+  background: currentColor;
+}
+
+input[type="range"]:focus-visible::-moz-range-track {
+  block-size: 2px;
+}
+
+input[type="range"]::-moz-range-thumb {
+  background: currentColor;
+  border: 0;
+  border-radius: 0;
+}
+
+/* On an iPhone it is a circle, and narrower than two lines. */
+input[type="color"] {
+  display: block;
+  min-inline-size: 2rlh;
+  block-size: 2rlh;
+}
+
+/* ---- Groups ---- */
+
+/* A group without a frame: the legend on its own line, the controls indented under it. */
+fieldset {
+  min-inline-size: 0;
+  padding: 0;
+  padding-inline-start: 2ch;
+  border: 0;
+}
+
+/* A legend sits inside the fieldset's padding, so pull it back to the edge. */
+legend {
+  margin-inline-start: -2ch;
+  padding: 0;
+}
+
+/*
+ * The buttons that end a form or a dialog are at its right. A form without fields is only a button that posts, and stays
+ * in the text. A single button is not in a line of text, so its margin makes up the rest of one: 1em and 4px are its
+ * height without the bottom edge.
+ */
+:is(form:has(input:not([type="hidden"], [type="submit"]), select, textarea), dialog > :is(form, div)) {
+  display: flow-root;
+
+  > :is(button:only-of-type, input[type="submit"]) {
+    display: block;
+    margin-block-end: calc(1rlh - 1em - 4px - var(--_kicss-edge));
+    margin-inline-start: auto;
+  }
+
+  > p:has(> :is(button, input[type="submit"])):not(:has(> label)) {
+    text-align: end;
+  }
+}
+
+/* ---- Disabled and invalid ---- */
+
+/* An iPhone fades a disabled field to 40%, and Chrome a disabled select to 70%: too pale for gray text. */
+:is(input, select, textarea, button):disabled,
+input[type="file"]:disabled::file-selector-button {
+  color: var(--kicss-muted);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/*
+ * Invalid once the user has left the field, or when the server says so. So that this does not rest on color alone, a
+ * .kicss-field marks its label with a "!", and a box turns dashed.
+ */
+:is(input, select, textarea):is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--kicss-caution);
+}
+
+@keyframes kicss-shake {
+  0% {
+    translate: -0.125rem;
+  }
+
+  50% {
+    translate: 0.125rem;
+  }
+}
+
+/* Shake twice at the moment an invalid field is left. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(input, select, textarea):user-invalid:not(:focus) {
+    animation: kicss-shake 0.1s step-end 2;
+  }
+}
+
+/* Forced colors drop backgrounds and shadows; put the drawn states back. */
+@media (forced-colors: active) {
+  input:is([type="checkbox"], [type="radio"]):checked,
+  input[type="checkbox"]:indeterminate,
+  input[type="range"],
+  select:not([multiple], [size]:not([size="1"])),
+  progress,
+  meter {
+    --kicss-bg: Canvas;
+    forced-color-adjust: none;
+    color: CanvasText;
+
+    &:is(input, select) {
+      border-color: currentColor;
+    }
+  }
+
+  select:not([multiple], [size]:not([size="1"])):disabled,
+  input:is([type="checkbox"], [type="radio"]):disabled:not(li *) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

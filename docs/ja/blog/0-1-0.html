@@ -1,0 +1,73 @@
+<title>ki.css 0.1.0 · ki.css</title>
+<meta name="description" content="最初のリリース：含まれるもの、ファイルサイズ、含まれないもの。">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="../">ホーム</a></li>
+      <li><a href="./">ブログ</a></li>
+      <li aria-current="page">0.1.0</li>
+    </ol>
+  </nav>
+
+  <h1>ki.css 0.1.0</h1>
+  <p><small><time datetime="2026-12-21">2026-12-21</time></small></p>
+
+  <p>最初のリリースです。1 つのスタイルシートで、サイト全体を 1 つの等幅フォント<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>で組みます。素の HTML にスタイルを付けるので、手書きのページも Markdown で書いたページも、クラスを足さずにきれいに仕上がります。</p>
+
+  <h2 id="in">含まれるもの</h2>
+  <ul>
+    <li>本文、リスト、コード、表、図、脚注、フォーム</li>
+    <li>ヘッダーとフッターのあるページと、メニューと目次のあるドキュメントページ</li>
+    <li><a href="no-javascript.html">JavaScript なし</a>で動くタブ、ドロップダウン、ダイアログ、エラーメッセージ</li>
+    <li>ライト、ダーク、高コントラスト用の白黒</li>
+    <li>中国語、日本語、韓国語（システムのフォントで表示）</li>
+  </ul>
+
+  <h2 id="size">ファイルサイズ</h2>
+  <table>
+    <caption>初めてのアクセスで読み込むもの（KB）</caption>
+    <thead>
+      <tr>
+        <th>ファイル</th>
+        <th style="text-align: end">サイズ</th>
+        <th>割合</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>スタイルシート</td>
+        <td style="text-align: end">7</td>
+        <td><meter max="200" value="7" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+      <tr>
+        <td>標準のフォント</td>
+        <td style="text-align: end">96</td>
+        <td><meter max="200" value="96" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+      <tr>
+        <td>太字のフォント</td>
+        <td style="text-align: end">97</td>
+        <td><meter max="200" value="97" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>ほとんどがフォントです。大きすぎる場合は、<a href="../guide/customize.html#font">システムのフォントを使えば</a>、7&nbsp;KB だけで済みます。</p>
+
+  <h2 id="out">含まれないもの</h2>
+  <p>JavaScript、アイコン、コードの色分け<sup><a href="#fn-2" id="fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup>はありません。</p>
+
+  <p>試してみるなら、ドキュメントの「<a href="../guide/start.html">はじめに</a>」を読んでください。</p>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">脚注</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Ioskeley Mono（作者は Ahmed Hatem、ライセンスは SIL Open Font License）。<a href="#fnref-1" data-footnote-backref aria-label="本文の注 1 に戻る">↩</a></p>
+      </li>
+      <li id="fn-2">
+        <p>必要なら、好きなシンタックスハイライターを追加してください。<a href="#fnref-2" data-footnote-backref aria-label="本文の注 2 に戻る">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

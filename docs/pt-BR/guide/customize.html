@@ -1,0 +1,108 @@
+<title>Personalizar · ki.css</title>
+<meta name="description" content="Deixe o ki.css com a sua cara: as ideias por trás dele, seu próprio CSS, cores, claro e escuro, tamanhos, fontes.">
+
+<h1>Personalizar</h1>
+<p>Mude o que quiser com algumas linhas de CSS. As ideias por trás do design vêm primeiro, para que as suas mudanças combinem com elas.</p>
+
+<h2 id="why">Por que é assim</h2>
+<ul>
+  <li>Uma fonte, dois tamanhos. O peso, o cinza e alguns símbolos fazem o resto.</li>
+  <li>Os espaços são medidos em caracteres e linhas, por isso tudo se alinha.</li>
+  <li>Os símbolos são os mesmos que você digita em Markdown: ##, &gt;, -, ```.</li>
+  <li>Só têm cor as caixas de aviso, os erros e as ações perigosas.</li>
+  <li>Nada se mexe quando você passa o mouse.</li>
+  <li>Os links de um menu ficam a 24px um do outro, para o dedo não errar.</li>
+  <li>Quem trabalha é o navegador: não há script para carregar nem para quebrar.</li>
+  <li>Em cada linha cabem 64 caracteres, perto do que manda uma antiga regra dos livros:</li>
+</ul>
+<blockquote>
+  <p>A linha de 66 caracteres (contando letras e espaços) é amplamente considerada ideal.</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">Seu próprio CSS</h2>
+<p>Escreva o seu CSS em um arquivo separado. Ele prevalece sobre o nosso, seja qual for o seletor. Isto, por exemplo, tira o <code>##</code> dos títulos:</p>
+<!-- as in English -->
+<p>O nosso fica em uma camada de cascata, <code>kicss</code>. Se o seu também ficar em uma, declare a nossa primeiro:</p>
+<!-- as in English -->
+<ul>
+  <li>Meça também os seus espaços em linhas e caracteres: <code>1rlh</code> é uma linha, <code>1ch</code> é um caractere.</li>
+</ul>
+
+<h2 id="colors">Cores</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li><code>light-dark()</code> recebe duas cores: a primeira para o modo claro, a segunda para o escuro.</li>
+  <li>A linha <code>@media</code> mantém o preto e branco para quem pede mais contraste ao sistema.</li>
+  <li>O texto precisa de um contraste de 4,5:1 com o fundo: confira <code>--kicss-fg</code> e <code>--kicss-muted</code>.</li>
+  <li>Todas as cores estão na <a href="reference.html#tokens">Referência</a>.</li>
+</ul>
+
+<h2 id="themes">Claro e escuro</h2>
+<p><small>data-theme="light" ou "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>Você raramente vai precisar desses atributos: a página segue o sistema de quem lê.</li>
+  <li>Em <code>html</code>, eles valem para a página toda; em outro elemento, só para aquela parte.</li>
+</ul>
+
+<h2 id="sizes">Tamanhos</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<!-- as in English -->
+<ul>
+  <li>Todos os espaços crescem com o texto. <code>--kicss-measure</code> é a largura dele.</li>
+  <li>Chinês, japonês e coreano têm uma variável só deles: <code>--kicss-line-height-cjk</code>.</li>
+</ul>
+
+<h2 id="font">Fonte</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<!-- as in English -->
+<ul>
+  <li>Carregue a sua com <code>@font-face</code> e pré-carregue os arquivos dela, não os nossos.</li>
+  <li>Para não carregar fonte nenhuma, escreva só <code>var(--kicss-font-system)</code> e defina <code>--kicss-letter-top</code> como 0.38.</li>
+  <li>Se o título de uma página de documentação ficar mais alto ou mais baixo que o menu ao lado, mude <code>--kicss-letter-top</code>. O nosso valor é 0.29. Chinês, japonês e coreano têm <code>--kicss-letter-top-cjk</code>, que vale 0.4.</li>
+  <li>As ligaturas estão desativadas, por isso <code>=&gt;</code> continua sendo dois caracteres. Para juntá-los, defina <code>font-variant-ligatures: normal</code>.</li>
+</ul>
+
+<h2 id="cjk">Chinês, japonês e coreano</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>Os caracteres desses idiomas vêm das fontes do sistema. No Linux, é a Noto Sans CJK; nos outros, uma destas:</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Idioma</th>
+      <th>Mac e iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chinês simplificado</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>Chinês tradicional</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>Japonês</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>Coreano</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>Para usar outra, defina-a para o idioma em questão:</p>
+<!-- as in English -->
+<ul>
+  <li>Mantenha <code>var(--kicss-font)</code> em primeiro lugar, para que as letras latinas e os algarismos continuem iguais.</li>
+  <li>As linhas desses idiomas são mais altas: <code>--kicss-line-height-cjk</code> é 1.25rem.</li>
+</ul>

@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+
+  /* Warm grays. Every color of text, here and below, keeps at least 4.5:1 against the background. */
+  --kicss-bg: light-dark(#ffffff, #1c1917);
+  --kicss-fg: light-dark(#44403c, #b0aaa4);
+  --kicss-muted: light-dark(#78716c, #8f8882);
+  --kicss-rule: light-dark(#e7e5e4, #302c29);
+  --kicss-fill: light-dark(#f2f1f0, #2b2725);
+
+  /* For callouts, errors and danger buttons. All have one OKLCH lightness and chroma: 0.55 0.10, and 0.72 0.09 in dark. */
+  --kicss-note: light-dark(#4773ab, #7ea7dc);
+  --kicss-tip: light-dark(#428252, #7bb587);
+  --kicss-important: light-dark(#7f62a0, #b296d2);
+  --kicss-warning: light-dark(#936823, #c69d63);
+  --kicss-caution: light-dark(#a45951, #d78f86);
+
+  /* Body weight is lighter in dark mode, where light text looks heavier. */
+  --kicss-font-weight: 400;
+  --kicss-font-weight-bold: 700;
+
+  /* The system's own fonts, for macOS, Windows and Linux. They stand in while Ioskeley Mono loads, or if it is missing. */
+  --kicss-font-system: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Mono", Consolas, "DejaVu Sans Mono", "Liberation Mono", "Noto Sans Mono";
+  --kicss-font: "Ioskeley Mono", var(--kicss-font-system);
+
+  /* How far the tops of capitals, and of CJK characters, reach above the middle of a line, in font sizes. */
+  --kicss-letter-top: 0.29;
+  --kicss-letter-top-cjk: 0.4;
+
+  /* CJK characters fill the whole square, so their lines are further apart. 38 of them fit into 64ch. */
+  --kicss-font-size: 0.75rem;
+  --kicss-font-size-large: 1.5rem;
+  --kicss-line-height: 1rem;
+  --kicss-line-height-cjk: 1.25rem;
+  --kicss-measure: 64ch;
+  --kicss-gutter: 4ch;
+}
+
+/* Less space at the sides of a phone, also on its side, and of a small tablet. */
+@media (width < 48rem) {
+  :root {
+    --kicss-gutter: 2ch;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kicss-font-weight: 350;
+  }
+}
+
+/* More contrast: pure black and white, and no grays for text or rules. */
+@media (prefers-contrast: more) {
+  :root {
+    --kicss-fg: light-dark(#000, #fff);
+    --kicss-bg: light-dark(#fff, #000);
+    --kicss-muted: var(--kicss-fg);
+    --kicss-rule: var(--kicss-fg);
+  }
+}
+
+/* Pin a theme on any element, for example to show themes side by side. */
+[data-theme="light"] {
+  color-scheme: light;
+  --kicss-font-weight: 400;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --kicss-font-weight: 350;
+}
+
+[data-contrast="more"] {
+  --kicss-fg: light-dark(#000, #fff);
+  --kicss-bg: light-dark(#fff, #000);
+  --kicss-muted: var(--kicss-fg);
+  --kicss-rule: var(--kicss-fg);
+}

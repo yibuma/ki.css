@@ -1,0 +1,70 @@
+<title>ki.css&nbsp;: tout en chasse fixe</title>
+<meta name="description" content="Une petite feuille de style qui compose blogs, documentations et sites personnels dans une seule police à chasse fixe. Pour Markdown et HTML pur. Sans JavaScript.">
+
+<section class="kicss-hero">
+  <h1>ki.css<br>Tout en chasse fixe.</h1>
+  <p>Une petite feuille de style pour blogs, documentations et sites personnels&nbsp;: environ 7&nbsp;ko une fois compressée, aucun JavaScript. Écrivez en Markdown ou en HTML pur, ajoutez une ligne, et votre site ressemblera à celui-ci.</p>
+  <!-- as in English -->
+  <p><a href="guide/start.html">Lire la documentation</a></p>
+</section>
+
+<h2 id="see">À voir</h2>
+<div class="kicss-tabs" role="group" aria-label="Le même article en version">
+  <input type="radio" name="see" id="see-page" checked><label for="see-page">Page</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-markdown"><label for="see-markdown">Markdown</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-html"><label for="see-html">HTML</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="try">À essayer</h2>
+<p>Il n’y a aucun script derrière tout cela. Pour vous en assurer, désactivez JavaScript.</p>
+
+<h3 id="colors">Clair, sombre, plus de contraste</h3>
+<p>Une page suit les réglages système de chaque lecteur. Ici, vous pouvez choisir&nbsp;:</p>
+<div class="kicss-tabs" role="group" aria-label="Couleurs">
+  <input type="radio" name="colors" id="colors-light" checked><label for="colors-light">Clair</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-dark"><label for="colors-dark">Sombre</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-contrast"><label for="colors-contrast">Plus de contraste</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h3 id="form">Un formulaire qui se vérifie tout seul</h3>
+<p>Appuyez sur «&nbsp;Send&nbsp;»&nbsp;: l’adresse est incomplète. Ce formulaire est juste là pour essayer, rien n’est envoyé.</p>
+<!-- as in English -->
+
+<h3 id="dialog">Une boîte de dialogue</h3>
+<p>Le bouton l’ouvre, et <kbd>Échap</kbd> la ferme.</p>
+<p><button type="button" commandfor="hello" command="show-modal" popovertarget="hello">Ouvrir</button></p>
+<dialog id="hello" popover closedby="any" aria-labelledby="hello-title">
+  <h2 id="hello-title">Bonjour</h2>
+  <div>
+    <p>Le navigateur a ouvert ceci tout seul. Le principe est expliqué dans <a href="blog/no-javascript.html">Onglets, menus et boîtes de dialogue sans JavaScript</a>.</p>
+    <button type="button" commandfor="hello" command="close" popovertarget="hello" popovertargetaction="hide" autofocus>Fermer</button>
+  </div>
+</dialog>
+
+<h2 id="blog">Sur le blog</h2>
+<ul class="kicss-posts">
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/before-you-publish.html">Avant de publier</a></li>
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/no-javascript.html">Onglets, menus et boîtes de dialogue sans JavaScript</a></li>
+  <li><time datetime="2026-12-21">2026-12-21</time> <a href="blog/0-1-0.html">ki.css 0.1.0, la première version</a></li>
+</ul>
+
+<h2 id="take">À emporter</h2>
+<p>La démo, c’est ce site. Toutes les pages sont en HTML pur, avec la même feuille de style&nbsp;: il suffit de <a href="guide/start.html#copy">copier une de nos pages</a> et d’y mettre votre texte.</p>

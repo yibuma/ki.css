@@ -1,0 +1,64 @@
+<title>Formulare · ki.css</title>
+<meta name="description" content="Felder, Auswahl, Buttons, Fehlermeldungen, Dialoge, Regler und Balken, alles ohne JavaScript.">
+
+<h1>Formulare</h1>
+<p>Für alles, was man ausfüllt, auswählt oder bestätigt. Zusammen ergeben die Beispiele ein Formular, mit dem man ein Problem auf einer Website meldet. Probiere sie aus: Dahinter steckt kein JavaScript.</p>
+
+<h2 id="fields">Felder</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>Ein kurzes Feld, ein deaktiviertes und eine Liste, die immer offen ist:</p>
+<!-- example: fields-more -->
+<ul>
+  <li>Jedes Feld braucht ein <code>label</code>. Dessen <code>for</code> ist die <code>id</code> des Felds.</li>
+  <li><code>size</code> ist die Breite eines Textfelds in Zeichen. Für mehrzeilige Textfelder nimm <code>cols</code>.</li>
+  <li>Mehrzeilige Textfelder wachsen mit dem Text, wenn der Browser das kann. Mit <code>rows</code> behalten sie ihre Höhe.</li>
+</ul>
+
+<h2 id="choices">Auswahl</h2>
+<p><small>fieldset, legend, input type="radio" oder "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>Setze das Kästchen in sein <code>label</code>, dann ein Leerzeichen, dann den Text.</li>
+  <li>Radiobuttons zur selben Frage haben denselben <code>name</code>.</li>
+</ul>
+
+<h2 id="buttons">Buttons</h2>
+<p><small>button, data-variant="primary" oder "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>„primary“ bekommt nur ein Button im Formular: der für die wichtigste Aktion. „danger“ ist für alles, was sich nicht rückgängig machen lässt.</li>
+  <li>Setze die Buttons am Ende eines Formulars in ein eigenes <code>p</code>, den wichtigsten zuletzt. Dann rücken sie nach rechts.</li>
+  <li>Ein einzelner Button am Ende braucht kein <code>p</code>.</li>
+</ul>
+
+<h2 id="errors">Fehler</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>Drücke auf „Send“: Die Adresse ist unvollständig. Die Meldung ist zu sehen, solange man im Feld ist oder darauf zeigt.</li>
+  <li>Beschränke sie auf eine Zeile und sage, was zu tun ist. Der Platz für die Zeile ist immer da, deshalb verrutscht nichts.</li>
+  <li>Dank <code>aria-describedby</code> lesen Screenreader sie vor. Bei einem Fehler, den erst der Server findet, ergänze <code>aria-invalid="true"</code>, wie bei „Title of the report“.</li>
+  <li>Der Browser zeigt zusätzlich eine eigene Meldung. <code>novalidate</code> am <code>form</code> schaltet sie ab, aber dann wird das Formular auch mit Fehlern abgeschickt.</li>
+</ul>
+
+<h2 id="dialogs">Dialoge</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>Ein langer Text lässt sich unter dem Titel scrollen. Das ist die Lizenz unserer Schrift:</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>Zuerst kommt der Titel, dann ein <code>form</code> oder <code>div</code> mit dem Rest. Ist der lang, gib ihm <code>tabindex="0"</code> und <code>autofocus</code>, damit beim Öffnen die erste Zeile zu sehen ist.</li>
+  <li>Ein Button nennt seinen Dialog zweimal: <code>commandfor</code> ist für neue Browser, <code>popovertarget</code> für ältere.</li>
+  <li>Im Beispiel schließt „Delete“ nur den Dialog. In deinem Dialog schreibst du <code>method="post"</code> und die Adresse, die das Löschen übernimmt.</li>
+  <li>Gib jedem Dialog einen Button, der ihn schließt. In manchen Versionen von Safari reicht ein Klick daneben nicht.</li>
+</ul>
+
+<h2 id="bars">Regler und Balken</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>Nimm <code>progress</code> für etwas, das fertig wird, und <code>meter</code> für einen Stand, der steigt und fällt.</li>
+  <li>In einer Tabelle wird aus <code>meter</code> ein kleines Diagramm, siehe <a href="../blog/0-1-0.html#size">Wie groß es ist</a>.</li>
+</ul>

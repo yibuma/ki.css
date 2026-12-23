@@ -1,0 +1,37 @@
+/* Everything is monospace, so inline code is marked with gray backticks instead. */
+:not(pre) > code {
+  &::before,
+  &::after {
+    color: var(--kicss-muted);
+    content: "`" / "";
+  }
+}
+
+/* Code stands between gray ``` fences, as in Markdown. data-language adds the language to the first one. */
+pre {
+  padding-inline-start: 4ch;
+  overflow-x: auto;
+  tab-size: 4;
+
+  &::before,
+  &::after {
+    display: block;
+    margin-inline-start: -4ch;
+    color: var(--kicss-muted);
+    content: "```" / "";
+  }
+
+  &[data-language]::before {
+    content: "```" attr(data-language) / "";
+  }
+
+  /* A block that may scroll gets tabindex="0"; on keyboard focus its fences darken and thicken like a link. */
+  &:focus-visible {
+    outline: none;
+
+    &::before,
+    &::after {
+      color: var(--kicss-fg);
+    }
+  }
+}

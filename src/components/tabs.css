@@ -1,0 +1,85 @@
+/*
+ * Tabs are links to pages (examples/tabs.html), or radio buttons that each show the panel after their label, without
+ * JavaScript (examples/tabs-panels.html). The row and its rule take two lines, so what follows stays on the line grid.
+ * The labels are raised over the panel's rule; isolation keeps that inside.
+ */
+.kicss-tabs {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2ch;
+
+  /*
+   * Links: the rule is the bottom border of each item and of a filler after the last. A border of the row itself would
+   * lie outside what scrolls, where the current tab cannot cover it. The negative margin takes what the row has more
+   * than a line from the blank line below.
+   */
+  > ul {
+    display: flex;
+    flex: 1;
+    margin-block-end: calc(-0.25rlh - 2px);
+    overflow-x: auto;
+    white-space: nowrap;
+
+    > li {
+      padding-inline-end: 2ch;
+    }
+
+    &::after {
+      flex: auto;
+      content: "";
+    }
+
+    > li,
+    &::after {
+      border-block-end: 1px solid var(--kicss-rule);
+    }
+  }
+
+  &:last-child > ul {
+    margin-block-end: 0;
+  }
+
+  /* Radio buttons: hidden but focusable, so the arrow keys still move from tab to tab. */
+  > input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  > label {
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  > label + div {
+    display: none;
+    flex-basis: 100%;
+    order: 1;
+    min-inline-size: 0;
+    padding-block-start: calc(0.75rlh - 2px);
+    border-block-start: 1px solid var(--kicss-rule);
+  }
+
+  > :checked + label + div {
+    display: block;
+  }
+
+  /* A tab: its line of text, then room for the bar, whose lower pixel covers the rule. */
+  > ul > li > a,
+  > label {
+    display: block;
+    margin-block-end: -1px;
+    padding-block-end: calc(0.25rlh + 2px);
+  }
+
+  /* Only the current tab and the one under the pointer have a border: forced colors draw even a transparent one. */
+  > ul > li > a:is(:any-link:hover, [aria-current="page"], [aria-current="true"]),
+  > :checked + label,
+  > label:hover {
+    padding-block-end: 0.25rlh;
+    font-weight: var(--kicss-font-weight-bold);
+    border-block-end: 2px solid var(--kicss-fg);
+  }
+}

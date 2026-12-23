@@ -1,0 +1,108 @@
+<title>Personnaliser · ki.css</title>
+<meta name="description" content="Adapter ki.css à vos goûts&nbsp;: les idées qui le guident, votre propre CSS, les couleurs, le clair et le sombre, les tailles, les polices.">
+
+<h1>Personnaliser</h1>
+<p>Changez ce que vous voulez en quelques lignes de CSS. Les idées qui guident le design viennent d’abord, pour que vos changements s’y accordent.</p>
+
+<h2 id="why">Pourquoi cette allure</h2>
+<ul>
+  <li>Une police, deux tailles. La graisse, le gris et quelques signes font le reste.</li>
+  <li>Les espacements se comptent en caractères et en lignes, donc tout s’aligne.</li>
+  <li>Les signes sont ceux que vous tapez en Markdown&nbsp;: ##, &gt;, -, ```.</li>
+  <li>Seuls les encadrés, les erreurs et les actions dangereuses ont une couleur.</li>
+  <li>Rien ne bouge au survol.</li>
+  <li>Les liens d’un menu sont espacés de 24&nbsp;px, pour que le doigt vise juste.</li>
+  <li>Le navigateur fait le travail&nbsp;: aucun script à charger, aucun qui puisse casser.</li>
+  <li>Une ligne contient 64&nbsp;caractères, non loin d’une vieille règle du livre imprimé&nbsp;:</li>
+</ul>
+<blockquote>
+  <p>La ligne de 66&nbsp;caractères (en comptant les lettres et les espaces) est généralement considérée comme idéale.</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">Votre propre CSS</h2>
+<p>Écrivez-le dans un fichier à vous. Il l’emporte sur le nôtre, quel que soit le sélecteur. Ceci, par exemple, enlève les <code>##</code> des titres&nbsp;:</p>
+<!-- as in English -->
+<p>Le nôtre est dans une couche de cascade, <code>kicss</code>. Si le vôtre est aussi dans une couche, nommez la nôtre en premier&nbsp;:</p>
+<!-- as in English -->
+<ul>
+  <li>Comptez aussi vos espacements en lignes et en caractères&nbsp;: <code>1rlh</code> est une ligne, <code>1ch</code> un caractère.</li>
+</ul>
+
+<h2 id="colors">Couleurs</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li><code>light-dark()</code> prend deux couleurs&nbsp;: la première pour le mode clair, la seconde pour le mode sombre.</li>
+  <li>La ligne <code>@media</code> laisse le noir et blanc aux lecteurs qui demandent plus de contraste à leur système.</li>
+  <li>Il faut un contraste d’au moins 4,5:1 entre le texte et le fond&nbsp;: vérifiez <code>--kicss-fg</code> et <code>--kicss-muted</code>.</li>
+  <li>Toutes les couleurs sont dans la <a href="reference.html#tokens">Référence</a>.</li>
+</ul>
+
+<h2 id="themes">Clair et sombre</h2>
+<p><small>data-theme="light" ou "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>Vous aurez rarement besoin de ces attributs&nbsp;: une page suit les réglages système de chaque lecteur.</li>
+  <li>Sur <code>html</code>, ils valent pour toute la page&nbsp;; ailleurs, pour la partie concernée.</li>
+</ul>
+
+<h2 id="sizes">Tailles</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<!-- as in English -->
+<ul>
+  <li>Tous les espacements grandissent avec le texte. <code>--kicss-measure</code> est la largeur du texte.</li>
+  <li>Le chinois, le japonais et le coréen utilisent <code>--kicss-line-height-cjk</code>.</li>
+</ul>
+
+<h2 id="font">Police</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<!-- as in English -->
+<ul>
+  <li>Chargez la vôtre avec <code>@font-face</code>, et préchargez ses fichiers plutôt que les nôtres.</li>
+  <li>Pour ne charger aucune police, écrivez seulement <code>var(--kicss-font-system)</code>, et mettez <code>--kicss-letter-top</code> à 0.38.</li>
+  <li>Si le titre d’une page de documentation est plus haut ou plus bas que le menu à côté, changez <code>--kicss-letter-top</code>. Chez nous, c’est 0.29. Le chinois, le japonais et le coréen utilisent <code>--kicss-letter-top-cjk</code>, qui vaut 0.4.</li>
+  <li>Les ligatures sont désactivées, donc <code>=&gt;</code> s’affiche en deux caractères. Pour les lier, écrivez <code>font-variant-ligatures: normal</code>.</li>
+</ul>
+
+<h2 id="cjk">Chinois, japonais et coréen</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>Leurs caractères viennent des polices du système. Sous Linux, c’est Noto Sans CJK&nbsp;; ailleurs, l’une de celles-ci&nbsp;:</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Langue</th>
+      <th>Mac et iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chinois simplifié</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>Chinois traditionnel</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>Japonais</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>Coréen</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>Pour en utiliser une autre, définissez-la pour la langue concernée&nbsp;:</p>
+<!-- as in English -->
+<ul>
+  <li>Gardez <code>var(--kicss-font)</code> en premier, pour que les lettres latines et les chiffres restent les mêmes.</li>
+  <li>Leurs lignes sont plus hautes&nbsp;: <code>--kicss-line-height-cjk</code> vaut 1.25rem.</li>
+</ul>

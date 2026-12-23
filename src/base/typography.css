@@ -1,0 +1,247 @@
+/* A region with a pinned theme repaints itself. */
+html,
+[data-theme],
+[data-contrast] {
+  color: var(--kicss-fg);
+  background-color: var(--kicss-bg);
+  font-weight: var(--kicss-font-weight);
+}
+
+/* The root keeps the browser's font size, so 1rem stays 16px. */
+html {
+  font-variant-ligatures: none;
+  text-decoration-skip-ink: none;
+  /* macOS thickens glyphs by default, which makes small text look heavy. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Keeps an iPhone on its side from enlarging some of the text. Safari only knows the prefixed name. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-size: var(--kicss-font-size);
+  text-underline-offset: 0.24ch;
+  overflow-wrap: break-word;
+}
+
+/* ---- Languages ---- */
+
+/*
+ * Each part with a lang of its own starts from the Latin font, so an English quote in a Chinese page goes back to it.
+ * Ours comes first everywhere, so Latin letters never come from a CJK font.
+ */
+html,
+:where([lang]) {
+  font-family: var(--kicss-font), monospace;
+}
+
+[lang]:lang(zh) {
+  font-family: var(--kicss-font), "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", monospace;
+}
+
+[lang]:is(:lang(zh-Hant), :lang(zh-TW), :lang(zh-HK), :lang(zh-MO)) {
+  font-family: var(--kicss-font), "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", monospace;
+}
+
+[lang]:lang(ja) {
+  font-family: var(--kicss-font), "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP", monospace;
+}
+
+[lang]:lang(ko) {
+  font-family: var(--kicss-font), "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", monospace;
+  word-break: keep-all;
+}
+
+[lang]:is(:lang(zh), :lang(ja)) {
+  word-break: normal;
+  text-autospace: normal;
+}
+
+/* The root's line height is 1rlh, the unit of all vertical spacing. Only blocks in another language get their own. */
+html,
+:where(body, p, div, section, article, aside, main, nav, header, footer, blockquote, figure, figcaption, li, dt, dd, td, th, details, form, fieldset, table, ul, ol, dl, address, h2, h3, h4, h5, h6)[lang] {
+  line-height: var(--kicss-line-height);
+
+  &:is(:lang(zh), :lang(ja), :lang(ko)) {
+    line-height: var(--kicss-line-height-cjk);
+  }
+}
+
+/* ---- Headings ---- */
+
+/* One large size for h1, body size for the rest. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: var(--kicss-font-weight-bold);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--kicss-font-size-large);
+  font-weight: var(--kicss-font-weight);
+  line-height: 2lh;
+  text-underline-offset: 0.24ch;
+
+  /*
+   * Large text has more room above its letters, so an h1 that starts a column moves up until they line up with the text
+   * beside it: half the extra line height, less the extra font size times --kicss-letter-top.
+   */
+  &:where(:first-child) {
+    position: relative;
+    inset-block-start: calc(var(--kicss-letter-top) * (1em - var(--kicss-font-size)) - 0.25lh);
+  }
+
+  &:is(:lang(zh), :lang(ja), :lang(ko)) {
+    --kicss-letter-top: var(--kicss-letter-top-cjk);
+  }
+}
+
+:where(h2:not(:first-child)) {
+  margin-block-start: 2rlh;
+}
+
+/* The empty text after the slash hides a mark from screen readers, here and everywhere else. */
+h2::before {
+  content: "## " / "";
+}
+
+h3::before {
+  content: "### " / "";
+}
+
+h4::before {
+  content: "#### " / "";
+}
+
+h5::before {
+  content: "##### " / "";
+}
+
+h6::before {
+  content: "###### " / "";
+}
+
+/* ---- Links ---- */
+
+/* An a without href stands for a link to come: it looks the same but does not react. */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--kicss-muted);
+
+  &:any-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Links around images have no underline to thicken, so they get an outline. */
+  &:has(img, svg, video):focus-visible {
+    outline: 1px solid;
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Links in navigation and in the page footer stand on their own, so they need no underline. The current one and the one
+ * under the pointer are bold, which takes no more room in a monospace font.
+ */
+:where(nav, body > footer) a {
+  text-decoration-line: none;
+
+  &:any-link:hover {
+    font-weight: var(--kicss-font-weight-bold);
+  }
+}
+
+:where(body > footer) a:is(:any-link:hover, :focus-visible, [aria-current="page"], [aria-current="true"]) {
+  color: var(--kicss-fg);
+}
+
+/* The site name and the titles of posts are plainly links; they are underlined only under the pointer or on focus. */
+:is(body > header > a, .kicss-posts a):not(:any-link:hover, :focus-visible) {
+  text-decoration-line: none;
+}
+
+/* ---- Words ---- */
+
+[aria-current="page"],
+[aria-current="true"],
+strong,
+b {
+  font-weight: var(--kicss-font-weight-bold);
+}
+
+small {
+  font-size: inherit;
+  color: var(--kicss-muted);
+}
+
+mark {
+  color: inherit;
+  background-color: var(--kicss-fill);
+}
+
+ins,
+del,
+s {
+  text-decoration-thickness: 1px;
+}
+
+/* Older versions of Safari draw no line of their own here. */
+abbr[title] {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--kicss-muted);
+  cursor: help;
+}
+
+/* The one exception to the two sizes; line-height 0 keeps lines even. */
+sub,
+sup {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sup {
+  inset-block-start: -0.5em;
+}
+
+sub {
+  inset-block-end: -0.25em;
+}
+
+/* ---- Blocks ---- */
+
+/* A quotation or a callout: a gray > before its first line, the other lines in line with its text. */
+blockquote,
+.markdown-alert {
+  position: relative;
+  padding-inline-start: 2ch;
+
+  &::before {
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--kicss-muted);
+    content: ">" / "";
+  }
+}
+
+/* The line takes its pixel from the blank line before it, so the text after it stays on the line grid. */
+hr {
+  margin-block-start: -1px;
+  border: 0;
+  border-block-start: 1px solid var(--kicss-rule);
+}
+
+figcaption {
+  margin-block-start: 0.5rlh;
+  color: var(--kicss-muted);
+}

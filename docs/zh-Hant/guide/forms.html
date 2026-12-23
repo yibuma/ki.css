@@ -1,0 +1,64 @@
+<title>表單 · ki.css</title>
+<meta name="description" content="欄位、選項、按鈕、錯誤訊息、對話框、滑桿和進度條，全都不用 JavaScript。">
+
+<h1>表單</h1>
+<p>讀者要填寫、選擇或確認的東西，都在這裡。這些範例合起來是一份表單，用來回報網站的問題。動手試試看：背後沒有 JavaScript。</p>
+
+<h2 id="fields">欄位</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>一個短欄位、一個停用的欄位，還有一個一直展開的清單：</p>
+<!-- example: fields-more -->
+<ul>
+  <li>每個欄位都要有 <code>label</code>，它的 <code>for</code> 就是欄位的 <code>id</code>。</li>
+  <li><code>size</code> 是單行文字欄位的寬度，以半形字元數計算。多行文字欄位則用 <code>cols</code>。</li>
+  <li>只要瀏覽器支援，多行文字欄位就會隨著內容變高。加上 <code>rows</code>，高度則固定不變。</li>
+</ul>
+
+<h2 id="choices">選項</h2>
+<p><small>fieldset, legend, input type="radio" 或 "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>把單選按鈕或核取方塊放進它的 <code>label</code>，空一格，再寫文字。</li>
+  <li>同一題的單選按鈕，共用一個 <code>name</code>。</li>
+</ul>
+
+<h2 id="buttons">按鈕</h2>
+<p><small>button, data-variant="primary" 或 "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>一份表單只放一個「primary」按鈕，給主要的動作。「danger」則留給無法復原的動作。</li>
+  <li>表單結尾的按鈕，要獨立放在一個 <code>p</code> 裡，主要的排在最後。它們會靠右對齊。</li>
+  <li>結尾只有一個按鈕時，就不需要 <code>p</code>。</li>
+</ul>
+
+<h2 id="errors">錯誤訊息</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>按下「Send」看看：電子郵件地址不完整。讀者正在填這個欄位，或把滑鼠移到上面時，訊息就會出現。</li>
+  <li>訊息只寫一行，告訴讀者該怎麼做。這一行的位置一直都留著，所以畫面不會跳動。</li>
+  <li>有了 <code>aria-describedby</code>，螢幕閱讀器才會唸出訊息。伺服器檢查出來的錯誤，要加上 <code>aria-invalid="true"</code>，就像範例裡的「Title of the report」欄位。</li>
+  <li>瀏覽器還會顯示它自己的訊息。在 <code>form</code> 加上 <code>novalidate</code> 可以關掉，但這樣有錯也會照樣送出。</li>
+</ul>
+
+<h2 id="dialogs">對話框</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>長篇文字會在標題底下捲動。這是我們字型的授權條款：</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>先寫標題，其餘內容放進一個 <code>form</code> 或 <code>div</code>。如果內容很長，就加上 <code>tabindex="0"</code> 和 <code>autofocus</code>，打開時才會停在第一行。</li>
+  <li>按鈕要指定對話框兩次：<code>commandfor</code> 給新版瀏覽器，<code>popovertarget</code> 給舊版。</li>
+  <li>範例裡的「Delete」只會關閉對話框。在你的網站上，要寫 <code>method="post"</code> 和負責刪除的網址。</li>
+  <li>每個對話框都要有關閉按鈕。在某些版本的 Safari 裡，點對話框外面關不掉。</li>
+</ul>
+
+<h2 id="bars">滑桿和進度條</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>會逐步完成的事用 <code>progress</code>，時高時低的數值用 <code>meter</code>。</li>
+  <li>在表格裡，<code>meter</code> 就是一張小圖表：請見<a href="../blog/0-1-0.html#size">檔案有多大</a>。</li>
+</ul>

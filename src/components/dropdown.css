@@ -1,0 +1,52 @@
+/*
+ * A list of links at the end of a site header, such as the languages of the site (examples/dropdown.html). It is a
+ * popover, so it closes on a click elsewhere or on Esc. A browser without anchor positioning shows it in the middle of
+ * the window.
+ */
+
+/* The toggle, also that of the docs menu (docs.css), looks like a link in navigation, not like a key. */
+.kicss-dropdown > button,
+.kicss-docs-toggle {
+  margin-block: 0;
+  padding: 0;
+  color: inherit;
+  line-height: inherit;
+  background-color: transparent;
+  border: 0;
+  translate: none;
+
+  &:hover {
+    font-weight: var(--kicss-font-weight-bold);
+  }
+}
+
+/* The mark is that of a details, without the space after it. */
+.kicss-dropdown > button::before {
+  margin-inline-end: -1ch;
+}
+
+/* The list. The frame takes its pixel from the padding, so the text stays on the line grid. */
+.kicss-dropdown > [popover] {
+  padding: calc(0.5rlh - 1px) calc(2ch - 1px);
+  color: inherit;
+  white-space: nowrap;
+  background-color: var(--kicss-bg);
+  border: 1px solid var(--kicss-rule);
+}
+
+/* The scope keeps each list by its own toggle where a page has several. */
+@supports (anchor-name: --_kicss-dropdown) and (anchor-scope: --_kicss-dropdown) and (position-anchor: --_kicss-dropdown) and (position-area: block-end span-inline-start) {
+  .kicss-dropdown {
+    anchor-scope: --_kicss-dropdown;
+
+    > button {
+      anchor-name: --_kicss-dropdown;
+    }
+
+    > [popover] {
+      position-anchor: --_kicss-dropdown;
+      position-area: block-end span-inline-start;
+      margin: 0.5rlh 0 0;
+    }
+  }
+}

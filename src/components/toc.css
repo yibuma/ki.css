@@ -1,0 +1,44 @@
+/*
+ * A table of contents (examples/toc.html). Each link starts with the Markdown prefix of its heading, which shows the
+ * level and sets the contents apart from a menu.
+ */
+
+.kicss-toc {
+  /* The links become scroll markers: :target-current, below, matches the one whose section is in view. */
+  scroll-target-group: auto;
+
+  /* A wrapped link hangs under its text. The no-break space (\a0) keeps a long first word beside the prefix. */
+  li > a {
+    display: inline-block;
+    max-inline-size: 100%;
+    padding-inline-start: 3ch;
+    text-indent: -3ch;
+
+    &::before {
+      content: "##\a0" / "";
+    }
+  }
+
+  li li > a {
+    padding-inline-start: 4ch;
+    text-indent: -4ch;
+
+    &::before {
+      content: "###\a0" / "";
+    }
+  }
+
+  li li li > a {
+    padding-inline-start: 5ch;
+    text-indent: -5ch;
+
+    &::before {
+      content: "####\a0" / "";
+    }
+  }
+}
+
+/* Not nested; index.css says why. */
+.kicss-toc a:target-current {
+  font-weight: var(--kicss-font-weight-bold);
+}

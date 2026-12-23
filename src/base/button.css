@@ -1,0 +1,105 @@
+/*
+ * Keys: kbd, every button, and the button of a file input. The bottom edge hangs below the line of text, and the margin
+ * takes back what it adds, so the line keeps its height, and a key with a thinner edge, pressed or disabled, moves nothing.
+ */
+:is(kbd:not(:has(kbd)), button, [type="submit"], [type="button"], [type="reset"]),
+::file-selector-button {
+  --_kicss-edge: 2px;
+  display: inline-block;
+  margin: 0 0 calc(-1 * var(--_kicss-edge));
+  padding: 0 calc(0.5ch - 1px) 1px;
+  line-height: calc(1em + 2px);
+  border: 1px solid;
+  border-block-end-width: var(--_kicss-edge);
+}
+
+/* <kbd><kbd>Ctrl</kbd>+<kbd>C</kbd></kbd>: only the inner keys have a frame, and the whole stays on one line. */
+kbd {
+  white-space: nowrap;
+}
+
+/*
+ * In forced colors, Chromium paints a background behind the text, which covers the middle of the top edge. A pixel of
+ * padding lifts the edge clear. Not for the file button, which its input would clip.
+ */
+@media (forced-colors: active) {
+  :is(kbd:not(:has(kbd)), button, [type="submit"], [type="button"], [type="reset"]) {
+    margin-block-start: -1px;
+    padding-block-start: 1px;
+  }
+}
+
+:is(button, [type="submit"], [type="button"], [type="reset"]),
+::file-selector-button {
+  white-space: nowrap;
+  background-color: transparent;
+  border-color: var(--kicss-muted);
+  border-radius: 0;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+::file-selector-button {
+  margin-inline-end: 1ch;
+}
+
+/* The file input clips its button: make room for the two pixels below the line, and hang them there too. */
+input[type="file"] {
+  margin-block-end: -2px;
+  padding-block-end: 2px;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+:is(button, [type="submit"], [type="button"], [type="reset"]):enabled:hover,
+input[type="file"]:enabled::file-selector-button:hover {
+  background-color: var(--kicss-fill);
+  border-color: currentColor;
+}
+
+/* Pressed, a key sinks by the pixel its bottom edge loses. */
+:is(button, [type="submit"], [type="button"], [type="reset"]):enabled:active,
+input[type="file"]:enabled::file-selector-button:active {
+  --_kicss-edge: 1px;
+  color: var(--kicss-bg);
+  background-color: var(--kicss-fg);
+  border-color: var(--kicss-fg);
+  translate: 0 1px;
+}
+
+/* A second line just inside the frame makes it read as 2px. An outline, unlike a shadow, stays in forced colors. */
+:is(button, [type="submit"], [type="button"], [type="reset"]):focus-visible,
+input[type="file"]:focus-visible::file-selector-button {
+  border-color: currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: -2px;
+}
+
+/* Disabled, a key is flat, as it cannot be pressed. */
+:is(button, [type="submit"], [type="button"], [type="reset"]):disabled,
+input[type="file"]:disabled::file-selector-button {
+  --_kicss-edge: 1px;
+  border-color: var(--kicss-rule);
+}
+
+:is(button, [type="submit"], [type="button"], [type="reset"]) {
+  &[data-variant="primary"] {
+    font-weight: var(--kicss-font-weight-bold);
+    border-color: currentColor;
+  }
+
+  /* For an action that deletes something or cannot be undone. A disabled one is a plain disabled key. */
+  &[data-variant="danger"]:enabled {
+    color: var(--kicss-caution);
+    border-color: currentColor;
+
+    &:active {
+      color: var(--kicss-bg);
+      background-color: var(--kicss-caution);
+      border-color: var(--kicss-caution);
+    }
+  }
+}

@@ -1,0 +1,117 @@
+<title>不用 JavaScript 的頁籤、選單和對話框 · ki.css</title>
+<meta name="description" content="這個網站的頁籤、選單、對話框和錯誤訊息，如何只靠 HTML 和 CSS 運作，又因此少了什麼。">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="麵包屑導覽">
+    <ol>
+      <li><a href="../">首頁</a></li>
+      <li><a href="./">部落格</a></li>
+      <li aria-current="page">不用 JavaScript</li>
+    </ol>
+  </nav>
+
+  <h1>不用 JavaScript 的頁籤、選單和對話框</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>這個網站有頁籤、選單、對話框和會自動檢查的表單，卻連一行 JavaScript 都沒有。這些現在只用 HTML 和 CSS 就做得到<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>。做法如下。</p>
+
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">提示</p>
+    <p>在瀏覽器裡關掉 JavaScript，再重新整理這一頁。什麼都不會變。</p>
+  </div>
+
+  <p>這篇文章會談到：</p>
+  <nav class="kicss-toc" aria-label="目錄">
+    <ul>
+      <li><a href="#tabs">頁籤就是單選按鈕</a></li>
+      <li><a href="#menus">選單就是 popover</a></li>
+      <li><a href="#dialogs">對話框一聲令下就打開</a></li>
+      <li><a href="#errors">錯誤訊息等你填完才出現</a></li>
+      <li><a href="#without">我們放棄的功能</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="tabs">頁籤就是單選按鈕</h2>
+  <p>一次只會打開一個頁籤，按方向鍵就能切換到下一個。單選按鈕向來就是這樣運作的。所以，一個頁籤就是一個單選按鈕加上它的 label，內容緊接在後面。下面這兩個頁籤顯示的，就是它們自己的程式碼：</p>
+  <div class="kicss-tabs" role="group" aria-label="這些頁籤的程式碼">
+    <input type="radio" name="code" id="code-html" checked><label for="code-html">HTML</label>
+    <div>
+      <!-- as in English -->
+    </div>
+    <input type="radio" name="code" id="code-css"><label for="code-css">CSS</label>
+    <div>
+      <!-- as in English -->
+    </div>
+  </div>
+  <p>樣式表也把圓形的按鈕藏了起來，但用鍵盤還是找得到。</p>
+
+  <h2 id="menus">選單就是 popover</h2>
+  <p>Popover 是頁面中先藏起來待命的內容。按鈕只要指定它的 <code>id</code>，就能把它打開，顯示在所有內容上面。按 <kbd>Esc</kbd> 會關閉，點其他地方也會。</p>
+  <!-- as in English -->
+  <p>本頁上方的語言選單就是這樣打開的，下面的文件選單也是：</p>
+  <div class="kicss-dropdown" style="display: flex; justify-content: flex-end; margin-block-end: 1rlh">
+    <button type="button" popovertarget="docs-list">文件</button>
+    <nav id="docs-list" popover aria-label="文件">
+      <ul>
+        <li><a href="../guide/start.html">開始</a></li>
+        <li><a href="../guide/text.html">內文</a></li>
+        <li><a href="../guide/layout.html">版面</a></li>
+        <li><a href="../guide/forms.html">表單</a></li>
+        <li><a href="../guide/customize.html">自訂</a></li>
+        <li><a href="../guide/reference.html">參考</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p>在手機上，文件頁的選單也是 popover。在寬視窗裡，樣式表會把同一份選單顯示成一欄。</p>
+
+  <h2 id="dialogs">對話框一聲令下就打開</h2>
+  <p>以前，打開對話框需要一行 JavaScript。現在，按鈕自己就能下令：<code>commandfor</code> 指定對話框，<code>command</code> 叫它打開。舊版瀏覽器兩個都不認得，所以我們的按鈕會把對話框當成 popover，再指定一次。新版瀏覽器照第一種做，舊版照第二種。</p>
+  <!-- as in English -->
+  <p><button type="button" commandfor="about" command="show-modal" popovertarget="about">打開看看</button></p>
+  <dialog id="about" popover closedby="any" aria-labelledby="about-title">
+    <h2 id="about-title">瀏覽器幫你做的事</h2>
+    <div>
+      <ul>
+        <li>把對話框放在所有內容上面。</li>
+        <li>版本夠新的話，點擊和按鍵都不會傳到後面的頁面。</li>
+        <li>關閉後，帶你回到原本的按鈕。</li>
+      </ul>
+      <button type="button" commandfor="about" command="close" popovertarget="about" popovertargetaction="hide">關閉</button>
+    </div>
+  </dialog>
+
+  <h2 id="errors">錯誤訊息等你填完才出現</h2>
+  <p>瀏覽器早就知道電子郵件地址要有 @。比較新的是 <code>:user-invalid</code>：讀者離開欄位，或是試著送出表單之後，它才會生效。所以，沒有人會在地址還沒打完時，就先被說寫錯了。</p>
+  <!-- as in English -->
+  <p>隨便打幾個字，不要加 @，然後離開欄位：會出現一個紅色的「!」。再回到欄位，就能看到該怎麼做。</p>
+  <div class="kicss-field">
+    <label for="email">電子郵件</label>
+    <input id="email" type="email" autocomplete="off" aria-describedby="email-error">
+    <small class="kicss-field-error" id="email-error">請輸入完整的地址，例如 ada@example.com。</small>
+  </div>
+
+  <h2 id="without">我們放棄的功能</h2>
+  <p>有些功能確實需要 JavaScript，所以這裡沒有：</p>
+  <ul>
+    <li>會記住選擇的頁籤：到了下一頁，仍停在你選的那一個。</li>
+    <li>會標出你讀到哪裡的目錄。Chrome 用 CSS 就做得到<sup><a href="#fn-2" id="fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup>，其他瀏覽器還不行。</li>
+    <li>複製程式碼的按鈕。</li>
+    <li>搜尋功能。</li>
+  </ul>
+  <p>對部落格、文件或個人網站來說，這個代價不大。沒有東西要載入，沒有東西要更新，也沒有東西會壞掉。</p>
+
+  <hr>
+  <p>想用這些元件，請見文件裡的<a href="../guide/layout.html#tabs">頁籤</a>、<a href="../guide/layout.html#dropdown">下拉式選單</a>、<a href="../guide/forms.html#dialogs">對話框</a>和<a href="../guide/forms.html#errors">錯誤訊息</a>。</p>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">註腳</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Popover 從 2025 年 1 月起在所有瀏覽器都能用，能打開對話框的按鈕則是從 2025 年 12 月起。需要的版本請見<a href="../guide/reference.html#browsers">瀏覽器</a>。<a href="#fnref-1" data-footnote-backref aria-label="回到內文的註腳 1">↩</a></p>
+      </li>
+      <li id="fn-2">
+        <p>這個屬性叫做 <code>scroll-target-group</code>。<a href="#fnref-2" data-footnote-backref aria-label="回到內文的註腳 2">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

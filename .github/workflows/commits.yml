@@ -1,0 +1,29 @@
+name: Commits
+
+# The hook in .githooks/ checks messages too, but only in a clone where it is set up.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  messages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: pipx install committed
+      # The new commits of a push or a pull request. The first push has none before it.
+      # One message at a time, because committed cannot read a SHA-256 repository yet.
+      - env:
+          RANGE: ${{ github.event.created && 'HEAD' || format('{0}..HEAD', github.event.before || github.event.pull_request.base.sha) }}
+        run: |
+          commits=$(git rev-list --no-merges "$RANGE")
+          for commit in $commits; do
+            git log -1 --oneline "$commit"
+            git log -1 --format=%B "$commit" | committed --work-tree / --config committed.toml --commit-file -
+          done

@@ -1,0 +1,17 @@
+/* Where a page is on the site: Home / Guide / Install. */
+
+.kicss-breadcrumb {
+  :is(ul, ol) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1ch;
+  }
+
+  /* The slashes are marks, so they are gray, and regular even before the current page, which is bold. */
+  li + li::before {
+    margin-inline-end: 1ch;
+    color: var(--kicss-muted);
+    font-weight: var(--kicss-font-weight);
+    content: "/" / "";
+  }
+}

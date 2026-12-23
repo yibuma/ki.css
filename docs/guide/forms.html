@@ -1,0 +1,105 @@
+<title>Forms · ki.css</title>
+<meta name="description" content="Fields, choices, buttons, error messages, dialogs, sliders and bars, all without JavaScript.">
+
+<h1>Forms</h1>
+<p>For what a reader fills in, chooses or confirms. The examples are the parts of one form, to report a problem with a site. Try them: there is no JavaScript behind them.</p>
+
+<h2 id="fields">Fields</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>A short field, one that is switched off, and a list that is always open:</p>
+<!-- example: fields-more -->
+<ul>
+  <li>Every field needs a <code>label</code>. Its <code>for</code> is the <code>id</code> of the field.</li>
+  <li><code>size</code> is the width of a text field in characters. For a text area, use <code>cols</code>.</li>
+  <li>A text area grows with the text where the browser can. With <code>rows</code> it keeps its height.</li>
+</ul>
+
+<h2 id="choices">Choices</h2>
+<p><small>fieldset, legend, input type="radio" or "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>Put the box inside its <code>label</code>, then a space, then the text.</li>
+  <li>Radio buttons of one question share a <code>name</code>.</li>
+</ul>
+
+<h2 id="buttons">Buttons</h2>
+<p><small>button, data-variant="primary" or "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>One primary button in a form, for the main action. Danger is for what cannot be undone.</li>
+  <li>At the end of a form, put the buttons in a <code>p</code> of their own, the main one last. They move to the right.</li>
+  <li>A single button at the end needs no <code>p</code>.</li>
+</ul>
+
+<h2 id="errors">Errors</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>Press Send: the address is not complete. The message shows while the reader is in the field or points at it.</li>
+  <li>Keep it to one line, and say what to do. The line is always there, so nothing moves.</li>
+  <li><code>aria-describedby</code> lets screen readers read it. For an error the server finds, add <code>aria-invalid="true"</code>, as on the title.</li>
+  <li>The browser adds a message of its own. <code>novalidate</code> on the <code>form</code> stops it, but then errors are sent too.</li>
+</ul>
+
+<h2 id="dialogs">Dialogs</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>A long text scrolls under its title. This is our font’s license:</p>
+<div class="docs-demo">
+  <button type="button" commandfor="license" command="show-modal" popovertarget="license">Read it</button>
+  <dialog id="license" popover closedby="any" aria-labelledby="license-title">
+    <h2 id="license-title">SIL Open Font License 1.1</h2>
+    <div tabindex="0" autofocus>
+      <p>Copyright (c) 2025, Ahmed Hatem (https://github.com/ahatem)</p>
+      <p>This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL</p>
+      <h3>Preamble</h3>
+      <p>The goals of the Open Font License (OFL) are to stimulate worldwide development of collaborative font projects, to support the font creation efforts of academic and linguistic communities, and to provide a free and open framework in which fonts may be shared and improved in partnership with others.</p>
+      <p>The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves. The fonts, including any derivative works, can be bundled, embedded, redistributed and/or sold with any software provided that any reserved names are not used by derivative works. The fonts and derivatives, however, cannot be released under any other type of license. The requirement for fonts to remain under this license does not apply to any document created using the fonts or their derivatives.</p>
+      <h3>Definitions</h3>
+      <p>"Font Software" refers to the set of files released by the Copyright Holder(s) under this license and clearly marked as such. This may include source files, build scripts and documentation.</p>
+      <p>"Reserved Font Name" refers to any names specified as such after the copyright statement(s).</p>
+      <p>"Original Version" refers to the collection of Font Software components as distributed by the Copyright Holder(s).</p>
+      <p>"Modified Version" refers to any derivative made by adding to, deleting, or substituting -- in part or in whole -- any of the components of the Original Version, by changing formats or by porting the Font Software to a new environment.</p>
+      <p>"Author" refers to any designer, engineer, programmer, technical writer or other person who contributed to the Font Software.</p>
+      <h3>Permission &amp; conditions</h3>
+      <p>Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the Font Software, subject to the following conditions:</p>
+      <ol>
+        <li>Neither the Font Software nor any of its individual components, in Original or Modified Versions, may be sold by itself.</li>
+        <li>Original or Modified Versions of the Font Software may be bundled, redistributed and/or sold with any software, provided that each copy contains the above copyright notice and this license. These can be included either as stand-alone text files, human-readable headers or in the appropriate machine-readable metadata fields within text or binary files as long as those fields can be easily viewed by the user.</li>
+        <li>No Modified Version of the Font Software may use the Reserved Font Name(s) unless explicit written permission is granted by the corresponding Copyright Holder. This restriction only applies to the primary font name as presented to the users.</li>
+        <li>The name(s) of the Copyright Holder(s) or the Author(s) of the Font Software shall not be used to promote, endorse or advertise any Modified Version, except to acknowledge the contribution(s) of the Copyright Holder(s) and the Author(s) or with their explicit written permission.</li>
+        <li>The Font Software, modified or unmodified, in part or in whole, must be distributed entirely under this license, and must not be distributed under any other license. The requirement for fonts to remain under this license does not apply to any document created using the Font Software.</li>
+      </ol>
+      <h3>Termination</h3>
+      <p>This license becomes null and void if any of the above conditions are not met.</p>
+      <h3>Disclaimer</h3>
+      <p>THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.</p>
+      <button type="button" commandfor="license" command="close" popovertarget="license" popovertargetaction="hide">Close</button>
+    </div>
+  </dialog>
+</div>
+<pre data-language="html" tabindex="0"><code>&lt;dialog id="license" popover closedby="any"
+  aria-labelledby="license-title"&gt;
+  &lt;h2 id="license-title"&gt;SIL Open Font License 1.1&lt;/h2&gt;
+  &lt;div tabindex="0" autofocus&gt;
+    …
+    &lt;button type="button" commandfor="license"
+      command="close" popovertarget="license"
+      popovertargetaction="hide"&gt;Close&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/dialog&gt;</code></pre>
+<ul>
+  <li>The title comes first, then one <code>form</code> or <code>div</code> with the rest. If that is long, give it <code>tabindex="0"</code> and <code>autofocus</code>, so that it opens at its first line.</li>
+  <li>A button names its dialog twice: <code>commandfor</code> is for new browsers, <code>popovertarget</code> for older ones.</li>
+  <li>Here Delete only closes the dialog. In yours, write <code>method="post"</code> and the address that deletes.</li>
+  <li>Give every dialog a button that closes it. In some versions of Safari a click outside does not.</li>
+</ul>
+
+<h2 id="bars">Sliders and bars</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>Use <code>progress</code> for something that gets done, <code>meter</code> for a level that goes up and down.</li>
+  <li>In a table, <code>meter</code> makes a small chart: see <a href="../blog/0-1-0.html#size">How big it is</a>.</li>
+</ul>

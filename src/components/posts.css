@@ -1,0 +1,22 @@
+/* A list of posts. A date takes 10 characters, so the titles line up. */
+
+.kicss-posts {
+  > li {
+    display: grid;
+    grid-template-columns: 10ch minmax(0, 1fr);
+    column-gap: 2ch;
+
+    > :not(:first-child) {
+      grid-column: 2;
+    }
+  }
+
+  time {
+    color: var(--kicss-muted);
+  }
+
+  /* An even number of posts leaves half a line over; round it up to a whole line, so the text after the list stays on the line grid. */
+  &:has(> li:nth-child(even):last-child) {
+    padding-block-end: 0.5rlh;
+  }
+}

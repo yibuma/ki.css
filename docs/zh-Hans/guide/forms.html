@@ -1,0 +1,64 @@
+<title>表单 · ki.css</title>
+<meta name="description" content="字段、选项、按钮、错误提示、对话框、滑块和进度条，都不需要 JavaScript。">
+
+<h1>表单</h1>
+<p>读者要填写、选择或确认的东西，都在这里。这些示例合起来是一个表单，用来报告网站的问题。试一试：背后没有 JavaScript。</p>
+
+<h2 id="fields">字段</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>一个短字段，一个停用的字段，一个始终展开的列表：</p>
+<!-- example: fields-more -->
+<ul>
+  <li>每个字段都要有 <code>label</code>，它的 <code>for</code> 写字段的 <code>id</code>。</li>
+  <li><code>size</code> 是单行文本框的宽度，按半角字符算。多行文本框用 <code>cols</code>。</li>
+  <li>只要浏览器支持，多行文本框会随内容变高。写了 <code>rows</code>，高度就固定不变。</li>
+</ul>
+
+<h2 id="choices">选项</h2>
+<p><small>fieldset, legend, input type="radio" 或 "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>把方框放进 <code>label</code>，后面空一格，再写文字。</li>
+  <li>同一个问题的单选按钮用同一个 <code>name</code>。</li>
+</ul>
+
+<h2 id="buttons">按钮</h2>
+<p><small>button, data-variant="primary" 或 "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>一个表单只有一个“primary”按钮，用于主要操作。“danger”用于无法撤销的操作。</li>
+  <li>在表单末尾，把按钮单独放进一个 <code>p</code>，主要的放在最后。它们会靠右。</li>
+  <li>末尾只有一个按钮时，不需要 <code>p</code>。</li>
+</ul>
+
+<h2 id="errors">错误提示</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>点“Send”试试：邮箱地址不完整。读者正在填这个字段，或者鼠标指着它时，提示就会显示。</li>
+  <li>提示只写一行，说清楚该怎么做。这一行始终占着位置，所以什么都不会移动。</li>
+  <li>有了 <code>aria-describedby</code>，读屏软件才会念出提示。服务器发现的错误，加上 <code>aria-invalid="true"</code>，就像示例里的“Title of the report”字段。</li>
+  <li>浏览器还会显示它自己的提示。在 <code>form</code> 上加 <code>novalidate</code> 可以关掉，但这样有错也会提交。</li>
+</ul>
+
+<h2 id="dialogs">对话框</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>内容太长时，会在标题下面滚动。这是我们字体的许可证：</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>先写标题，其余内容放进一个 <code>form</code> 或 <code>div</code>。如果很长，给它加上 <code>tabindex="0"</code> 和 <code>autofocus</code>，这样打开时停在第一行。</li>
+  <li>按钮要把对话框指定两次：<code>commandfor</code> 给新浏览器，<code>popovertarget</code> 给旧浏览器。</li>
+  <li>示例里的“Delete”只是关闭对话框。在你的页面里，写 <code>method="post"</code> 和执行删除的地址。</li>
+  <li>每个对话框都要有一个关闭它的按钮。在某些版本的 Safari 里，点外面关不掉。</li>
+</ul>
+
+<h2 id="bars">滑块和进度条</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>有进度的事用 <code>progress</code>，时高时低的量用 <code>meter</code>。</li>
+  <li>在表格里，<code>meter</code> 就是一张小图表：见<a href="../blog/0-1-0.html#size">它有多大</a>。</li>
+</ul>

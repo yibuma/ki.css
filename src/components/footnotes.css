@@ -1,0 +1,56 @@
+/* Footnotes as Markdown tools write them: markdown-it, GitHub, Hugo and Jekyll. */
+
+@counter-style kicss-footnote {
+  system: extends decimal;
+  prefix: "[";
+  suffix: "] ";
+}
+
+:is(.footnotes, [data-footnotes]) {
+  margin-block-start: 2rlh;
+
+  /* A short rule above the notes. It takes its pixel from the blank line after it, so the notes stay on the line grid. */
+  &::before {
+    display: block;
+    inline-size: 8ch;
+    margin-block-end: calc(1rlh - 1px);
+    content: "";
+    border-block-start: 1px solid var(--kicss-rule);
+  }
+
+  :is(ul, ol) {
+    padding-inline-start: 4ch;
+    list-style-type: kicss-footnote;
+  }
+
+  /* GitHub-flavored Markdown adds a "Footnotes" heading meant for screen readers only. */
+  > h2.sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* markdown-it and Hugo draw a separator of their own; the short rule replaces it. */
+hr.footnotes-sep,
+.footnotes > hr:first-child {
+  display: none;
+}
+
+/* References read as [1] on the baseline. markdown-it has the class on the sup, the others on the link inside it. */
+sup:is(.footnote-ref, :has(> a:is([data-footnote-ref], .footnote-ref, .footnote))) {
+  inset-block-start: 0;
+  font-size: inherit;
+}
+
+/* Not for markdown-it, which writes brackets of its own into the text. */
+sup > a:is([data-footnote-ref], .footnote-ref, .footnote) {
+  &::before,
+  &::after {
+    color: var(--kicss-muted);
+    content: "[" / "";
+  }
+
+  &::after {
+    content: "]" / "";
+  }
+}

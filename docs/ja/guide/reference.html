@@ -1,0 +1,197 @@
+<title>リファレンス · ki.css</title>
+<meta name="description" content="すべてのクラス、属性、変数と、パッケージのファイル、対応ブラウザー、キーボードとスクリーンリーダー。">
+
+<h1>リファレンス</h1>
+<p>すべての名前をここにまとめました。クラスと属性のリンク先で、実際の使い方を見られます。</p>
+
+<h2 id="classes">クラス</h2>
+<ul class="kicss-columns">
+  <li><a href="layout.html#breadcrumb">kicss-breadcrumb</a></li>
+  <li><a href="layout.html#columns">kicss-columns</a></li>
+  <li><a href="layout.html#docs">kicss-docs</a></li>
+  <li><a href="layout.html#docs">kicss-docs-nav</a></li>
+  <li><a href="layout.html#docs">kicss-docs-toggle</a></li>
+  <li><a href="layout.html#dropdown">kicss-dropdown</a></li>
+  <li><a href="forms.html#errors">kicss-field</a></li>
+  <li><a href="forms.html#errors">kicss-field-error</a></li>
+  <li><a href="layout.html#home">kicss-hero</a></li>
+  <li><a href="layout.html#posts">kicss-posts</a></li>
+  <li><a href="layout.html#tabs">kicss-tabs</a></li>
+  <li><a href="layout.html#contents">kicss-toc</a></li>
+  <li><a href="text.html#callouts">markdown-alert</a></li>
+  <li><a href="text.html#footnotes">footnotes</a></li>
+</ul>
+
+<h2 id="attributes">属性</h2>
+<ul class="kicss-columns">
+  <li><a href="layout.html#navigation">aria-current</a></li>
+  <li><a href="forms.html#errors">aria-invalid</a></li>
+  <li><a href="customize.html#themes">data-contrast</a></li>
+  <li><a href="text.html#code">data-language</a></li>
+  <li><a href="customize.html#themes">data-theme</a></li>
+  <li><a href="forms.html#buttons">data-variant</a></li>
+  <li><a href="start.html#language">lang</a></li>
+</ul>
+
+<h2 id="tokens">変数</h2>
+<p><code>:root</code> に指定します。方法は「<a href="customize.html">カスタマイズ</a>」を参照してください。</p>
+
+<h3 id="token-colors">色</h3>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>変数</th>
+      <th>ライト</th>
+      <th>ダーク</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--kicss-bg</td>
+      <td>#ffffff</td>
+      <td>#1c1917</td>
+      <td>背景</td>
+    </tr>
+    <tr>
+      <td>--kicss-fg</td>
+      <td>#44403c</td>
+      <td>#b0aaa4</td>
+      <td>文字</td>
+    </tr>
+    <tr>
+      <td>--kicss-muted</td>
+      <td>#78716c</td>
+      <td>#8f8882</td>
+      <td>補助的な文字、記号</td>
+    </tr>
+    <tr>
+      <td>--kicss-rule</td>
+      <td>#e7e5e4</td>
+      <td>#302c29</td>
+      <td>罫線</td>
+    </tr>
+    <tr>
+      <td>--kicss-fill</td>
+      <td>#f2f1f0</td>
+      <td>#2b2725</td>
+      <td>ホバー、マーカー</td>
+    </tr>
+    <tr>
+      <td>--kicss-note</td>
+      <td>#4773ab</td>
+      <td>#7ea7dc</td>
+      <td>コールアウト</td>
+    </tr>
+    <tr>
+      <td>--kicss-tip</td>
+      <td>#428252</td>
+      <td>#7bb587</td>
+      <td>コールアウト</td>
+    </tr>
+    <tr>
+      <td>--kicss-important</td>
+      <td>#7f62a0</td>
+      <td>#b296d2</td>
+      <td>コールアウト</td>
+    </tr>
+    <tr>
+      <td>--kicss-warning</td>
+      <td>#936823</td>
+      <td>#c69d63</td>
+      <td>コールアウト</td>
+    </tr>
+    <tr>
+      <td>--kicss-caution</td>
+      <td>#a45951</td>
+      <td>#d78f86</td>
+      <td>コールアウト、エラー</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="token-sizes">サイズ</h3>
+<table tabindex="0">
+  <caption>CJK：中国語、日本語、韓国語</caption>
+  <thead>
+    <tr>
+      <th>変数</th>
+      <th>値</th>
+      <th>用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--kicss-font-size</td>
+      <td>0.75rem</td>
+      <td>文字</td>
+    </tr>
+    <tr>
+      <td>--kicss-font-size-large</td>
+      <td>1.5rem</td>
+      <td>h1（2 行分の高さ）</td>
+    </tr>
+    <tr>
+      <td>--kicss-line-height</td>
+      <td>1rem</td>
+      <td>行の高さ</td>
+    </tr>
+    <tr>
+      <td>--kicss-line-height-cjk</td>
+      <td>1.25rem</td>
+      <td>CJK の行の高さ</td>
+    </tr>
+    <tr>
+      <td>--kicss-measure</td>
+      <td>64ch</td>
+      <td>本文の幅</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="token-others">その他</h3>
+<dl>
+  <dt>--kicss-gutter</dt>
+  <dd>ページの左右の余白：4ch。スマートフォンと小型のタブレットでは 2ch。</dd>
+  <dt>--kicss-font-weight</dt>
+  <dd>文字の太さ：400。ダークモードでは 350。</dd>
+  <dt>--kicss-font-weight-bold</dt>
+  <dd>太字の太さ：700。</dd>
+  <dt>--kicss-font</dt>
+  <dd>Ioskeley Mono、その次に <code>--kicss-font-system</code>。</dd>
+  <dt>--kicss-font-system</dt>
+  <dd>各システムの等幅フォント。</dd>
+  <dt>--kicss-letter-top</dt>
+  <dd>行の中央から大文字の上端までの高さ：フォントサイズの 0.29 倍。</dd>
+  <dt>--kicss-letter-top-cjk</dt>
+  <dd>中国語、日本語、韓国語の文字の、同じ高さ：0.4 倍。</dd>
+  <dt>--kicss-column-width</dt>
+  <dd>1 段の最小幅：16ch。<code>kicss-columns</code> に指定します。</dd>
+  <dt>--kicss-callout-color</dt>
+  <dd>自分で決める色。コールアウトに指定します。</dd>
+</dl>
+
+<h2 id="files">ファイル</h2>
+<!-- as in English -->
+
+<h2 id="browsers">対応ブラウザー</h2>
+<p>Chrome 125、Edge 125、Firefox 128、Safari 17.5 以降です。いずれも 2024 年 5 月から 7 月の間に公開されたバージョンです。一部の機能には、さらに新しいバージョンが必要です。</p>
+<dl>
+  <dt>ドロップダウン</dt>
+  <dd>Chrome 131、Firefox 147、Safari 26 より前では、リストがウィンドウの中央に開きます。</dd>
+  <dt>ドロップダウンとドキュメントのメニュー</dt>
+  <dd>iOS 18.3 より前では、ほかの場所をタップしても閉じません。ボタンをもう一度タップすると閉じます。</dd>
+  <dt>ダイアログ</dt>
+  <dd>Chrome 135、Firefox 144、Safari 26.2 より前では、後ろのページもスクロールやクリックに反応します。また、<code>method="dialog"</code> ではダイアログが閉じません。</dd>
+  <dt>メーター</dt>
+  <dd>Chrome 134 より前では、バーではなく、中に書いた文字が表示されます。</dd>
+</dl>
+
+<h2 id="access">キーボードとスクリーンリーダー</h2>
+<ul>
+  <li>すべてキーボードで操作できます。フォーカスの位置は、リンクでは太い下線、入力欄では実線の下線、ボタンでは二重の枠で示します。</li>
+  <li>スクロールするものには <code>tabindex="0"</code> が必要です。長いコード、幅の広い表、長いダイアログの <code>form</code> や <code>div</code> がそうです。ダイアログでは、同じ要素に <code>autofocus</code> も付けます。すると、1 行目が見える状態で開きます。</li>
+  <li><code>##</code>、<code>&gt;</code>、<code>[+]</code> などの記号は読み上げられません。</li>
+  <li>文字のコントラスト比は 4.5:1 以上です。システムでコントラストを上げている読者には、白黒で表示されます。</li>
+  <li>間違いのある入力欄は一度だけ揺れます。動きを減らす設定にしている場合は揺れません。</li>
+</ul>

@@ -1,0 +1,41 @@
+/*
+ * GitHub's alerts, which Markdown tools write for > [!NOTE] (examples/callouts.html). GitHub also puts an icon before
+ * the title, which is hidden here. The rest of the look is that of a quotation (typography.css). Set
+ * --kicss-callout-color for a color of your own.
+ */
+
+.markdown-alert::before {
+  color: var(--kicss-callout-color, var(--kicss-muted));
+}
+
+/* The title line runs straight into the text below it, in capitals as in [!NOTE]. */
+.markdown-alert-title {
+  margin-block-end: 0;
+  color: var(--kicss-callout-color, var(--kicss-fg));
+  font-weight: var(--kicss-font-weight-bold);
+  text-transform: uppercase;
+
+  > svg {
+    display: none;
+  }
+}
+
+.markdown-alert-note {
+  --kicss-callout-color: var(--kicss-note);
+}
+
+.markdown-alert-tip {
+  --kicss-callout-color: var(--kicss-tip);
+}
+
+.markdown-alert-important {
+  --kicss-callout-color: var(--kicss-important);
+}
+
+.markdown-alert-warning {
+  --kicss-callout-color: var(--kicss-warning);
+}
+
+.markdown-alert-caution {
+  --kicss-callout-color: var(--kicss-caution);
+}

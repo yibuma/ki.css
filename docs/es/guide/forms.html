@@ -1,0 +1,64 @@
+<title>Formularios · ki.css</title>
+<meta name="description" content="Campos, opciones, botones, mensajes de error, diálogos, deslizadores y barras, todo sin JavaScript.">
+
+<h1>Formularios</h1>
+<p>Para lo que hay que completar, elegir o confirmar. Los ejemplos son las partes de un mismo formulario para informar de un problema en un sitio. Pruébalos: detrás no hay JavaScript.</p>
+
+<h2 id="fields">Campos</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>Un campo corto, uno desactivado y una lista siempre abierta:</p>
+<!-- example: fields-more -->
+<ul>
+  <li>Cada campo necesita un <code>label</code>. Su <code>for</code> es el <code>id</code> del campo.</li>
+  <li><code>size</code> es el ancho de un campo de texto en caracteres. Para un área de texto, usa <code>cols</code>.</li>
+  <li>Un área de texto crece con el texto si el navegador lo permite. Con <code>rows</code>, mantiene su altura.</li>
+</ul>
+
+<h2 id="choices">Opciones</h2>
+<p><small>fieldset, legend, input type="radio" o "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>Pon la casilla dentro de su <code>label</code>, después un espacio y después el texto.</li>
+  <li>Los botones de radio de una misma pregunta comparten el <code>name</code>.</li>
+</ul>
+
+<h2 id="buttons">Botones</h2>
+<p><small>button, data-variant="primary" o "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>Un solo botón “primary” por formulario, para la acción principal. Usa “danger” para lo que no se puede deshacer.</li>
+  <li>Al final de un formulario, pon los botones en un <code>p</code> aparte, con el principal en último lugar. Se alinean a la derecha.</li>
+  <li>Si al final hay un solo botón, no hace falta el <code>p</code>.</li>
+</ul>
+
+<h2 id="errors">Errores</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>Pulsa “Send”: la dirección está incompleta. El mensaje se ve mientras estás en el campo o pasas el puntero por encima.</li>
+  <li>Que el mensaje ocupe una sola línea y diga qué hacer. Esa línea está siempre reservada, así que nada se mueve.</li>
+  <li>Gracias a <code>aria-describedby</code>, los lectores de pantalla lo leen. Si el error lo encuentra el servidor, añade <code>aria-invalid="true"</code>, como en el campo “Title of the report”.</li>
+  <li>El navegador añade su propio mensaje. <code>novalidate</code> en el <code>form</code> lo evita, pero entonces el formulario se envía aunque tenga errores.</li>
+</ul>
+
+<h2 id="dialogs">Diálogos</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>Un texto largo se desplaza bajo su título. Esta es la licencia de nuestra fuente:</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>Primero va el título y luego un <code>form</code> o un <code>div</code> con el resto. Si es largo, ponle <code>tabindex="0"</code> y <code>autofocus</code>, para que se abra por la primera línea.</li>
+  <li>El botón nombra su diálogo dos veces: <code>commandfor</code> es para los navegadores nuevos y <code>popovertarget</code>, para los antiguos.</li>
+  <li>Aquí, “Delete” solo cierra el diálogo. En el tuyo, escribe <code>method="post"</code> y la dirección que se encarga de borrar.</li>
+  <li>Pon en cada diálogo un botón que lo cierre. En algunas versiones de Safari no basta con hacer clic fuera.</li>
+</ul>
+
+<h2 id="bars">Desli&shy;zadores y barras</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>Usa <code>progress</code> para algo que avanza hasta completarse y <code>meter</code> para un nivel que sube y baja.</li>
+  <li>En una tabla, <code>meter</code> sirve de pequeño gráfico: mira <a href="../blog/0-1-0.html#size">Cuánto pesa</a>.</li>
+</ul>

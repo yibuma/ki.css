@@ -1,0 +1,144 @@
+<title>Layout · ki.css</title>
+<meta name="description" content="Eine Seite zusammensetzen: Header und Footer, Startseite, Liste der Beiträge, Beitrag, Dokumentation mit Menü, Inhaltsverzeichnis, Breadcrumb, Tabs, Dropdown-Menü, Spalten.">
+
+<h1>Layout</h1>
+<p>So setzt du eine Seite zusammen. Die Beispiele sind Teile dieser Website, du siehst also jedes im Einsatz. Wie du eine ganze Seite übernimmst, steht unter <a href="start.html#copy">Eine unserer Seiten kopieren</a>.</p>
+
+<h2 id="page">Die Seite</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>Das sind Header und Footer dieser Seite. Setze deine auch direkt in <code>body</code>.</li>
+  <li>Das erste Element steht links, die übrigen stehen rechts.</li>
+  <li>Die Links dort sind nicht unterstrichen. Lass jeden für sich stehen: In einem Satz würde ihn niemand erkennen.</li>
+</ul>
+
+<h2 id="home">Startseite</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>Brich den Titel mit <code>br</code> um: Auf ein Handy passen 22 Zeichen pro Zeile.</li>
+  <li>Beginne danach jeden Abschnitt mit einem <code>h2</code>, wie auf unserer <a href="../">Startseite</a>.</li>
+</ul>
+
+<h2 id="posts">Liste der Beiträge</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>Für das Datum sind zehn Zeichen Platz.</li>
+  <li>Das ist unser <a href="../blog/">Blog</a>. Für jedes Jahr kommen ein <code>h2</code> und eine Liste dazu.</li>
+</ul>
+
+<h2 id="post">Beitrag</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>Was hineinkommt, steht unter <a href="text.html">Text</a>. Und so sieht dieser Beitrag als Ganzes aus: <a href="../blog/before-you-publish.html">Vor dem Veröffentlichen</a>.</li>
+</ul>
+
+<h2 id="docs">Dokumentation</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="Drei Kästen nebeneinander: ein schmaler, ein breiter und noch ein schmaler.">
+  <figcaption>Diese Seite in einem breiten Fenster: das Menü, der Text, das Inhaltsverzeichnis.</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>Setze das <code>div</code> direkt in <code>body</code>, nach dem <code>header</code>.</li>
+  <li>Auf dem Handy öffnet der Button das Menü über dem Text. Er zeigt nur ein Symbol, <code>[≡]</code>, also gib ihm ein <code>aria-label</code>.</li>
+  <li>Das Menü erscheint ab einer Fensterbreite von 37.5rem, das Inhaltsverzeichnis ab 44rem. Das Menü ist so breit wie sein längster Eintrag, das Inhaltsverzeichnis bekommt den Rest. In einem breiten Fenster sind beide 24 Zeichen breit, längere Einträge brechen um.</li>
+  <li>Lass das Inhaltsverzeichnis vor <code>main</code> stehen, damit man mit der Tastatur zuerst dorthin kommt.</li>
+</ul>
+
+<h2 id="navigation">Welche Navigation wofür</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Was du zeigst</th>
+      <th>Womit</th>
+      <th>Zum Beispiel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Teile der Website</td>
+      <td>Header</td>
+      <td>Dokumentation, Blog</td>
+    </tr>
+    <tr>
+      <td>Seiten eines Teils</td>
+      <td>Menü</td>
+      <td>Start, Text, Layout</td>
+    </tr>
+    <tr>
+      <td>Abschnitte der Seite</td>
+      <td>Inhaltsverzeichnis</td>
+      <td>Rechts, wo Platz ist</td>
+    </tr>
+    <tr>
+      <td>Übergeordnete Seiten</td>
+      <td>Breadcrumb</td>
+      <td><a href="../blog/0-1-0.html">In jedem Beitrag</a></td>
+    </tr>
+    <tr>
+      <td>Eine Auswahl</td>
+      <td>Dropdown-Menü</td>
+      <td>Die Sprache, oben</td>
+    </tr>
+    <tr>
+      <td>Ansichten einer Sache</td>
+      <td>Tabs</td>
+      <td><a href="start.html#get">npm, CDN, Dateien</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> markiert die aktuelle Seite, und zwar fett.</li>
+  <li>Markiere auf den anderen Seiten eines Teils den Link zu diesem Teil mit <code>aria-current="true"</code>, wie oben „Dokumentation“.</li>
+  <li>Ist das Menü immer zu sehen, geht es ohne Breadcrumb, so wie in dieser Dokumentation.</li>
+</ul>
+
+<h2 id="contents">Inhalts&shy;verzeichnis</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>Lass das <code>##</code> weg: Das Stylesheet zeichnet es.</li>
+  <li>Nur Chrome markiert den Abschnitt, den du gerade liest.</li>
+  <li>Auch ein langer Beitrag kann eins haben, <a href="../blog/no-javascript.html">nach den ersten Zeilen</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Breadcrumb</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Der richtige Platz ist über dem <code>h1</code>. Der letzte Eintrag ist die Seite selbst und braucht keinen Link.</li>
+</ul>
+
+<h2 id="tabs">Tabs</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Tabs, die einen Teil der Seite umschalten, sind Radiobuttons:</p>
+<!-- example: tabs-panels -->
+<p>Tabs, die zu anderen Seiten führen, sind Links:</p>
+<!-- example: tabs -->
+<ul>
+  <li>Schreibe für jeden Tab einen Radiobutton, sein <code>label</code> und ein <code>div</code>, in dieser Reihenfolge. Wähle den ersten vorab aus.</li>
+  <li>Der <code>name</code> ist für die ganze Gruppe derselbe. Jede <code>id</code> kommt auf der Seite nur einmal vor.</li>
+  <li>Halte die Beschriftungen kurz: Eine zu lange Reihe bricht um. Eine Reihe aus Links lässt sich stattdessen scrollen.</li>
+</ul>
+
+<h2 id="dropdown">Dropdown-Menü</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>Im Header steht es nach dem <code>nav</code>.</li>
+  <li><code>popovertarget</code> nennt die <code>id</code> der Liste.</li>
+  <li>Zwei Buchstaben sagen wenig. Schreibe im <code>aria-label</code> das Wort dazu und lass die Buchstaben darin stehen, damit die Sprachsteuerung den Button findet.</li>
+  <li>Schreibe den Namen jeder Sprache in dieser Sprache, mit <code>lang</code> und <code>hreflang</code>.</li>
+</ul>
+
+<h2 id="columns">Spalten</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>Eine Spalte ist mindestens 16 Zeichen breit. Ändern kannst du das mit <code>--kicss-column-width</code> an der Liste.</li>
+</ul>

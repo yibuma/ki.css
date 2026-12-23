@@ -1,0 +1,64 @@
+<title>Formulaires · ki.css</title>
+<meta name="description" content="Champs, choix, boutons, messages d’erreur, boîtes de dialogue, curseurs et barres, le tout sans JavaScript.">
+
+<h1>Formulaires</h1>
+<p>Pour tout ce que vos lecteurs remplissent, choisissent ou confirment. Les exemples sont les parties d’un même formulaire, qui sert à signaler un problème sur un site. Essayez-les&nbsp;: il n’y a pas de JavaScript derrière.</p>
+
+<h2 id="fields">Champs</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>Un champ court, un champ désactivé et une liste toujours ouverte&nbsp;:</p>
+<!-- example: fields-more -->
+<ul>
+  <li>Chaque champ a besoin d’un <code>label</code>. Son <code>for</code> est l’<code>id</code> du champ.</li>
+  <li><code>size</code> est la largeur d’un champ de texte, en caractères. Pour une zone de texte, utilisez <code>cols</code>.</li>
+  <li>Une zone de texte s’agrandit avec son contenu, si le navigateur sait le faire. Avec <code>rows</code>, elle garde sa hauteur.</li>
+</ul>
+
+<h2 id="choices">Choix</h2>
+<p><small>fieldset, legend, input type="radio" ou "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>Mettez la case dans son <code>label</code>, puis un espace, puis le texte.</li>
+  <li>Les boutons radio d’une même question ont le même <code>name</code>.</li>
+</ul>
+
+<h2 id="buttons">Boutons</h2>
+<p><small>button, data-variant="primary" ou "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>Un seul bouton «&nbsp;primary&nbsp;» par formulaire, pour l’action principale. Réservez «&nbsp;danger&nbsp;» à ce qui ne peut pas être annulé.</li>
+  <li>À la fin d’un formulaire, mettez les boutons dans un <code>p</code> à part, le principal en dernier. Ils se rangent à droite.</li>
+  <li>Un bouton seul à la fin n’a pas besoin de <code>p</code>.</li>
+</ul>
+
+<h2 id="errors">Erreurs</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>Appuyez sur «&nbsp;Send&nbsp;»&nbsp;: l’adresse est incomplète. Le message s’affiche tant qu’on est dans le champ ou qu’on le survole.</li>
+  <li>Limitez-le à une ligne, et dites quoi faire. Cette ligne est toujours réservée, donc rien ne bouge.</li>
+  <li><code>aria-describedby</code> permet aux lecteurs d’écran de le lire. Pour une erreur trouvée par le serveur, ajoutez <code>aria-invalid="true"</code>, comme sur le champ «&nbsp;Title of the report&nbsp;».</li>
+  <li>Le navigateur ajoute son propre message. <code>novalidate</code> sur le <code>form</code> l’en empêche, mais le formulaire est alors envoyé même avec des erreurs.</li>
+</ul>
+
+<h2 id="dialogs">Boîtes de dialogue</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>Un long texte défile sous son titre. Voici la licence de notre police&nbsp;:</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>Le titre vient d’abord, puis un seul <code>form</code> ou <code>div</code> avec le reste. Si ce bloc est long, donnez-lui <code>tabindex="0"</code> et <code>autofocus</code>, pour qu’il s’ouvre à sa première ligne.</li>
+  <li>Un bouton désigne sa boîte de dialogue deux fois&nbsp;: <code>commandfor</code> pour les navigateurs récents, <code>popovertarget</code> pour les plus anciens.</li>
+  <li>Ici, «&nbsp;Delete&nbsp;» ne fait que fermer la boîte de dialogue. Dans la vôtre, écrivez <code>method="post"</code> et l’adresse chargée de la suppression.</li>
+  <li>Donnez à chaque boîte de dialogue un bouton qui la ferme. Dans certaines versions de Safari, un clic en dehors ne suffit pas.</li>
+</ul>
+
+<h2 id="bars">Curseurs et barres</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>Utilisez <code>progress</code> pour une tâche qui avance, <code>meter</code> pour un niveau qui monte et descend.</li>
+  <li>Dans un tableau, <code>meter</code> fait un petit graphique&nbsp;: voir <a href="../blog/0-1-0.html#size">Combien ça pèse</a>.</li>
+</ul>

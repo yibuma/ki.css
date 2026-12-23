@@ -1,0 +1,118 @@
+<title>Texto · ki.css</title>
+<meta name="description" content="Tudo o que entra em um artigo, em Markdown e em HTML: títulos, listas, citações, caixas de aviso, código, tabelas, figuras, notas de rodapé.">
+
+<h1>Texto</h1>
+<p>Tudo o que entra em um artigo. Escreva em Markdown ou em HTML: o resultado é o mesmo. Quando só aparece HTML, é porque o Markdown não tem símbolo para aquilo: escreva o HTML direto no seu arquivo Markdown. Para ver um artigo inteiro, abra o post <a href="../blog/before-you-publish.html">Antes de publicar</a>.</p>
+
+<h2 id="headings">Títulos</h2>
+<p><small>h1 a h6, hr</small></p>
+<!-- example: headings -->
+<ul>
+  <li>Um <code>h1</code> por página.</li>
+  <li>Em HTML, deixe o <code>##</code> de fora. Quem o desenha é a folha de estilos, e os leitores de tela o ignoram.</li>
+</ul>
+
+<h2 id="words">Links e ênfase</h2>
+<p><small>a, strong, em, del, ins, mark, sub, sup, abbr, small</small></p>
+<!-- example: words -->
+<ul>
+  <li>Um <code>a</code> sem <code>href</code> representa uma página que ainda não foi escrita. Parece um link, mas não faz nada.</li>
+</ul>
+
+<h2 id="lists">Listas</h2>
+<p><small>ul, ol, li</small></p>
+<!-- example: lists -->
+<ul>
+  <li>Em Markdown, recue uma lista aninhada com dois espaços sob um marcador e com três sob um número.</li>
+</ul>
+
+<h2 id="tasks">Listas de tarefas</h2>
+<p><small>input type="checkbox" em um li</small></p>
+<!-- example: tasks -->
+<ul>
+  <li>Em HTML, coloque a caixa e o texto dela em um <code>label</code>, para que os leitores de tela leiam os dois juntos.</li>
+  <li>Sem <code>disabled</code>, quem lê pode marcar as caixas.</li>
+</ul>
+
+<h2 id="terms">Termos</h2>
+<p><small>dl, dt, dd</small></p>
+<!-- example: terms -->
+
+<h2 id="quotes">Citações</h2>
+<p><small>blockquote</small></p>
+<!-- example: quote -->
+
+<h2 id="callouts">Caixas de aviso</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>Em HTML, você também pode escolher o título e a cor:</p>
+<!-- example: callout-own -->
+<ul>
+  <li>Se aparece <code>[!NOTE]</code> na sua página, falta um plugin na sua ferramenta de Markdown: veja <a href="#tools">Ferramentas de Markdown</a>.</li>
+</ul>
+
+<h2 id="code">Código</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>Linhas longas rolam para o lado. Com <code>tabindex="0"</code> no <code>pre</code>, dá para rolar com o teclado também.</li>
+  <li>Para destacar um trecho do código, coloque-o em <code>mark</code>.</li>
+  <li>Poucas ferramentas de Markdown geram <code>data-language</code>, então a linguagem pode não aparecer.</li>
+</ul>
+
+<h2 id="keys">Teclas</h2>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>Para teclas pressionadas juntas, coloque mais um <code>kbd</code> em volta de todas.</li>
+</ul>
+
+<h2 id="tables">Tabelas</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>Uma tabela larga demais rola para o lado:</p>
+<!-- example: table-wide -->
+<ul>
+  <li>Alinhe os números à direita, com <code>---:</code> em Markdown. Para centralizar, use <code>:---:</code>.</li>
+  <li>Com <code>tabindex="0"</code>, a tabela também rola com o teclado.</li>
+  <li>Só o HTML tem <code>caption</code>.</li>
+</ul>
+
+<h2 id="figures">Figuras</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>Em <code>alt</code>, diga o que a imagem mostra, para quem não pode vê-la.</li>
+  <li><code>width</code> e <code>height</code> evitam que o texto pule enquanto a imagem carrega.</li>
+</ul>
+
+<h2 id="footnotes">Notas de rodapé</h2>
+<p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
+<!-- example: footnotes -->
+<ul>
+  <li>Em Markdown, o nome pode ser qualquer palavra, como <code>[^font]</code>. Na página, as notas continuam numeradas 1, 2, 3.</li>
+</ul>
+
+<h2 id="details">Blocos recolhíveis</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>Para escrever Markdown dentro deles, deixe uma linha em branco depois de <code>summary</code>.</li>
+</ul>
+
+<h2 id="tools">Ferramentas de Markdown</h2>
+<p>Nem toda ferramenta conhece caixas de aviso, notas de rodapé e listas de tarefas. Se faltar alguma delas, adicione um plugin. Para as caixas de aviso, escolha um que gere a classe <code>markdown-alert</code>, como faz o GitHub.</p>
+<div class="kicss-tabs" role="group" aria-label="Configurações para">
+  <input type="radio" name="tools" id="tools-eleventy" checked><label for="tools-eleventy">Eleventy</label>
+  <div>
+    <p>Em <code>eleventy.config.js</code>, para as três:</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="tools" id="tools-hugo"><label for="tools-hugo">Hugo</label>
+  <div>
+    <p>Em <code>hugo.toml</code>, para aceitar HTML no Markdown e deixar o código em uma só cor:</p>
+    <!-- as in English -->
+    <p>Em <code>layouts/_markup/render-blockquote-alert.html</code>, para as caixas de aviso:</p>
+    <!-- as in English -->
+  </div>
+</div>

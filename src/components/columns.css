@@ -1,0 +1,23 @@
+/* A list in columns. --kicss-column-width sets how narrow they may be. */
+
+.kicss-columns {
+  columns: var(--kicss-column-width, 16ch);
+  column-gap: 4ch;
+
+  > * {
+    break-inside: avoid;
+  }
+
+  /* Links half a line apart, as in a menu. The space comes before each one, so all columns start on the same line. */
+  &:has(a) {
+    margin-block-start: -0.5rlh;
+
+    > * {
+      padding-block-start: 0.5rlh;
+    }
+  }
+
+  @media (width < 40rem) {
+    columns: 1;
+  }
+}

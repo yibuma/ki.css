@@ -1,0 +1,104 @@
+<title>Start · ki.css</title>
+<meta name="description" content="Add ki.css to a site, write or copy a first page, load the fonts early, set the language, and what to check when it looks wrong.">
+
+<h1>Start</h1>
+<p>Link one stylesheet and write plain HTML. Classes are only for what HTML has no element for, such as tabs.</p>
+
+<h2 id="get">Get it</h2>
+<div class="kicss-tabs" role="group" aria-label="Get it from">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <pre data-language="sh" tabindex="0"><code>npm install github:yibuma/ki.css#v0.1.0 --allow-git=root</code></pre>
+    <p>From version 12, npm needs <code>allow-git=root</code> in the <code>.npmrc</code> of your project to install it again.</p>
+    <p>If your tool bundles CSS, import it there. If not, see Files.</p>
+    <pre data-language="css" tabindex="0"><code>@import "ki.css";</code></pre>
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/yibuma/ki.css@0.1.0/dist/ki.css"&gt;</code></pre>
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">Files</label>
+  <div>
+    <p>Download it <a href="https://github.com/yibuma/ki.css/tags">from GitHub</a>, and copy <code>dist/</code> and <code>fonts/</code> into your site, side by side.</p>
+    <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet" href="dist/ki.css"&gt;</code></pre>
+  </div>
+</div>
+
+<h2 id="page">Write a page</h2>
+<pre data-language="html" tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport"
+    content="width=device-width, initial-scale=1"&gt;
+  &lt;meta name="color-scheme" content="light dark"&gt;
+  &lt;title&gt;My site&lt;/title&gt;
+  &lt;link rel="stylesheet" href="dist/ki.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Hello&lt;/h1&gt;
+    &lt;p&gt;This is my first page in one font.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>That is a whole page. For a header, a footer and a menu, see <a href="layout.html">Layout</a>.</p>
+
+<h2 id="copy">Copy one of our pages</h2>
+<p>Or start with more. This site is plain HTML, so take the page that is closest to yours:</p>
+<ul>
+  <li>the <a href="../">home page</a>,</li>
+  <li>the <a href="../blog/">list of posts</a>,</li>
+  <li>a <a href="../blog/before-you-publish.html">post</a>,</li>
+  <li>or this page, with a menu and contents.</li>
+</ul>
+<ol>
+  <li>Press <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>, on a Mac <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>, and save the page as HTML only. Safari calls it Page Source.</li>
+  <li>In <code>head</code>, let the links lead to your <code>dist</code> and <code>fonts</code>. Take out <code>site.css</code>: it only draws the frames around our examples.</li>
+  <li>Put your text where ours is. A Markdown tool can do that for you: the page becomes its layout.</li>
+</ol>
+
+<h2 id="fonts">Load the fonts early</h2>
+<p>Without these lines, a first visit may show another font for a moment. Put them before the stylesheet.</p>
+<pre data-language="html" tabindex="0"><code>&lt;link rel="preload"
+  href="fonts/ioskeley-mono/IoskeleyMono-Regular.woff2"
+  as="font" type="font/woff2" crossorigin
+  media="(prefers-color-scheme: light)"&gt;
+&lt;link rel="preload"
+  href="fonts/ioskeley-mono/IoskeleyMono-SemiLight.woff2"
+  as="font" type="font/woff2" crossorigin
+  media="(prefers-color-scheme: dark)"&gt;
+&lt;link rel="preload"
+  href="fonts/ioskeley-mono/IoskeleyMono-Bold.woff2"
+  as="font" type="font/woff2" crossorigin&gt;</code></pre>
+<ul>
+  <li>Each <code>href</code> must lead to the same file as the stylesheet does.</li>
+  <li>A visitor loads two of the three: dark pages use a lighter weight.</li>
+</ul>
+
+<h2 id="language">Set the language</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>Set it on <code>html</code> for the page, and on every part in another language.</li>
+  <li>Chinese, Japanese and Korean then use the fonts of the system, with more room between the lines.</li>
+</ul>
+
+<h2 id="wrong">When it looks wrong</h2>
+<dl>
+  <dt>The font is another one</dt>
+  <dd>The stylesheet looks for <code>fonts/</code> next to <code>dist/</code>. Keep them side by side.</dd>
+  <dt>The text is tiny on a phone</dt>
+  <dd>The <code>viewport</code> line is missing in <code>head</code>.</dd>
+  <dt>A dark page flashes white</dt>
+  <dd>The <code>color-scheme</code> line is missing in <code>head</code>.</dd>
+  <dt>The header is not in one line</dt>
+  <dd><code>header</code> and <code>footer</code> must be directly in <code>body</code>, with nothing around them.</dd>
+  <dt>Chinese, Japanese or Korean looks odd</dt>
+  <dd><code>lang</code> is missing or wrong.</dd>
+  <dt>Code has colors, or a note starts with [!NOTE]</dt>
+  <dd>Your Markdown tool needs a setting: see <a href="text.html#tools">Markdown tools</a>.</dd>
+  <dt>Your own CSS changes nothing</dt>
+  <dd>It is in a layer that comes before ours: see <a href="customize.html#css">Your own CSS</a>.</dd>
+</dl>

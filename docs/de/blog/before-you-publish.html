@@ -1,0 +1,109 @@
+<title>Vor dem Veröffentlichen · ki.css</title>
+<meta name="description" content="Eine Checkliste für neue Seiten: Text, Bilder, Handy, Tastatur, Dunkelmodus, andere Sprachen.">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../">Startseite</a></li>
+      <li><a href="./">Blog</a></li>
+      <li aria-current="page">Vor dem Veröffentlichen</li>
+    </ol>
+  </nav>
+
+  <h1>Vor dem Veröffentlichen</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>Auf deinem eigenen Bildschirm sieht jede Seite gut aus. Diese Liste ist für alles andere: Handy, Dunkelmodus, Tastatur, andere Sprachen. Hake ab, was erledigt ist.</p>
+
+  <div class="markdown-alert markdown-alert-note">
+    <p class="markdown-alert-title">Hinweis</p>
+    <p>Deine Häkchen werden nicht gespeichert. Bei der nächsten Seite fängst du von vorn an.</p>
+  </div>
+
+  <h2 id="words">Text</h2>
+  <ul>
+    <li><label><input type="checkbox"> Der Titel sagt, worum es auf der Seite geht.</label></li>
+    <li><label><input type="checkbox"> Jeder Link sagt, wohin er führt. „Hier“ ist kein Ort.</label></li>
+    <li><label><input type="checkbox"> Abkürzungen sind erklärt. Zeige auf <abbr title="Cascading Style Sheets">CSS</abbr>, dann siehst du, wie.</label></li>
+    <li><label><input type="checkbox"> Kleine Ziffern sind wirklich klein: CO<sub>2</sub>, 10<sup>3</sup>.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">Tipp</p>
+    <p>Lies den Text laut vor. Wo dir die Luft ausgeht, ist der Satz zu lang.</p>
+  </div>
+
+  <h2 id="pictures">Bilder, Tabellen, Code</h2>
+  <ul>
+    <li><label><input type="checkbox"> Jedes Bild hat</label>
+      <ul>
+        <li><label><input type="checkbox"> ein <code>alt</code>, das sagt, was zu sehen ist,</label></li>
+        <li><label><input type="checkbox"> <code>width</code> und <code>height</code>, damit der Text nicht springt.</label></li>
+      </ul>
+    </li>
+    <li><label><input type="checkbox"> Was scrollt, hat <code>tabindex="0"</code>: langer Code und breite Tabellen.</label></li>
+  </ul>
+
+  <h2 id="phone">Auf dem Handy</h2>
+  <ul>
+    <li><label><input type="checkbox"> Rechts ragt nichts heraus.</label></li>
+    <li><label><input type="checkbox"> Der Titel bricht an einer guten Stelle um. In eine Zeile passen 22 Zeichen<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</label></li>
+  </ul>
+
+  <h2 id="keyboard">Mit der Tastatur</h2>
+  <ol>
+    <li>Klicke ganz oben auf die Seite und lass dann die Maus in Ruhe.</li>
+    <li>Drücke <kbd>Tab</kbd>, bis du das Ende erreichst:
+      <ol>
+        <li>Du siehst immer, wo du bist.</li>
+        <li>Kein Link, kein Feld und kein Button wird ausgelassen.</li>
+      </ol>
+    </li>
+    <li>Öffne ein Menü mit <kbd>Enter</kbd> und schließe es mit <kbd>Esc</kbd>.</li>
+  </ol>
+  <div class="markdown-alert markdown-alert-important">
+    <p class="markdown-alert-title">Wichtig</p>
+    <p>Safari auf dem Mac überspringt Links, bis du das umstellst: in den Einstellungen unter „Erweitert“.</p>
+  </div>
+
+  <h2 id="dark">Im Dunkelmodus</h2>
+  <ul>
+    <li><label><input type="checkbox"> Die Seite sieht auch gut aus, wenn dein System dunkel ist.</label></li>
+    <li><label><input type="checkbox"> Die Bilder auch.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-warning">
+    <p class="markdown-alert-title">Warnung</p>
+    <p>Ein Bild mit weißem Hintergrund ist wie eine Lampe in einem dunklen Zimmer. Entferne den Hintergrund.</p>
+  </div>
+
+  <h2 id="languages">In anderen Sprachen</h2>
+  <ul>
+    <li><label><input type="checkbox"> <code>html</code> hat das richtige <code>lang</code>, und jeder Teil in einer anderen Sprache auch.</label></li>
+  </ul>
+  <p>Davon hängt sogar ab, wie Zeichen aussehen. Das hier ist ein und dasselbe, erst auf Chinesisch, dann auf Japanisch: <span lang="zh-Hans">直</span>&nbsp;<span lang="ja">直</span></p>
+
+  <h2 id="after">Danach</h2>
+  <p>War doch etwas falsch? Zeige, was du geändert hast: Das Boot fährt um <del>acht</del> <ins>neun</ins>.</p>
+  <div class="markdown-alert markdown-alert-caution">
+    <p class="markdown-alert-title">Vorsicht</p>
+    <p>Was einmal online war, bleibt vielleicht in einem Archiv, auch wenn du die Seite löschst.</p>
+  </div>
+
+  <h2 id="questions">Fragen</h2>
+  <details>
+    <summary>Gibt es dafür ein Tool?</summary>
+    <p>Für einen Teil davon. Lighthouse, das in Chrome steckt, findet zu schwache Kontraste und fehlende Beschriftungen. Ob ein <code>alt</code> stimmt, kann es nicht wissen.</p>
+  </details>
+  <details>
+    <summary>Kümmert sich ki.css nicht darum?</summary>
+    <p>Um seinen Teil schon: um die Farben, die Größen und das, was du siehst, wenn du die Tastatur benutzt. Text, Bilder und <code>lang</code> sind deine Sache.</p>
+  </details>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">Fußnoten</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Auf einem Handy mit 360 Pixeln Breite, wie es viele gibt. <a href="#fnref-1" data-footnote-backref aria-label="Zurück zu Verweis 1">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

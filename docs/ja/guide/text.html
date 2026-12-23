@@ -1,0 +1,118 @@
+<title>本文 · ki.css</title>
+<meta name="description" content="記事に使うものすべてを、Markdown と HTML の両方で：見出し、リスト、引用、コールアウト、コード、表、図、脚注。">
+
+<h1>本文</h1>
+<p>記事に使うものをすべて紹介します。Markdown で書いても HTML で書いても、結果は同じです。HTML の例しかないものは、Markdown に記法がないので、Markdown ファイルの中に HTML を直接書いてください。記事全体の例は「<a href="../blog/before-you-publish.html">公開する前に</a>」です。</p>
+
+<h2 id="headings">見出し</h2>
+<p><small>h1 から h6, hr</small></p>
+<!-- example: headings -->
+<ul>
+  <li><code>h1</code> は 1 ページに 1 つです。</li>
+  <li>HTML では <code>##</code> を書きません。スタイルシートが付け、スクリーンリーダーは読み飛ばします。</li>
+</ul>
+
+<h2 id="words">リンクと強調</h2>
+<p><small>a, strong, em, del, ins, mark, sub, sup, abbr, small</small></p>
+<!-- example: words -->
+<ul>
+  <li><code>href</code> のない <code>a</code> は、まだ書いていないページを表します。見た目はリンクですが、クリックしても何も起きません。</li>
+</ul>
+
+<h2 id="lists">リスト</h2>
+<p><small>ul, ol, li</small></p>
+<!-- example: lists -->
+<ul>
+  <li>Markdown では、入れ子のリストを字下げします。箇条書きの下ではスペース 2 つ、番号付きリストの下では 3 つです。</li>
+</ul>
+
+<h2 id="tasks">タスクリスト</h2>
+<p><small>li の中の input type="checkbox"</small></p>
+<!-- example: tasks -->
+<ul>
+  <li>HTML では、チェックボックスとその文字を 1 つの <code>label</code> に入れます。こうすると、スクリーンリーダーが両方をまとめて読み上げます。</li>
+  <li><code>disabled</code> を外すと、読者がチェックを付けられます。</li>
+</ul>
+
+<h2 id="terms">用語と説明</h2>
+<p><small>dl, dt, dd</small></p>
+<!-- example: terms -->
+
+<h2 id="quotes">引用</h2>
+<p><small>blockquote</small></p>
+<!-- example: quote -->
+
+<h2 id="callouts">コールアウト</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>HTML では、タイトルと色を自分で決めることもできます。</p>
+<!-- example: callout-own -->
+<ul>
+  <li>ページに <code>[!NOTE]</code> がそのまま表示されるなら、Markdown ツールにプラグインが必要です。「<a href="#tools">Markdown ツール</a>」を参照してください。</li>
+</ul>
+
+<h2 id="code">コード</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>長い行は横にスクロールします。キーボードでもスクロールできるように、<code>pre</code> に <code>tabindex="0"</code> を付けてください。</li>
+  <li>コードの一部を目立たせるには、<code>mark</code> で囲みます。</li>
+  <li><code>data-language</code> を出力する Markdown ツールは少ないので、言語名が表示されないことがあります。</li>
+</ul>
+
+<h2 id="keys">キーボードのキー</h2>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>同時に押すキーは、全体をもう 1 つの <code>kbd</code> で囲みます。</li>
+</ul>
+
+<h2 id="tables">表</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>幅が広すぎる表は、横にスクロールします。</p>
+<!-- example: table-wide -->
+<ul>
+  <li>数字は右にそろえます。Markdown では <code>---:</code> と書きます。中央にそろえるなら <code>:---:</code> です。</li>
+  <li><code>tabindex="0"</code> を付けると、キーボードでもスクロールできます。</li>
+  <li><code>caption</code> は HTML でしか書けません。</li>
+</ul>
+
+<h2 id="figures">図</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li><code>alt</code> には、画像を見られない読者のために、画像の内容を書きます。</li>
+  <li><code>width</code> と <code>height</code> があると、画像の読み込み中に文章がずれません。</li>
+</ul>
+
+<h2 id="footnotes">脚注</h2>
+<p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
+<!-- example: footnotes -->
+<ul>
+  <li>Markdown では、<code>[^font]</code> のように好きな名前を付けられます。それでも、ページでは 1、2、3 と順に番号が付きます。</li>
+</ul>
+
+<h2 id="details">折りたたみ</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>中に Markdown を書くときは、<code>summary</code> の後を 1 行空けます。</li>
+</ul>
+
+<h2 id="tools">Markdown ツール</h2>
+<p>コールアウト、脚注、タスクリストに対応していないツールもあります。足りないものは、プラグインで追加します。コールアウトには、GitHub と同じクラス <code>markdown-alert</code> を出力するプラグインを選んでください。</p>
+<div class="kicss-tabs" role="group" aria-label="ツールごとの設定">
+  <input type="radio" name="tools" id="tools-eleventy" checked><label for="tools-eleventy">Eleventy</label>
+  <div>
+    <p><code>eleventy.config.js</code> で、3 つとも追加します。</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="tools" id="tools-hugo"><label for="tools-hugo">Hugo</label>
+  <div>
+    <p><code>hugo.toml</code> で、Markdown の中の HTML を有効にし、コードを 1 色にします。</p>
+    <!-- as in English -->
+    <p><code>layouts/_markup/render-blockquote-alert.html</code> で、コールアウトを追加します。</p>
+    <!-- as in English -->
+  </div>
+</div>

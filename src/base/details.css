@@ -1,0 +1,15 @@
+/* Wrapped lines of a summary hang under its text, clear of the [+]. */
+summary {
+  display: block;
+  padding-inline-start: 4ch;
+  text-indent: -4ch;
+  cursor: pointer;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+details > :not(summary) {
+  margin-inline-start: 4ch;
+}

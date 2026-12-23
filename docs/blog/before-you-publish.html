@@ -1,0 +1,109 @@
+<title>Before you publish · ki.css</title>
+<meta name="description" content="A checklist for a new page: words, pictures, a phone, a keyboard, the dark, other languages.">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../">Home</a></li>
+      <li><a href="./">Blog</a></li>
+      <li aria-current="page">Before you publish</li>
+    </ol>
+  </nav>
+
+  <h1>Before you publish</h1>
+  <p><small><time datetime="2026-12-22">2026-12-22</time></small></p>
+
+  <p>A page looks fine where you wrote it. This list is for everywhere else: a phone, the dark, a keyboard, another language. Tick the boxes as you go.</p>
+
+  <div class="markdown-alert markdown-alert-note">
+    <p class="markdown-alert-title">Note</p>
+    <p>Your ticks are not stored. For the next page you start again.</p>
+  </div>
+
+  <h2 id="words">Words</h2>
+  <ul>
+    <li><label><input type="checkbox"> The title says what the page is about.</label></li>
+    <li><label><input type="checkbox"> Each link says where it leads. “Here” is not a place.</label></li>
+    <li><label><input type="checkbox"> Short forms are explained. Point at <abbr title="Cascading Style Sheets">CSS</abbr> to see how.</label></li>
+    <li><label><input type="checkbox"> Small numbers are really small: CO<sub>2</sub>, 10<sup>3</sup>.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-tip">
+    <p class="markdown-alert-title">Tip</p>
+    <p>Read it aloud. Where you run out of breath, the sentence is too long.</p>
+  </div>
+
+  <h2 id="pictures">Pictures, tables, code</h2>
+  <ul>
+    <li><label><input type="checkbox"> Every picture has</label>
+      <ul>
+        <li><label><input type="checkbox"> an <code>alt</code> that says what it shows,</label></li>
+        <li><label><input type="checkbox"> a <code>width</code> and a <code>height</code>, so that the text does not jump.</label></li>
+      </ul>
+    </li>
+    <li><label><input type="checkbox"> What scrolls has <code>tabindex="0"</code>: long code and wide tables.</label></li>
+  </ul>
+
+  <h2 id="phone">On a phone</h2>
+  <ul>
+    <li><label><input type="checkbox"> Nothing sticks out at the right.</label></li>
+    <li><label><input type="checkbox"> The title breaks in a good place. A line of it holds 22 characters<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>.</label></li>
+  </ul>
+
+  <h2 id="keyboard">With the keyboard</h2>
+  <ol>
+    <li>Click at the top of the page, then leave the mouse alone.</li>
+    <li>Press <kbd>Tab</kbd> until you reach the end:
+      <ol>
+        <li>You can always see where you are.</li>
+        <li>No link, field or button is left out.</li>
+      </ol>
+    </li>
+    <li>Open a menu with <kbd>Enter</kbd> and close it with <kbd>Esc</kbd>.</li>
+  </ol>
+  <div class="markdown-alert markdown-alert-important">
+    <p class="markdown-alert-title">Important</p>
+    <p>Safari on a Mac skips links until you turn them on: in its settings, under Advanced.</p>
+  </div>
+
+  <h2 id="dark">In the dark</h2>
+  <ul>
+    <li><label><input type="checkbox"> The page is fine when your system is dark.</label></li>
+    <li><label><input type="checkbox"> So are the pictures.</label></li>
+  </ul>
+  <div class="markdown-alert markdown-alert-warning">
+    <p class="markdown-alert-title">Warning</p>
+    <p>A picture with a white background is a lamp in a dark room. Take the background out.</p>
+  </div>
+
+  <h2 id="languages">In other languages</h2>
+  <ul>
+    <li><label><input type="checkbox"> <code>html</code> has the right <code>lang</code>, and so has each part in another language.</label></li>
+  </ul>
+  <p>It even changes the letters. This is one character, first in Chinese, then in Japanese: <span lang="zh-Hans">直</span>&nbsp;<span lang="ja">直</span></p>
+
+  <h2 id="after">Afterwards</h2>
+  <p>Something was wrong after all? Show what you changed: The boat leaves at <del>nine</del> <ins>ten</ins>.</p>
+  <div class="markdown-alert markdown-alert-caution">
+    <p class="markdown-alert-title">Caution</p>
+    <p>What was online once may stay in an archive, even if you delete the page.</p>
+  </div>
+
+  <h2 id="questions">Questions</h2>
+  <details>
+    <summary>Is there a tool for this?</summary>
+    <p>For some of it. Lighthouse, which comes with Chrome, finds weak colors and missing names. It cannot tell whether an <code>alt</code> is true.</p>
+  </details>
+  <details>
+    <summary>Does ki.css not take care of it?</summary>
+    <p>Of its part: the colors, the sizes, and what you see when you use the keyboard. The words, the pictures and <code>lang</code> are yours.</p>
+  </details>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">Footnotes</h2>
+    <ol>
+      <li id="fn-1">
+        <p>On a phone 360 pixels wide, as many are. <a href="#fnref-1" data-footnote-backref aria-label="Back to reference 1">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>

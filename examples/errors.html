@@ -1,0 +1,19 @@
+<form action="#errors">
+  <div class="kicss-field">
+    <label for="email">Your email</label>
+    <input id="email" type="email" value="ada" required
+      aria-describedby="email-error">
+    <small class="kicss-field-error"
+      id="email-error">Enter an address like
+      ada@example.com.</small>
+  </div>
+  <div class="kicss-field">
+    <label for="title">Title of the report</label>
+    <input id="title" type="text" value="Wrong font"
+      aria-invalid="true" aria-describedby="title-error">
+    <small class="kicss-field-error"
+      id="title-error">This title is taken. Try
+      another one.</small>
+  </div>
+  <button data-variant="primary">Send</button>
+</form>

@@ -1,0 +1,13 @@
+/* The start of a homepage: a title and a few words about it. */
+
+.kicss-hero {
+  margin-block: 2rlh 3rlh;
+
+  &:first-child {
+    margin-block-start: 0;
+  }
+
+  &:last-child {
+    margin-block-end: 0;
+  }
+}

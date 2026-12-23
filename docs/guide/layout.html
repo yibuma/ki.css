@@ -1,0 +1,185 @@
+<title>Layout · ki.css</title>
+<meta name="description" content="Put a page together: header and footer, home page, list of posts, post, docs with a menu, contents, breadcrumb, tabs, drop-down, columns.">
+
+<h1>Layout</h1>
+<p>How to put a page together. The examples are parts of this site, so you can see each one at work. To take a whole page, see <a href="start.html#copy">Copy one of our pages</a>.</p>
+
+<h2 id="page">The page</h2>
+<p><small>header, main, footer</small></p>
+<pre data-language="html" tabindex="0"><code>&lt;body&gt;
+  &lt;header&gt;
+    &lt;a href="/"&gt;&lt;strong&gt;ki.css&lt;/strong&gt;&lt;/a&gt;
+    &lt;nav aria-label="Site"&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="/guide/start"&gt;Docs&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="/blog/"&gt;Blog&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;…&lt;/main&gt;
+  &lt;footer&gt;
+    &lt;p&gt;MIT License. Set in Ioskeley Mono.&lt;/p&gt;
+    &lt;p&gt;&lt;a href="/blog/0-1-0"&gt;0.1.0&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</code></pre>
+<ul>
+  <li>These are the header and the footer of this page. Put yours directly in <code>body</code> too.</li>
+  <li>The first item goes to the left, the rest to the right.</li>
+  <li>Links there have no underline. Give each one an item of its own: in a sentence nobody would see it.</li>
+</ul>
+
+<h2 id="home">Home page</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>Break the title with <code>br</code>: a phone fits 22 characters a line.</li>
+  <li>After it, start each part with an <code>h2</code>, as on our <a href="../">home page</a>.</li>
+</ul>
+
+<h2 id="posts">List of posts</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>The date has room for ten characters.</li>
+  <li>This is our <a href="../blog/">blog</a>. For each year, it gets one more <code>h2</code> and one more list.</li>
+</ul>
+
+<h2 id="post">Post</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>For what goes into it, see <a href="text.html">Text</a>, or this post as a whole: <a href="../blog/before-you-publish.html">Before you publish</a>.</li>
+</ul>
+
+<h2 id="docs">Docs</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="Three boxes side by side: a narrow one, a wide one, and another narrow one.">
+  <figcaption>This page in a wide window: the menu, the text, the contents.</figcaption>
+</figure>
+<pre data-language="html" tabindex="0"><code>&lt;header&gt;
+  &lt;button type="button" class="kicss-docs-toggle"
+    popovertarget="docs-menu" aria-label="Menu"&gt;&lt;/button&gt;
+  &lt;a href="/"&gt;&lt;strong&gt;ki.css&lt;/strong&gt;&lt;/a&gt;
+  …
+&lt;/header&gt;
+
+&lt;div class="kicss-docs"&gt;
+  &lt;nav class="kicss-docs-nav" id="docs-menu" popover
+    aria-label="Docs"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="/guide/start"&gt;Start&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/guide/text"&gt;Text&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="/guide/layout"
+        aria-current="page"&gt;Layout&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;nav class="kicss-toc" aria-label="On this page"&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#page"&gt;The page&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#home"&gt;Home page&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+
+  &lt;main&gt;…&lt;/main&gt;
+&lt;/div&gt;</code></pre>
+<ul>
+  <li>Put the <code>div</code> directly in <code>body</code>, after the <code>header</code>.</li>
+  <li>On a phone the button opens the menu over the text. It shows only a mark, <code>[≡]</code>, so give it an <code>aria-label</code>.</li>
+  <li>The menu shows in a window at least 37.5rem wide, the contents in one at least 44rem wide. The menu is as wide as its longest item, and the contents get what is left. In a wide window each of them is 24 characters wide; a longer item wraps.</li>
+  <li>Keep the contents before <code>main</code>, so that the keyboard gets there first.</li>
+</ul>
+
+<h2 id="navigation">Which navigation</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>To show</th>
+      <th>Use</th>
+      <th>For example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The parts of the site</td>
+      <td>Header</td>
+      <td>Docs and Blog, above</td>
+    </tr>
+    <tr>
+      <td>The pages of one part</td>
+      <td>Menu</td>
+      <td>Start, Text, Layout</td>
+    </tr>
+    <tr>
+      <td>The headings of a page</td>
+      <td>Contents</td>
+      <td>On the right, if it fits</td>
+    </tr>
+    <tr>
+      <td>The way back up</td>
+      <td>Breadcrumb</td>
+      <td><a href="../blog/0-1-0.html">On each post</a></td>
+    </tr>
+    <tr>
+      <td>A choice</td>
+      <td>Drop-down</td>
+      <td>The language, above</td>
+    </tr>
+    <tr>
+      <td>Views of one thing</td>
+      <td>Tabs</td>
+      <td><a href="start.html#get">npm, CDN, Files</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> marks the page you are on, in bold.</li>
+  <li>On the other pages of a part, mark the link to that part with <code>aria-current="true"</code>, as Docs is above.</li>
+  <li>A menu that is always there needs no breadcrumb. That is why these docs have none.</li>
+</ul>
+
+<h2 id="contents">Contents</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>Leave out the <code>##</code>: the stylesheet draws it.</li>
+  <li>Only Chrome marks the section you are reading.</li>
+  <li>A long post can have them too, <a href="../blog/no-javascript.html">after the first lines</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Breadcrumb</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Put it above the <code>h1</code>. The last item is the page itself and needs no link.</li>
+</ul>
+
+<h2 id="tabs">Tabs</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Tabs that switch a part of the page are radio buttons:</p>
+<!-- example: tabs-panels -->
+<p>Tabs that lead to pages are links:</p>
+<!-- example: tabs -->
+<ul>
+  <li>For each tab, write a radio button, its <code>label</code> and a <code>div</code>, in this order. Check the first one.</li>
+  <li>The <code>name</code> is the same for the whole group. Each <code>id</code> is there once on the page.</li>
+  <li>Keep the labels short: a row that is too long wraps. A row of links scrolls instead.</li>
+</ul>
+
+<h2 id="dropdown">Drop-down</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>In a header, put it after the <code>nav</code>.</li>
+  <li><code>popovertarget</code> names the <code>id</code> of the list.</li>
+  <li>Two letters say little. Add the word in <code>aria-label</code>, and keep the letters in it, so that voice control finds the button.</li>
+  <li>Write each language in its own words, with <code>lang</code> and <code>hreflang</code>.</li>
+</ul>
+
+<h2 id="columns">Columns</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>A column is at least 16 characters wide. To change that, set <code>--kicss-column-width</code> on the list.</li>
+</ul>

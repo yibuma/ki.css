@@ -1,0 +1,77 @@
+<title>Start · ki.css</title>
+<meta name="description" content="ki.css einbinden, eine erste Seite schreiben oder kopieren, die Schriften früh laden, die Sprache festlegen – und was du prüfen kannst, wenn etwas falsch aussieht.">
+
+<h1>Start</h1>
+<p>Binde ein Stylesheet ein und schreibe reines HTML. Klassen gibt es nur für das, wofür HTML kein Element hat, etwa für Tabs.</p>
+
+<h2 id="get">Einbinden</h2>
+<div class="kicss-tabs" role="group" aria-label="Einbinden über">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <!-- as in English -->
+    <p>Ab Version 12 braucht npm <code>allow-git=root</code> in der <code>.npmrc</code> deines Projekts, um es erneut zu installieren.</p>
+    <p>Wenn dein Tool CSS bündelt, importiere ki.css dort. Wenn nicht, siehe „Dateien“.</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">Dateien</label>
+  <div>
+    <p>Lade es <a href="https://github.com/yibuma/ki.css/tags">von GitHub</a> herunter und kopiere <code>dist/</code> und <code>fonts/</code> nebeneinander in deine Website.</p>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="page">Eine Seite schreiben</h2>
+<!-- as in English -->
+<p>Das ist schon eine ganze Seite. Wie Header, Footer und Menü dazukommen, steht unter <a href="layout.html">Layout</a>.</p>
+
+<h2 id="copy">Eine unserer Seiten kopieren</h2>
+<p>Oder fang gleich mit mehr an. Diese Website ist reines HTML, also nimm die Seite, die deiner am nächsten kommt:</p>
+<ul>
+  <li>die <a href="../">Startseite</a>,</li>
+  <li>die <a href="../blog/">Liste der Beiträge</a>,</li>
+  <li>einen <a href="../blog/before-you-publish.html">Beitrag</a></li>
+  <li>oder diese hier, mit Menü und Inhaltsverzeichnis.</li>
+</ul>
+<ol>
+  <li>Drücke <kbd><kbd>Strg</kbd>+<kbd>S</kbd></kbd>, am Mac <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd>, und speichere die Seite als „Webseite, nur HTML“. In Safari heißt das „Quelltext der Seite“.</li>
+  <li>Lass die Links im <code>head</code> auf deine Ordner <code>dist</code> und <code>fonts</code> zeigen. Entferne <code>site.css</code>: Die Datei zeichnet nur die Rahmen um unsere Beispiele.</li>
+  <li>Setze deinen Text dort ein, wo unserer steht. Ein Markdown-Tool kann dir das abnehmen: Die Seite wird zu seiner Vorlage.</li>
+</ol>
+
+<h2 id="fonts">Schriften früh laden</h2>
+<p>Diese Zeilen gehören vor das Stylesheet. Ohne sie ist beim ersten Besuch womöglich kurz eine andere Schrift zu sehen.</p>
+<!-- as in English -->
+<ul>
+  <li>Jedes <code>href</code> muss zu der Datei führen, die auch das Stylesheet lädt.</li>
+  <li>Der Browser lädt nur zwei der drei Dateien: Dunkle Seiten nutzen einen leichteren Schnitt.</li>
+</ul>
+
+<h2 id="language">Sprache festlegen</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>Lege sie am <code>html</code>-Element für die ganze Seite fest und zusätzlich an jedem Teil, der in einer anderen Sprache ist.</li>
+  <li>Chinesisch, Japanisch und Koreanisch erscheinen dann in den Schriften des Systems, mit mehr Platz zwischen den Zeilen.</li>
+</ul>
+
+<h2 id="wrong">Wenn etwas falsch aussieht</h2>
+<dl>
+  <dt>Es erscheint eine andere Schrift</dt>
+  <dd>Das Stylesheet sucht <code>fonts/</code> neben <code>dist/</code>. Lass beide Ordner nebeneinander.</dd>
+  <dt>Der Text ist auf dem Handy winzig</dt>
+  <dd>Im <code>head</code> fehlt die Zeile mit <code>viewport</code>.</dd>
+  <dt>Eine dunkle Seite blitzt weiß auf</dt>
+  <dd>Im <code>head</code> fehlt die Zeile mit <code>color-scheme</code>.</dd>
+  <dt>Der Header steht nicht in einer Zeile</dt>
+  <dd><code>header</code> und <code>footer</code> müssen direkt in <code>body</code> stehen, nicht in einem anderen Element.</dd>
+  <dt>Chinesisch, Japanisch oder Koreanisch sieht seltsam aus</dt>
+  <dd><code>lang</code> fehlt oder ist falsch.</dd>
+  <dt>Code ist bunt, oder ein Hinweis beginnt mit [!NOTE]</dt>
+  <dd>Dein Markdown-Tool braucht eine Einstellung, siehe <a href="text.html#tools">Markdown-Tools</a>.</dd>
+  <dt>Dein eigenes CSS ändert nichts</dt>
+  <dd>Es liegt in einer Kaskadenschicht, die vor unserer kommt, siehe <a href="customize.html#css">Eigenes CSS</a>.</dd>
+</dl>

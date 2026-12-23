@@ -1,0 +1,197 @@
+<title>Referenz · ki.css</title>
+<meta name="description" content="Alle Klassen, Attribute und Variablen, die Dateien im Paket, die unterstützten Browser, Tastatur und Screenreader.">
+
+<h1>Referenz</h1>
+<p>Alle Namen an einem Ort. Jede Klasse und jedes Attribut führt zu einem Beispiel.</p>
+
+<h2 id="classes">Klassen</h2>
+<ul class="kicss-columns">
+  <li><a href="layout.html#breadcrumb">kicss-breadcrumb</a></li>
+  <li><a href="layout.html#columns">kicss-columns</a></li>
+  <li><a href="layout.html#docs">kicss-docs</a></li>
+  <li><a href="layout.html#docs">kicss-docs-nav</a></li>
+  <li><a href="layout.html#docs">kicss-docs-toggle</a></li>
+  <li><a href="layout.html#dropdown">kicss-dropdown</a></li>
+  <li><a href="forms.html#errors">kicss-field</a></li>
+  <li><a href="forms.html#errors">kicss-field-error</a></li>
+  <li><a href="layout.html#home">kicss-hero</a></li>
+  <li><a href="layout.html#posts">kicss-posts</a></li>
+  <li><a href="layout.html#tabs">kicss-tabs</a></li>
+  <li><a href="layout.html#contents">kicss-toc</a></li>
+  <li><a href="text.html#callouts">markdown-alert</a></li>
+  <li><a href="text.html#footnotes">footnotes</a></li>
+</ul>
+
+<h2 id="attributes">Attribute</h2>
+<ul class="kicss-columns">
+  <li><a href="layout.html#navigation">aria-current</a></li>
+  <li><a href="forms.html#errors">aria-invalid</a></li>
+  <li><a href="customize.html#themes">data-contrast</a></li>
+  <li><a href="text.html#code">data-language</a></li>
+  <li><a href="customize.html#themes">data-theme</a></li>
+  <li><a href="forms.html#buttons">data-variant</a></li>
+  <li><a href="start.html#language">lang</a></li>
+</ul>
+
+<h2 id="tokens">Variablen</h2>
+<p>Setze sie in <code>:root</code>. Wie das geht, steht unter <a href="customize.html">Anpassen</a>.</p>
+
+<h3 id="token-colors">Farben</h3>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Hell</th>
+      <th>Dunkel</th>
+      <th>Für</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--kicss-bg</td>
+      <td>#ffffff</td>
+      <td>#1c1917</td>
+      <td>Hintergrund</td>
+    </tr>
+    <tr>
+      <td>--kicss-fg</td>
+      <td>#44403c</td>
+      <td>#b0aaa4</td>
+      <td>Text</td>
+    </tr>
+    <tr>
+      <td>--kicss-muted</td>
+      <td>#78716c</td>
+      <td>#8f8882</td>
+      <td>Anmerkungen, Symbole</td>
+    </tr>
+    <tr>
+      <td>--kicss-rule</td>
+      <td>#e7e5e4</td>
+      <td>#302c29</td>
+      <td>Linien</td>
+    </tr>
+    <tr>
+      <td>--kicss-fill</td>
+      <td>#f2f1f0</td>
+      <td>#2b2725</td>
+      <td>Hover, Markierung</td>
+    </tr>
+    <tr>
+      <td>--kicss-note</td>
+      <td>#4773ab</td>
+      <td>#7ea7dc</td>
+      <td>Hinweiskasten</td>
+    </tr>
+    <tr>
+      <td>--kicss-tip</td>
+      <td>#428252</td>
+      <td>#7bb587</td>
+      <td>Hinweiskasten</td>
+    </tr>
+    <tr>
+      <td>--kicss-important</td>
+      <td>#7f62a0</td>
+      <td>#b296d2</td>
+      <td>Hinweiskasten</td>
+    </tr>
+    <tr>
+      <td>--kicss-warning</td>
+      <td>#936823</td>
+      <td>#c69d63</td>
+      <td>Hinweiskasten</td>
+    </tr>
+    <tr>
+      <td>--kicss-caution</td>
+      <td>#a45951</td>
+      <td>#d78f86</td>
+      <td>Hinweiskasten, Fehler</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="token-sizes">Größen</h3>
+<table tabindex="0">
+  <caption>CJK: Chinesisch, Japanisch und Koreanisch</caption>
+  <thead>
+    <tr>
+      <th>Variable</th>
+      <th>Wert</th>
+      <th>Für</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>--kicss-font-size</td>
+      <td>0.75rem</td>
+      <td>Text</td>
+    </tr>
+    <tr>
+      <td>--kicss-font-size-large</td>
+      <td>1.5rem</td>
+      <td>h1, zwei Zeilen hoch</td>
+    </tr>
+    <tr>
+      <td>--kicss-line-height</td>
+      <td>1rem</td>
+      <td>Textzeile</td>
+    </tr>
+    <tr>
+      <td>--kicss-line-height-cjk</td>
+      <td>1.25rem</td>
+      <td>Textzeile in CJK</td>
+    </tr>
+    <tr>
+      <td>--kicss-measure</td>
+      <td>64ch</td>
+      <td>Breite des Texts</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="token-others">Weitere</h3>
+<dl>
+  <dt>--kicss-gutter</dt>
+  <dd>Der Rand links und rechts der Seite: 4ch, auf dem Handy oder einem kleinen Tablet 2ch.</dd>
+  <dt>--kicss-font-weight</dt>
+  <dd>Die Schriftstärke von Text: 400, im Dunkelmodus 350.</dd>
+  <dt>--kicss-font-weight-bold</dt>
+  <dd>Die Schriftstärke von fettem Text: 700.</dd>
+  <dt>--kicss-font</dt>
+  <dd>Ioskeley Mono, danach <code>--kicss-font-system</code>.</dd>
+  <dt>--kicss-font-system</dt>
+  <dd>Die Monospace-Schriften der einzelnen Systeme.</dd>
+  <dt>--kicss-letter-top</dt>
+  <dd>Wie weit Großbuchstaben über die Mitte der Zeile hinausragen, gemessen in Schriftgrößen: 0.29.</dd>
+  <dt>--kicss-letter-top-cjk</dt>
+  <dd>Dasselbe für chinesische, japanische und koreanische Zeichen: 0.4.</dd>
+  <dt>--kicss-column-width</dt>
+  <dd>Die Mindestbreite einer Spalte, 16ch. Setze sie an <code>kicss-columns</code>.</dd>
+  <dt>--kicss-callout-color</dt>
+  <dd>Eine eigene Farbe. Setze sie am Hinweiskasten.</dd>
+</dl>
+
+<h2 id="files">Dateien</h2>
+<!-- as in English -->
+
+<h2 id="browsers">Browser</h2>
+<p>Chrome und Edge 125, Firefox 128, Safari 17.5 oder neuer. Alle sind zwischen Mai und Juli 2024 erschienen. Manches braucht noch neuere Versionen:</p>
+<dl>
+  <dt>Dropdown-Menü</dt>
+  <dd>Vor Chrome 131, Firefox 147 und Safari 26 öffnet sich die Liste in der Mitte des Fensters.</dd>
+  <dt>Dropdown-Menü und Menü der Dokumentation</dt>
+  <dd>Vor iOS 18.3 schließen sie sich nicht, wenn du daneben tippst, sondern erst, wenn du noch einmal auf den Button tippst.</dd>
+  <dt>Dialoge</dt>
+  <dd>Vor Chrome 135, Firefox 144 und Safari 26.2 lässt sich die Seite dahinter noch scrollen und anklicken, und <code>method="dialog"</code> schließt den Dialog nicht.</dd>
+  <dt>Messbalken (meter)</dt>
+  <dd>Vor Chrome 134 ist statt des Balkens der Text zu sehen, der darin steht.</dd>
+</dl>
+
+<h2 id="access">Tastatur und Screenreader</h2>
+<ul>
+  <li>Alles lässt sich mit der Tastatur bedienen. Wo du gerade bist, zeigt eine dicke Linie unter einem Link, eine durchgezogene Linie unter einem Feld oder ein doppelter Rahmen um einen Button.</li>
+  <li>Was sich scrollen lässt, braucht <code>tabindex="0"</code>: langer Code, breite Tabellen und das <code>form</code> oder <code>div</code> eines langen Dialogs. Dort kommt noch <code>autofocus</code> dazu, damit beim Öffnen die erste Zeile zu sehen ist.</li>
+  <li>Symbole wie <code>##</code>, <code>&gt;</code> und <code>[+]</code> werden nicht vorgelesen.</li>
+  <li>Text hat einen Kontrast von mindestens 4,5:1. Wer im System mehr Kontrast einstellt, bekommt Schwarz und Weiß.</li>
+  <li>Ein falsch ausgefülltes Feld wackelt einmal, es sei denn, im System ist weniger Bewegung eingestellt.</li>
+</ul>

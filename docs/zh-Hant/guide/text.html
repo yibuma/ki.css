@@ -1,0 +1,118 @@
+<title>內文 · ki.css</title>
+<meta name="description" content="文章裡會用到的一切，附上 Markdown 和 HTML 的寫法：標題、清單、引用、提示框、程式碼、表格、圖片、註腳。">
+
+<h1>內文</h1>
+<p>文章裡會用到的東西都在這裡。用 Markdown 或 HTML 寫都可以，結果一樣。有些地方只列出 HTML，因為 Markdown 沒有對應的符號，直接在 Markdown 檔案裡寫 HTML 就好。想看一整篇文章，請見<a href="../blog/before-you-publish.html">發布之前</a>。</p>
+
+<h2 id="headings">標題</h2>
+<p><small>h1 到 h6, hr</small></p>
+<!-- example: headings -->
+<ul>
+  <li>每頁一個 <code>h1</code>。</li>
+  <li>在 HTML 裡不用寫 <code>##</code>。樣式表會畫上去，螢幕閱讀器則會跳過它。</li>
+</ul>
+
+<h2 id="words">連結和強調</h2>
+<p><small>a, strong, em, del, ins, mark, sub, sup, abbr, small</small></p>
+<!-- example: words -->
+<ul>
+  <li>沒有 <code>href</code> 的 <code>a</code>，代表那一頁還沒寫。它看起來像連結，但點了沒有反應。</li>
+</ul>
+
+<h2 id="lists">清單</h2>
+<p><small>ul, ol, li</small></p>
+<!-- example: lists -->
+<ul>
+  <li>在 Markdown 裡，巢狀清單要縮排：在項目符號底下縮兩格，在編號底下縮三格。</li>
+</ul>
+
+<h2 id="tasks">待辦清單</h2>
+<p><small>li 裡的 input type="checkbox"</small></p>
+<!-- example: tasks -->
+<ul>
+  <li>在 HTML 裡，把核取方塊和文字放進同一個 <code>label</code>，螢幕閱讀器才會一起唸出來。</li>
+  <li>拿掉 <code>disabled</code>，讀者就能自己打勾。</li>
+</ul>
+
+<h2 id="terms">名詞解釋</h2>
+<p><small>dl, dt, dd</small></p>
+<!-- example: terms -->
+
+<h2 id="quotes">引用</h2>
+<p><small>blockquote</small></p>
+<!-- example: quote -->
+
+<h2 id="callouts">提示框</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>用 HTML 寫，還可以自訂標題和顏色：</p>
+<!-- example: callout-own -->
+<ul>
+  <li>如果頁面上直接出現 <code>[!NOTE]</code>，表示你的 Markdown 工具還缺外掛：請見 <a href="#tools">Markdown 工具</a>。</li>
+</ul>
+
+<h2 id="code">程式碼</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>太長的行可以捲動。在 <code>pre</code> 加上 <code>tabindex="0"</code>，用鍵盤也能捲動。</li>
+  <li>想標出程式碼的某一段，就把它放進 <code>mark</code>。</li>
+  <li>會加上 <code>data-language</code> 的 Markdown 工具不多，所以用 Markdown 寫時，可能不會顯示語言。</li>
+</ul>
+
+<h2 id="keys">按鍵</h2>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>要同時按的鍵，外面再包一層 <code>kbd</code>。</li>
+</ul>
+
+<h2 id="tables">表格</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>太寬的表格可以捲動：</p>
+<!-- example: table-wide -->
+<ul>
+  <li>數字靠右對齊：在 Markdown 裡寫 <code>---:</code>。要置中就寫 <code>:---:</code>。</li>
+  <li>加上 <code>tabindex="0"</code>，用鍵盤也能捲動。</li>
+  <li>只有 HTML 才有 <code>caption</code>。</li>
+</ul>
+
+<h2 id="figures">圖片</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>在 <code>alt</code> 裡寫出圖片的內容，給看不到圖片的讀者。</li>
+  <li>寫上 <code>width</code> 和 <code>height</code>，圖片載入時文字才不會跳動。</li>
+</ul>
+
+<h2 id="footnotes">註腳</h2>
+<p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
+<!-- example: footnotes -->
+<ul>
+  <li>在 Markdown 裡，註腳的名稱可以是任何單字，例如 <code>[^font]</code>。頁面上還是會照 1、2、3 編號。</li>
+</ul>
+
+<h2 id="details">摺疊區塊</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>想在裡面寫 Markdown，就在 <code>summary</code> 後面空一行。</li>
+</ul>
+
+<h2 id="tools">Markdown 工具</h2>
+<p>不是每個工具都支援提示框、註腳和待辦清單。缺什麼，就加上對應的外掛。提示框的外掛，要選會輸出 <code>markdown-alert</code> 這個 class 的，跟 GitHub 一樣。</p>
+<div class="kicss-tabs" role="group" aria-label="各工具的設定">
+  <input type="radio" name="tools" id="tools-eleventy" checked><label for="tools-eleventy">Eleventy</label>
+  <div>
+    <p>在 <code>eleventy.config.js</code> 裡，三種一次設定好：</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="tools" id="tools-hugo"><label for="tools-hugo">Hugo</label>
+  <div>
+    <p>在 <code>hugo.toml</code> 裡，允許在 Markdown 中寫 HTML，並讓程式碼只用一種顏色：</p>
+    <!-- as in English -->
+    <p>在 <code>layouts/_markup/render-blockquote-alert.html</code> 裡，設定提示框：</p>
+    <!-- as in English -->
+  </div>
+</div>

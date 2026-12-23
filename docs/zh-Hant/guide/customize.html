@@ -1,0 +1,108 @@
+<title>自訂 · ki.css</title>
+<meta name="description" content="把 ki.css 改成你要的樣子：設計背後的想法、你自己的 CSS、顏色、淺色和深色、尺寸、字型。">
+
+<h1>自訂</h1>
+<p>想改什麼，寫幾行 CSS 就好。先來看看設計背後的想法，改起來才不會突兀。</p>
+
+<h2 id="why">為什麼長這樣</h2>
+<ul>
+  <li>一種字型，兩種字級。其餘就靠字重、灰色和幾個符號。</li>
+  <li>間距都以字元寬度和行高為單位，所以處處對齊。</li>
+  <li>這些符號就是你寫 Markdown 時會打的：##、&gt;、-、```。</li>
+  <li>只有提示框、錯誤和危險動作有顏色。</li>
+  <li>滑鼠移上去，什麼都不會動。</li>
+  <li>選單裡的連結至少相隔 24px，手指才點得準。</li>
+  <li>事情都交給瀏覽器：沒有 JavaScript 要載入，也沒有 JavaScript 會壞掉。</li>
+  <li>一行放得下 64 個英文字母（或 38 個中文字），接近西文書籍的一條老規則：</li>
+</ul>
+<blockquote>
+  <p>一行 66 個字元（字母和空格都算在內），是公認的理想長度。</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">你自己的 CSS</h2>
+<p>寫在你自己的檔案裡。不管用什麼選擇器，都會蓋過我們的。例如，這樣就能拿掉標題前的 <code>##</code>：</p>
+<!-- as in English -->
+<p>我們的樣式放在 <code>kicss</code> 這個圖層（cascade layer）裡。如果你的也放在圖層裡，要先寫我們的：</p>
+<!-- as in English -->
+<ul>
+  <li>你的間距也用行高和字元寬度來算：<code>1rlh</code> 是一行的高度，<code>1ch</code> 是一個英文字母或數字的寬度。</li>
+</ul>
+
+<h2 id="colors">顏色</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li><code>light-dark()</code> 裡要寫兩種顏色：第一種給淺色，第二種給深色。</li>
+  <li>有了 <code>@media</code> 那一行，在系統裡開啟高對比的讀者，看到的仍然是黑白兩色。</li>
+  <li>文字和背景的對比度至少要有 4.5:1：記得檢查 <code>--kicss-fg</code> 和 <code>--kicss-muted</code>。</li>
+  <li>所有顏色都列在<a href="reference.html#tokens">參考</a>裡。</li>
+</ul>
+
+<h2 id="themes">淺色和深色</h2>
+<p><small>data-theme="light" 或 "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>這些屬性很少用得到：頁面會跟著讀者的系統設定走。</li>
+  <li>寫在 <code>html</code> 上，整頁都有效；寫在別的地方，只對那個部分有效。</li>
+</ul>
+
+<h2 id="sizes">尺寸</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<!-- as in English -->
+<ul>
+  <li>所有間距都會跟著文字變大。<code>--kicss-measure</code> 是內文的寬度。</li>
+  <li>中文、日文和韓文的行高，用 <code>--kicss-line-height-cjk</code> 設定。</li>
+</ul>
+
+<h2 id="font">字型</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<!-- as in English -->
+<ul>
+  <li>用 <code>@font-face</code> 載入你的字型，預先載入的檔案也要換成它的，別再載入我們的。</li>
+  <li>如果完全不想載入字型，就只寫 <code>var(--kicss-font-system)</code>，並把 <code>--kicss-letter-top</code> 設為 0.38。</li>
+  <li>如果文件頁的標題比旁邊的選單高一點或低一點，就調整 <code>--kicss-letter-top</code>。我們的是 0.29。中文、日文和韓文用 <code>--kicss-letter-top-cjk</code>，是 0.4。</li>
+  <li>連字預設是關閉的，所以 <code>=&gt;</code> 仍是兩個字元。想讓它們連在一起，就設定 <code>font-variant-ligatures: normal</code>。</li>
+</ul>
+
+<h2 id="cjk">中文、日文和韓文</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>這些文字使用系統內建的字型。在 Linux 上是 Noto Sans CJK，在其他系統上則是下面這些：</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>語言</th>
+      <th>Mac 和 iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>簡體中文</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>繁體中文</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>日文</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>韓文</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>想用別的字型，就針對那個語言設定：</p>
+<!-- as in English -->
+<ul>
+  <li><code>var(--kicss-font)</code> 要放在最前面，英文字母和數字才不會變。</li>
+  <li>這些文字的行高比較大：<code>--kicss-line-height-cjk</code> 是 1.25rem。</li>
+</ul>

@@ -1,0 +1,55 @@
+/*
+ * A table wider than the column scrolls sideways. Only a block box can do that; the rows and cells still lay out as a
+ * table inside it. With tabindex="0", keyboard users can scroll it too.
+ */
+table {
+  display: block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+
+  /* Focus thickens the rule under the header. A table without one keeps the browser's outline. */
+  &:has(> thead):focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible > thead th {
+    padding-block-end: calc(0.5rlh - 2px);
+    border-block-end: 2px solid var(--kicss-fg);
+  }
+}
+
+th,
+td {
+  padding: 0;
+  vertical-align: top;
+  white-space: nowrap;
+
+  &:not(:last-child) {
+    padding-inline-end: 2ch;
+  }
+
+  /* Most Markdown tools write the alignment of a column as an align attribute, which any rule here would override. */
+  &:not([align]) {
+    text-align: start;
+  }
+}
+
+th {
+  font-weight: var(--kicss-font-weight-bold);
+}
+
+/* One light rule under the header row, spaced like a row of its own. */
+thead th {
+  padding-block-end: calc(0.5rlh - 1px);
+  border-block-end: 1px solid var(--kicss-rule);
+}
+
+thead + tbody > tr:first-child > * {
+  padding-block-start: 0.5rlh;
+}
+
+caption {
+  color: var(--kicss-muted);
+  text-align: start;
+}

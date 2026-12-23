@@ -1,0 +1,64 @@
+<title>フォーム · ki.css</title>
+<meta name="description" content="入力欄、選択肢、ボタン、エラーメッセージ、ダイアログ、スライダーとバー。どれも JavaScript なしで動きます。">
+
+<h1>フォーム</h1>
+<p>読者が入力、選択、確認するための部品です。例をすべて合わせると、サイトの問題を報告する 1 つのフォームになります。試してみてください。JavaScript は使っていません。</p>
+
+<h2 id="fields">入力欄</h2>
+<p><small>label, input, select, textarea</small></p>
+<!-- example: fields -->
+<p>次は、短い入力欄、無効にした入力欄、常に開いているリストです。</p>
+<!-- example: fields-more -->
+<ul>
+  <li>どの入力欄にも <code>label</code> が必要です。その <code>for</code> には、入力欄の <code>id</code> を書きます。</li>
+  <li><code>size</code> は、1 行の入力欄の幅を半角文字数で指定します。テキストエリアでは <code>cols</code> を使います。</li>
+  <li>テキストエリアは、ブラウザーが対応していれば、文章に合わせて伸びます。<code>rows</code> を付けると、高さは変わりません。</li>
+</ul>
+
+<h2 id="choices">選択肢</h2>
+<p><small>fieldset, legend, input type="radio" または "checkbox"</small></p>
+<!-- example: choices -->
+<ul>
+  <li>ラジオボタンやチェックボックスは <code>label</code> の中に入れ、半角スペースを 1 つ空けて文字を書きます。</li>
+  <li>同じ質問のラジオボタンには、同じ <code>name</code> を付けます。</li>
+</ul>
+
+<h2 id="buttons">ボタン</h2>
+<p><small>button, data-variant="primary" または "danger"</small></p>
+<!-- example: buttons -->
+<ul>
+  <li>「primary」のボタンは主な操作に使い、1 つのフォームに 1 つだけ置きます。「danger」は、取り消せない操作に使います。</li>
+  <li>フォームの最後では、ボタンだけを 1 つの <code>p</code> に入れ、主な操作のボタンを最後に置きます。ボタンは右寄せになります。</li>
+  <li>最後のボタンが 1 つだけなら、<code>p</code> は要りません。</li>
+</ul>
+
+<h2 id="errors">エラー</h2>
+<p><small>class="kicss-field", kicss-field-error, aria-invalid</small></p>
+<!-- example: errors -->
+<ul>
+  <li>「Send」を押してみてください。メールアドレスが途中までなので、エラーになります。メッセージが表示されるのは、入力欄にフォーカスがある間と、ポインターを合わせている間です。</li>
+  <li>メッセージは 1 行に収め、どうすればよいかを書きます。その 1 行はいつも空けてあるので、表示されても何も動きません。</li>
+  <li><code>aria-describedby</code> を付けると、スクリーンリーダーがメッセージを読み上げます。サーバーで見つかったエラーには、例の「Title of the report」のように <code>aria-invalid="true"</code> を付けます。</li>
+  <li>ブラウザーも独自のメッセージを表示します。<code>form</code> に <code>novalidate</code> を付けると出なくなりますが、エラーがあっても送信されるようになります。</li>
+</ul>
+
+<h2 id="dialogs">ダイアログ</h2>
+<p><small>dialog, commandfor, popover</small></p>
+<!-- example: dialog -->
+<p>長い文章は、タイトルの下でスクロールします。次の例は、このサイトで使っているフォントのライセンスです。</p>
+<!-- as in English -->
+<!-- as in English -->
+<ul>
+  <li>最初にタイトルを書き、残りは 1 つの <code>form</code> か <code>div</code> に入れます。長い場合は、その要素に <code>tabindex="0"</code> と <code>autofocus</code> を付けます。すると、1 行目が見える状態で開きます。</li>
+  <li>ボタンには、開くダイアログを 2 回指定します。<code>commandfor</code> は新しいブラウザー用、<code>popovertarget</code> は古いブラウザー用です。</li>
+  <li>この例の「Delete」は、ダイアログを閉じるだけです。実際に使うときは、<code>method="post"</code> と、削除を処理する URL を書いてください。</li>
+  <li>どのダイアログにも、閉じるボタンを付けてください。Safari の一部のバージョンでは、外側をクリックしても閉じません。</li>
+</ul>
+
+<h2 id="bars">スライダーとバー</h2>
+<p><small>input type="range", progress, meter</small></p>
+<!-- example: bars -->
+<ul>
+  <li>完了に向かって進むものには <code>progress</code> を、増えたり減ったりする量には <code>meter</code> を使います。</li>
+  <li>表の中の <code>meter</code> は、小さなグラフになります。例は「<a href="../blog/0-1-0.html#size">ファイルサイズ</a>」にあります。</li>
+</ul>

@@ -1,0 +1,70 @@
+<title>ki.css：处处等宽</title>
+<meta name="description" content="一份小巧的样式表，用一种等宽字体排好博客、文档和个人主页。适合 Markdown 和纯 HTML，没有 JavaScript。">
+
+<section class="kicss-hero">
+  <h1>ki.css<br>处处等宽。</h1>
+  <p>一份小巧的样式表，适合博客、文档和个人主页：压缩后约 7 KB，没有 JavaScript。写 Markdown 或纯 HTML，再加一行代码，你的网站就会和这里一样。</p>
+  <!-- as in English -->
+  <p><a href="guide/start.html">阅读文档</a></p>
+</section>
+
+<h2 id="see">看效果</h2>
+<div class="kicss-tabs" role="group" aria-label="同一篇文章">
+  <input type="radio" name="see" id="see-page" checked><label for="see-page">页面</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-markdown"><label for="see-markdown">Markdown</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="see" id="see-html"><label for="see-html">HTML</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="try">试一试</h2>
+<p>这些都没有用到脚本。不信的话，关掉 JavaScript 再试。</p>
+
+<h3 id="colors">浅色、深色、高对比度</h3>
+<p>页面会跟随读者的系统设置。在这里可以切换：</p>
+<div class="kicss-tabs" role="group" aria-label="颜色">
+  <input type="radio" name="colors" id="colors-light" checked><label for="colors-light">浅色</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-dark"><label for="colors-dark">深色</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="colors" id="colors-contrast"><label for="colors-contrast">高对比度</label>
+  <div>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h3 id="form">自带校验的表单</h3>
+<p>点“Send”试试：邮箱地址不完整。这个表单只供试用，不会发送任何内容。</p>
+<!-- as in English -->
+
+<h3 id="dialog">对话框</h3>
+<p>点按钮打开，按 <kbd>Esc</kbd> 关闭。</p>
+<p><button type="button" commandfor="hello" command="show-modal" popovertarget="hello">打开</button></p>
+<dialog id="hello" popover closedby="any" aria-labelledby="hello-title">
+  <h2 id="hello-title">你好</h2>
+  <div>
+    <p>这是浏览器自己打开的。原理见<a href="blog/no-javascript.html">不用 JavaScript 的标签页、菜单和对话框</a>。</p>
+    <button type="button" commandfor="hello" command="close" popovertarget="hello" popovertargetaction="hide" autofocus>关闭</button>
+  </div>
+</dialog>
+
+<h2 id="blog">博客文章</h2>
+<ul class="kicss-posts">
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/before-you-publish.html">发布之前</a></li>
+  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/no-javascript.html">不用 JavaScript 的标签页、菜单和对话框</a></li>
+  <li><time datetime="2026-12-21">2026-12-21</time> <a href="blog/0-1-0.html">ki.css 0.1.0，第一个版本</a></li>
+</ul>
+
+<h2 id="take">拿去用</h2>
+<p>这个网站本身就是演示。每个页面都是纯 HTML，用的是同一份样式表：<a href="guide/start.html#copy">复制我们的页面</a>，换上你自己的文字。</p>

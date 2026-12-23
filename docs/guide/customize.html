@@ -1,0 +1,131 @@
+<title>Customize · ki.css</title>
+<meta name="description" content="Make ki.css your own: the ideas behind it, your own CSS, colors, light and dark, sizes, fonts.">
+
+<h1>Customize</h1>
+<p>Change what you like with a few lines of CSS. The ideas behind the design come first, so that your changes fit in.</p>
+
+<h2 id="why">Why it looks like this</h2>
+<ul>
+  <li>One font, two sizes. Weight, gray and a few marks do the rest.</li>
+  <li>Space is counted in characters and lines, so things line up.</li>
+  <li>The marks are the ones you type in Markdown: ##, &gt;, -, ```.</li>
+  <li>Only callouts, errors and danger have a color.</li>
+  <li>Nothing moves when you point at it.</li>
+  <li>Links in a menu are 24px apart, so a finger can hit them.</li>
+  <li>The browser does the work: no script to load, none to break.</li>
+  <li>A line holds 64 characters, close to an old rule for books:</li>
+</ul>
+<blockquote>
+  <p>The 66-character line (counting both letters and spaces) is widely regarded as ideal.</p>
+  <p><small>Robert Bringhurst, The Elements of Typographic Style</small></p>
+</blockquote>
+
+<h2 id="css">Your own CSS</h2>
+<p>Write it in a file of your own. It wins over ours, whatever the selector. This, for example, takes the <code>##</code> off headings:</p>
+<pre data-language="css" tabindex="0"><code>h2::before {
+  content: none;
+}</code></pre>
+<p>Ours is in a cascade layer, <code>kicss</code>. If yours is in one too, name ours first:</p>
+<pre data-language="css" tabindex="0"><code>@layer kicss, site;</code></pre>
+<ul>
+  <li>Count your space in lines and characters too: <code>1rlh</code> is a line, <code>1ch</code> a character.</li>
+</ul>
+
+<h2 id="colors">Colors</h2>
+<p><small>--kicss-bg, --kicss-fg, --kicss-muted, --kicss-rule</small></p>
+<div class="docs-demo" style="--kicss-bg: light-dark(#f5f8fa, #13191f); --kicss-fg: light-dark(#2f4858, #a7b4c0); --kicss-muted: light-dark(#5a6f7d, #8494a2); --kicss-rule: light-dark(#dce4ea, #28323b); color: var(--kicss-fg); background-color: var(--kicss-bg)">
+  <blockquote>
+    <p>Weight and gray do <strong>most</strong> of the work. <a href="#colors">A link</a> has a line.</p>
+    <p><small>So four colors change the whole page.</small></p>
+  </blockquote>
+</div>
+<pre data-language="css" tabindex="0"><code>@media not (prefers-contrast: more) {
+  :root {
+    --kicss-bg: light-dark(#f5f8fa, #13191f);
+    --kicss-fg: light-dark(#2f4858, #a7b4c0);
+    --kicss-muted: light-dark(#5a6f7d, #8494a2);
+    --kicss-rule: light-dark(#dce4ea, #28323b);
+  }
+}</code></pre>
+<ul>
+  <li><code>light-dark()</code> takes two colors: the first for light, the second for dark.</li>
+  <li>The <code>@media</code> line leaves black and white to readers who ask their system for more contrast.</li>
+  <li>Text needs a contrast of 4.5:1 against the background: check <code>--kicss-fg</code> and <code>--kicss-muted</code>.</li>
+  <li>All colors are in the <a href="reference.html#tokens">Reference</a>.</li>
+</ul>
+
+<h2 id="themes">Light and dark</h2>
+<p><small>data-theme="light" or "dark", data-contrast="more"</small></p>
+<!-- example: themes -->
+<ul>
+  <li>You rarely need them: a page follows the system of its reader.</li>
+  <li>On <code>html</code> they hold for the page, elsewhere for that part.</li>
+</ul>
+
+<h2 id="sizes">Sizes</h2>
+<p><small>--kicss-font-size, --kicss-line-height, --kicss-measure</small></p>
+<pre data-language="css" tabindex="0"><code>:root {
+  --kicss-font-size: 0.875rem;
+  --kicss-line-height: 1.25rem;
+  --kicss-measure: 60ch;
+}</code></pre>
+<ul>
+  <li>All space grows with the text. <code>--kicss-measure</code> is its width.</li>
+  <li>Chinese, Japanese and Korean have <code>--kicss-line-height-cjk</code>.</li>
+</ul>
+
+<h2 id="font">Font</h2>
+<p><small>--kicss-font, --kicss-letter-top</small></p>
+<pre data-language="css" tabindex="0"><code>:root {
+  --kicss-font: "JetBrains Mono", var(--kicss-font-system);
+}</code></pre>
+<ul>
+  <li>Load it with <code>@font-face</code>, and preload its files, not ours.</li>
+  <li>To load no font at all, write only <code>var(--kicss-font-system)</code>, and set <code>--kicss-letter-top</code> to 0.38.</li>
+  <li>If the title of a docs page sits higher or lower than the menu beside it, change <code>--kicss-letter-top</code>. Ours is 0.29. Chinese, Japanese and Korean have <code>--kicss-letter-top-cjk</code>, 0.4.</li>
+  <li>Ligatures are off, so <code>=&gt;</code> stays two characters. To join them, set <code>font-variant-ligatures: normal</code>.</li>
+</ul>
+
+<h2 id="cjk">Chinese, Japanese and Korean</h2>
+<p><small>--kicss-line-height-cjk</small></p>
+<p>Their characters come in the fonts of the system. On Linux that is Noto Sans CJK, elsewhere one of these:</p>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Language</th>
+      <th>Mac and iPhone</th>
+      <th>Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Chinese, simplified</td>
+      <td>PingFang SC</td>
+      <td>Microsoft YaHei</td>
+    </tr>
+    <tr>
+      <td>Chinese, traditional</td>
+      <td>PingFang TC</td>
+      <td>Microsoft JhengHei</td>
+    </tr>
+    <tr>
+      <td>Japanese</td>
+      <td>Hiragino Sans</td>
+      <td>Yu Gothic</td>
+    </tr>
+    <tr>
+      <td>Korean</td>
+      <td>Apple SD Gothic Neo</td>
+      <td>Malgun Gothic</td>
+    </tr>
+  </tbody>
+</table>
+<p>To use another, set it for the language:</p>
+<pre data-language="css" tabindex="0"><code>:lang(zh) {
+  font-family: var(--kicss-font), "Source Han Sans SC",
+    monospace;
+}</code></pre>
+<ul>
+  <li>Keep <code>var(--kicss-font)</code> first, so that Latin letters and digits stay the same.</li>
+  <li>Their lines are taller: <code>--kicss-line-height-cjk</code> is 1.25rem.</li>
+</ul>

@@ -1,0 +1,16 @@
+<button type="button" commandfor="delete-report"
+  command="show-modal" popovertarget="delete-report"
+  data-variant="danger">Delete</button>
+<dialog id="delete-report" popover closedby="any"
+  aria-labelledby="delete-report-title">
+  <h2 id="delete-report-title">Delete this report?</h2>
+  <form method="dialog">
+    <p>“Wrong font”, from today. It cannot be undone.</p>
+    <p>
+      <button type="button" commandfor="delete-report"
+        command="close" popovertarget="delete-report"
+        popovertargetaction="hide">Cancel</button>
+      <button data-variant="danger">Delete</button>
+    </p>
+  </form>
+</dialog>

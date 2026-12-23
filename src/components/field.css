@@ -1,0 +1,32 @@
+/*
+ * A field with its error message (examples/errors.html). The error has the blank line below the control to itself, so
+ * showing it moves nothing. A message longer than a line makes that gap larger.
+ */
+
+.kicss-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
+  /* The error's line takes the place of the blank line after the field. */
+  &:has(> .kicss-field-error) {
+    margin-block-end: 0;
+  }
+
+  &:has(:user-invalid, [aria-invalid="true"]) {
+    /* A "!", so the error does not rest on color: to anyone who cannot see red, a red label would look like gray text. */
+    > label:first-child::before {
+      color: var(--kicss-caution);
+      content: "! " / "";
+    }
+
+    &:is(:focus-within, :hover) > .kicss-field-error {
+      visibility: visible;
+    }
+  }
+}
+
+/* Hidden rather than removed, so its line stays. */
+.kicss-field-error {
+  color: var(--kicss-caution);
+  visibility: hidden;
+}

@@ -1,0 +1,45 @@
+name: Release
+
+# Started by hand, on the Actions page of the repository.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Which number goes up. With auto, the commits decide.
+        type: choice
+        options: [auto, patch, minor, major]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # git-cliff reads all commits and tags
+      - uses: oven-sh/setup-bun@v2
+      - run: bun test # builds dist/ too
+      # Without anything new, the tag is there already, and if main has changed meanwhile, the push is refused. Either
+      # way nothing is published.
+      - env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          # git-cliff cannot read a SHA-256 repository yet, so it gets a copy: https://github.com/orhun/git-cliff/issues/1025
+          git init --quiet --object-format=sha1 --initial-branch=main ../sha1
+          git fast-export --signed-tags=strip --tags main | git -C ../sha1 fast-import --quiet
+          cliff() { bunx --bun git-cliff --config .github/cliff.toml --repository ../sha1 "$@"; }
+          tag=$(cliff --bumped-version --bump "$BUMP")
+
+          bun pm pkg set version="${tag#v}"
+          version=${tag#v} perl -pi -e 's{(yibuma/ki\.css[#@]v?)[\d.]+}{$1$ENV{version}}' README.md docs/guide/start.html
+          cliff --tag "$tag" --output CHANGELOG.md
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          git commit --message "chore(version): $tag"
+          git tag "$tag" --message "$tag"
+          git push --atomic origin HEAD:main "$tag"

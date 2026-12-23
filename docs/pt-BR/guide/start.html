@@ -1,0 +1,77 @@
+<title>Começar · ki.css</title>
+<meta name="description" content="Como adicionar o ki.css a um site, escrever ou copiar a primeira página, pré-carregar as fontes, definir o idioma, e o que conferir quando algo parece errado.">
+
+<h1>Começar</h1>
+<p>Inclua uma folha de estilos e escreva HTML puro. As classes servem só para o que não tem elemento próprio em HTML, como as abas.</p>
+
+<h2 id="get">Instale</h2>
+<div class="kicss-tabs" role="group" aria-label="Instalar via">
+  <input type="radio" name="get" id="get-npm" checked><label for="get-npm">npm</label>
+  <div>
+    <!-- as in English -->
+    <p>A partir da versão 12, o npm precisa de <code>allow-git=root</code> no arquivo <code>.npmrc</code> do seu projeto para instalá-lo de novo.</p>
+    <p>Se a sua ferramenta empacota o CSS, importe o ki.css nele. Se não, veja a aba “Arquivos”.</p>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-cdn"><label for="get-cdn">CDN</label>
+  <div>
+    <!-- as in English -->
+  </div>
+  <input type="radio" name="get" id="get-files"><label for="get-files">Arquivos</label>
+  <div>
+    <p>Baixe-o <a href="https://github.com/yibuma/ki.css/tags">do GitHub</a> e copie <code>dist/</code> e <code>fonts/</code> para o seu site, lado a lado.</p>
+    <!-- as in English -->
+  </div>
+</div>
+
+<h2 id="page">Escreva uma página</h2>
+<!-- as in English -->
+<p>Esta já é uma página completa. Para ter cabeçalho, rodapé e menu, veja <a href="layout.html">Layout</a>.</p>
+
+<h2 id="copy">Copie uma das nossas páginas</h2>
+<p>Ou comece com algo mais completo. Este site é HTML puro, então escolha a página mais parecida com a que você quer:</p>
+<ul>
+  <li>a <a href="../">página inicial</a>;</li>
+  <li>a <a href="../blog/">lista de posts</a>;</li>
+  <li>um <a href="../blog/before-you-publish.html">post</a>;</li>
+  <li>ou esta página, com menu e sumário.</li>
+</ul>
+<ol>
+  <li>Pressione <kbd><kbd>Ctrl</kbd>+<kbd>S</kbd></kbd>, ou <kbd><kbd>⌘</kbd>+<kbd>S</kbd></kbd> no Mac, e salve a página como “somente HTML”. No Safari, esse formato se chama “Código-fonte da Página”.</li>
+  <li>No <code>head</code>, aponte os links para as suas pastas <code>dist</code> e <code>fonts</code>. Tire o <code>site.css</code>: ele só desenha as molduras em volta dos nossos exemplos.</li>
+  <li>Coloque o seu texto no lugar do nosso. Uma ferramenta de Markdown pode fazer isso por você: a página vira o template de todas as outras.</li>
+</ol>
+
+<h2 id="fonts">Pré-carregue as fontes</h2>
+<p>Sem estas linhas, a primeira visita pode mostrar outra fonte por um instante. Elas vão antes da folha de estilos.</p>
+<!-- as in English -->
+<ul>
+  <li>Cada <code>href</code> precisa levar ao mesmo arquivo que a folha de estilos usa.</li>
+  <li>Cada visitante carrega duas das três fontes: as páginas escuras usam um peso mais leve.</li>
+</ul>
+
+<h2 id="language">Defina o idioma</h2>
+<p><small>lang</small></p>
+<!-- example: language -->
+<ul>
+  <li>Coloque o atributo em <code>html</code>, para a página toda, e em cada trecho que estiver em outro idioma.</li>
+  <li>Assim, chinês, japonês e coreano usam as fontes do sistema, com mais espaço entre as linhas.</li>
+</ul>
+
+<h2 id="wrong">Quando algo parece errado</h2>
+<dl>
+  <dt>A fonte é outra</dt>
+  <dd>A folha de estilos procura <code>fonts/</code> ao lado de <code>dist/</code>. Mantenha as duas pastas juntas.</dd>
+  <dt>O texto fica minúsculo no celular</dt>
+  <dd>Falta a linha <code>viewport</code> no <code>head</code>.</dd>
+  <dt>A página escura pisca em branco</dt>
+  <dd>Falta a linha <code>color-scheme</code> no <code>head</code>.</dd>
+  <dt>O cabeçalho não fica em uma linha só</dt>
+  <dd><code>header</code> e <code>footer</code> precisam ficar direto no <code>body</code>, sem nada em volta.</dd>
+  <dt>Textos em chinês, japonês ou coreano ficam estranhos</dt>
+  <dd>Falta o <code>lang</code>, ou ele está errado.</dd>
+  <dt>O código tem cores, ou uma caixa de aviso começa com [!NOTE]</dt>
+  <dd>A sua ferramenta de Markdown precisa de um ajuste: veja <a href="text.html#tools">Ferramentas de Markdown</a>.</dd>
+  <dt>O seu CSS não muda nada</dt>
+  <dd>Ele está em uma camada que vem antes da nossa: veja <a href="customize.html#css">Seu próprio CSS</a>.</dd>
+</dl>

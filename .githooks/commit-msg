@@ -1,0 +1,4 @@
+#!/bin/sh
+command -v committed >/dev/null 2>&1 || { echo "committed is missing. To install it: brew install committed" >&2; exit 1; }
+# With --work-tree / it does not open this repository: it cannot read SHA-256 yet.
+exec committed --work-tree / --config committed.toml --commit-file "$1"

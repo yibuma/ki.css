@@ -1,0 +1,14 @@
+# CHANGELOG.md is for the people who use ki.css, so it leaves out what does not reach them, such as tests and docs.
+[git]
+commit_parsers = [
+  { field = "breaking", pattern = "true", group = "<!-- 0 -->Breaking changes" },
+  { message = "^feat", group = "<!-- 1 -->Features" },
+  { message = "^fix", group = "<!-- 2 -->Fixes" },
+  { message = "^perf", group = "<!-- 3 -->Performance" },
+  { message = ".*", skip = true },
+]
+
+# Before 1.0.0, a breaking change makes a new minor version.
+[bump]
+initial_tag = "v0.1.0"
+breaking_always_bump_major = false

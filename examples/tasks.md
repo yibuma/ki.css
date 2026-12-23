@@ -1,0 +1,5 @@
+- [x] Write the text
+- [ ] Check it
+  - [x] on a phone
+  - [ ] in the dark
+- [ ] Publish it

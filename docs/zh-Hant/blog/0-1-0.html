@@ -1,0 +1,73 @@
+<title>ki.css 0.1.0 · ki.css</title>
+<meta name="description" content="第一個版本：包含什麼、檔案有多大，以及不包含什麼。">
+
+<article>
+  <nav class="kicss-breadcrumb" aria-label="麵包屑導覽">
+    <ol>
+      <li><a href="../">首頁</a></li>
+      <li><a href="./">部落格</a></li>
+      <li aria-current="page">0.1.0</li>
+    </ol>
+  </nav>
+
+  <h1>ki.css 0.1.0</h1>
+  <p><small><time datetime="2026-12-21">2026-12-21</time></small></p>
+
+  <p>第一個版本：一份樣式表，用一種等寬字型<sup><a href="#fn-1" id="fnref-1" data-footnote-ref aria-describedby="footnote-label">1</a></sup>排好整個網站。它直接為純 HTML 加上樣式，所以不管是手寫的頁面，還是用 Markdown 寫的，都不必另外加 class，看起來就很完整。</p>
+
+  <h2 id="in">包含什麼</h2>
+  <ul>
+    <li>文字、清單、程式碼、表格、圖片、註腳和表單。</li>
+    <li>有頁首和頁尾的頁面，以及有選單和目錄的文件頁。</li>
+    <li>頁籤、下拉式選單、對話框和錯誤訊息，全都<a href="no-javascript.html">不用 JavaScript</a>。</li>
+    <li>淺色、深色，以及高對比時的黑白兩色。</li>
+    <li>中文、日文和韓文，使用系統字型。</li>
+  </ul>
+
+  <h2 id="size">檔案有多大</h2>
+  <table>
+    <caption>第一次造訪會載入的檔案，單位為 KB</caption>
+    <thead>
+      <tr>
+        <th>檔案</th>
+        <th style="text-align: end">大小</th>
+        <th>比例</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>樣式表</td>
+        <td style="text-align: end">7</td>
+        <td><meter max="200" value="7" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+      <tr>
+        <td>標準體字型</td>
+        <td style="text-align: end">96</td>
+        <td><meter max="200" value="96" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+      <tr>
+        <td>粗體字型</td>
+        <td style="text-align: end">97</td>
+        <td><meter max="200" value="97" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+      </tr>
+    </tbody>
+  </table>
+  <p>幾乎全是字型。如果覺得太大，可以<a href="../guide/customize.html#font">改用系統字型</a>：這樣就只剩 7&nbsp;KB。</p>
+
+  <h2 id="out">不包含什麼</h2>
+  <p>沒有 JavaScript，沒有圖示，程式碼也沒有上色<sup><a href="#fn-2" id="fnref-2" data-footnote-ref aria-describedby="footnote-label">2</a></sup>。</p>
+
+  <p>想試試看，請從文件的<a href="../guide/start.html">開始</a>讀起。</p>
+
+  <section data-footnotes class="footnotes">
+    <h2 class="sr-only" id="footnote-label">註腳</h2>
+    <ol>
+      <li id="fn-1">
+        <p>Ioskeley Mono，作者是 Ahmed Hatem，採用 SIL Open Font License 授權。<a href="#fnref-1" data-footnote-backref aria-label="回到內文的註腳 1">↩</a></p>
+      </li>
+      <li id="fn-2">
+        <p>需要的話，請自備語法上色工具。<a href="#fnref-2" data-footnote-backref aria-label="回到內文的註腳 2">↩</a></p>
+      </li>
+    </ol>
+  </section>
+</article>
