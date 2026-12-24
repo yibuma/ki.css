@@ -74,7 +74,9 @@
     margin: 0;
   }
 
-  a {
+  /* The name of a group takes as much room as a link. */
+  a,
+  li > small:first-child {
     display: block;
     padding-block: 0.5rlh;
   }

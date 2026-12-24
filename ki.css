@@ -972,7 +972,8 @@ body > footer {
   li {
     margin: 0;
   }
-  a {
+  a,
+  li > small:first-child {
     display: block;
     padding-block: 0.5rlh;
   }
@@ -1104,6 +1105,9 @@ body > footer {
 @layer kicss.components {
 .kicss-toc {
   scroll-target-group: auto;
+  li > :is(ul, ol) {
+    padding-inline-start: 2ch;
+  }
   li > a {
     display: inline-block;
     max-inline-size: 100%;

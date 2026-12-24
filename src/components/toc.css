@@ -7,6 +7,11 @@
   /* The links become scroll markers: :target-current, below, matches the one whose section is in view. */
   scroll-target-group: auto;
 
+  /* Deeper headings are indented, like the groups of a menu. */
+  li > :is(ul, ol) {
+    padding-inline-start: 2ch;
+  }
+
   /* A wrapped link hangs under its text. The no-break space (\a0) keeps a long first word beside the prefix. */
   li > a {
     display: inline-block;
