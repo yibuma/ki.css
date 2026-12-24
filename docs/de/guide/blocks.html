@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">Tabellen</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>Eine zu breite Tabelle lässt sich scrollen:</p>
 <!-- example: table-wide -->
+<p>Eine Zelle mit ganzen Sätzen kann stattdessen umbrechen:</p>
+<!-- example: table-wrap -->
 <ul>
   <li>Zahlen richtest du rechts aus: in Markdown mit <code>---:</code>. Für die Mitte nimm <code>:---:</code>.</li>
   <li>Mit <code>tabindex="0"</code> lässt sich die Tabelle auch mit der Tastatur scrollen.</li>
-  <li>Eine <code>caption</code> gibt es nur in HTML.</li>
+  <li>Setze <code>data-wrap</code> an jede Zelle mit langem Text. Die Spalte bleibt mindestens 24 Zeichen breit.</li>
+  <li><code>caption</code> und <code>data-wrap</code> gibt es nur in HTML.</li>
 </ul>
 
 <h2 id="figures">Abbildungen</h2>

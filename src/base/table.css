@@ -35,6 +35,12 @@ td {
   }
 }
 
+/* A cell with whole sentences wraps. It keeps room for a few words in each line; below that the table scrolls. */
+:is(th, td)[data-wrap] {
+  min-inline-size: 24ch;
+  white-space: normal;
+}
+
 th {
   font-weight: var(--kicss-font-weight-bold);
 }

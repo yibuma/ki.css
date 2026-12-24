@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">表格</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>太寬的表格可以捲動：</p>
 <!-- example: table-wide -->
+<p>儲存格裡是整句話時，也可以讓它換行：</p>
+<!-- example: table-wrap -->
 <ul>
   <li>數字靠右對齊：在 Markdown 裡寫 <code>---:</code>。要置中就寫 <code>:---:</code>。</li>
   <li>加上 <code>tabindex="0"</code>，用鍵盤也能捲動。</li>
-  <li>只有 HTML 才有 <code>caption</code>。</li>
+  <li>文字長的儲存格，每一個都加上 <code>data-wrap</code>。這一欄至少有 24 個英文字母（或 14 個中文字）寬。</li>
+  <li>只有 HTML 才有 <code>caption</code> 和 <code>data-wrap</code>。</li>
 </ul>
 
 <h2 id="figures">圖片</h2>

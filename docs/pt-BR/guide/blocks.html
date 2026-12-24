@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">Tabelas</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>Uma tabela larga demais rola para o lado:</p>
 <!-- example: table-wide -->
+<p>Já uma célula com frases inteiras pode ocupar várias linhas:</p>
+<!-- example: table-wrap -->
 <ul>
   <li>Alinhe os números à direita, com <code>---:</code> em Markdown. Para centralizar, use <code>:---:</code>.</li>
   <li>Com <code>tabindex="0"</code>, a tabela também rola com o teclado.</li>
-  <li>Só o HTML tem <code>caption</code>.</li>
+  <li>Coloque <code>data-wrap</code> em cada célula com texto longo. A coluna tem sempre pelo menos 24 caracteres de largura.</li>
+  <li>Só o HTML tem <code>caption</code> e <code>data-wrap</code>.</li>
 </ul>
 
 <h2 id="figures">Figuras</h2>

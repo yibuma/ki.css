@@ -473,6 +473,10 @@ td {
     text-align: start;
   }
 }
+:is(th, td)[data-wrap] {
+  min-inline-size: 24ch;
+  white-space: normal;
+}
 th {
   font-weight: var(--kicss-font-weight-bold);
 }

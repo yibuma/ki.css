@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">表</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>幅が広すぎる表は、横にスクロールします。</p>
 <!-- example: table-wide -->
+<p>文章が入るセルは、折り返すこともできます。</p>
+<!-- example: table-wrap -->
 <ul>
   <li>数字は右にそろえます。Markdown では <code>---:</code> と書きます。中央にそろえるなら <code>:---:</code> です。</li>
   <li><code>tabindex="0"</code> を付けると、キーボードでもスクロールできます。</li>
-  <li><code>caption</code> は HTML でしか書けません。</li>
+  <li>長い文が入るセルには、それぞれ <code>data-wrap</code> を付けます。その列の幅は、全角 14 文字分（半角 24 文字分）より狭くなりません。</li>
+  <li><code>caption</code> と <code>data-wrap</code> は HTML でしか書けません。</li>
 </ul>
 
 <h2 id="figures">図</h2>

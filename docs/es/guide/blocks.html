@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">Tablas</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>Una tabla demasiado ancha se desplaza en horizontal:</p>
 <!-- example: table-wide -->
+<p>En cambio, una celda con frases enteras puede ocupar varias líneas:</p>
+<!-- example: table-wrap -->
 <ul>
   <li>Los números se alinean a la derecha: <code>---:</code> en Markdown. Para centrar, usa <code>:---:</code>.</li>
   <li>Con <code>tabindex="0"</code>, también se puede desplazar con el teclado.</li>
-  <li><code>caption</code> solo existe en HTML.</li>
+  <li>Pon <code>data-wrap</code> en cada celda con texto largo. La columna mide siempre al menos 24 caracteres de ancho.</li>
+  <li><code>caption</code> y <code>data-wrap</code> solo existen en HTML.</li>
 </ul>
 
 <h2 id="figures">Figuras</h2>

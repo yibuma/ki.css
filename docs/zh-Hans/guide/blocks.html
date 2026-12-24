@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">表格</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>太宽的表格可以滚动：</p>
 <!-- example: table-wide -->
+<p>单元格里是整句话时，也可以让它换行：</p>
+<!-- example: table-wrap -->
 <ul>
   <li>数字靠右对齐：在 Markdown 里写 <code>---:</code>。居中写 <code>:---:</code>。</li>
   <li>加上 <code>tabindex="0"</code>，用键盘也能滚动。</li>
-  <li>只有 HTML 才有 <code>caption</code>。</li>
+  <li>文字长的单元格，每一个都加上 <code>data-wrap</code>。这一列至少有 24 个字母（14 个汉字）宽。</li>
+  <li>只有 HTML 才有 <code>caption</code> 和 <code>data-wrap</code>。</li>
 </ul>
 
 <h2 id="figures">图片</h2>

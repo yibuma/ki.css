@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">Tables</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>A table that is too wide scrolls:</p>
 <!-- example: table-wide -->
+<p>A cell with whole sentences can wrap instead:</p>
+<!-- example: table-wrap -->
 <ul>
   <li>Numbers line up on the right: <code>---:</code> in Markdown. Use <code>:---:</code> for the middle.</li>
   <li>With <code>tabindex="0"</code> the keyboard can scroll it too.</li>
-  <li>Only HTML has a <code>caption</code>.</li>
+  <li>Put <code>data-wrap</code> on every cell with long text. The column stays at least 24 characters wide.</li>
+  <li>Only HTML has <code>caption</code> and <code>data-wrap</code>.</li>
 </ul>
 
 <h2 id="figures">Figures</h2>

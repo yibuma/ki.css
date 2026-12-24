@@ -23,14 +23,17 @@
 </ul>
 
 <h2 id="tables">Tableaux</h2>
-<p><small>table, caption, th, td</small></p>
+<p><small>table, caption, th, td, data-wrap</small></p>
 <!-- example: table -->
 <p>Un tableau trop large défile&nbsp;:</p>
 <!-- example: table-wide -->
+<p>Une cellule qui contient des phrases entières peut aussi passer à la ligne&nbsp;:</p>
+<!-- example: table-wrap -->
 <ul>
   <li>Les nombres s’alignent à droite&nbsp;: <code>---:</code> en Markdown. Pour centrer, utilisez <code>:---:</code>.</li>
   <li>Avec <code>tabindex="0"</code>, le tableau défile aussi au clavier.</li>
-  <li><code>caption</code> n’existe qu’en HTML.</li>
+  <li>Mettez <code>data-wrap</code> sur chaque cellule au texte long. La colonne garde une largeur d’au moins 24&nbsp;caractères.</li>
+  <li><code>caption</code> et <code>data-wrap</code> n’existent qu’en HTML.</li>
 </ul>
 
 <h2 id="figures">Figures</h2>
