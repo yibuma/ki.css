@@ -1,0 +1,49 @@
+<title>Blocks · ki.css</title>
+<meta name="description" content="What stands out from the text of an article, in Markdown and in HTML: callouts, code, tables, figures, details.">
+
+<h1>Blocks</h1>
+<p>What stands out from the text of an article. As in <a href="text.html">Text</a>, where only HTML is shown, write the HTML in your Markdown file.</p>
+
+<h2 id="callouts">Callouts</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>In HTML you can also give it a title and a color of your own:</p>
+<!-- example: callout-own -->
+<ul>
+  <li>If your page shows <code>[!NOTE]</code>, your Markdown tool needs a plugin: see <a href="text.html#tools">Markdown tools</a>.</li>
+</ul>
+
+<h2 id="code">Code</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>Long lines scroll. Put <code>tabindex="0"</code> on the <code>pre</code>, so that the keyboard can scroll them too.</li>
+  <li>To point at a part of the code, put it in <code>mark</code>.</li>
+  <li>Few Markdown tools write <code>data-language</code>, so the language may be missing there.</li>
+</ul>
+
+<h2 id="tables">Tables</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>A table that is too wide scrolls:</p>
+<!-- example: table-wide -->
+<ul>
+  <li>Numbers line up on the right: <code>---:</code> in Markdown. Use <code>:---:</code> for the middle.</li>
+  <li>With <code>tabindex="0"</code> the keyboard can scroll it too.</li>
+  <li>Only HTML has a <code>caption</code>.</li>
+</ul>
+
+<h2 id="figures">Figures</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>In <code>alt</code>, say what the picture shows, for readers who cannot see it.</li>
+  <li><code>width</code> and <code>height</code> keep the text from jumping while the picture loads.</li>
+</ul>
+
+<h2 id="details">Details</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>To write Markdown inside, leave a blank line after <code>summary</code>.</li>
+</ul>

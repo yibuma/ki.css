@@ -1,0 +1,49 @@
+<title>內容區塊 · ki.css</title>
+<meta name="description" content="文章裡從文字中突顯出來的部分，附上 Markdown 和 HTML 的寫法：提示框、程式碼、表格、圖片、摺疊區塊。">
+
+<h1>內容區塊</h1>
+<p>文章裡從文字中突顯出來的部分。和<a href="text.html">內文</a>一樣，只列出 HTML 的地方，直接在 Markdown 檔案裡寫 HTML 就好。</p>
+
+<h2 id="callouts">提示框</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>用 HTML 寫，還可以自訂標題和顏色：</p>
+<!-- example: callout-own -->
+<ul>
+  <li>如果頁面上直接出現 <code>[!NOTE]</code>，表示你的 Markdown 工具還缺外掛：請見 <a href="text.html#tools">Markdown 工具</a>。</li>
+</ul>
+
+<h2 id="code">程式碼</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>太長的行可以捲動。在 <code>pre</code> 加上 <code>tabindex="0"</code>，用鍵盤也能捲動。</li>
+  <li>想標出程式碼的某一段，就把它放進 <code>mark</code>。</li>
+  <li>會加上 <code>data-language</code> 的 Markdown 工具不多，所以用 Markdown 寫時，可能不會顯示語言。</li>
+</ul>
+
+<h2 id="tables">表格</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>太寬的表格可以捲動：</p>
+<!-- example: table-wide -->
+<ul>
+  <li>數字靠右對齊：在 Markdown 裡寫 <code>---:</code>。要置中就寫 <code>:---:</code>。</li>
+  <li>加上 <code>tabindex="0"</code>，用鍵盤也能捲動。</li>
+  <li>只有 HTML 才有 <code>caption</code>。</li>
+</ul>
+
+<h2 id="figures">圖片</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>在 <code>alt</code> 裡寫出圖片的內容，給看不到圖片的讀者。</li>
+  <li>寫上 <code>width</code> 和 <code>height</code>，圖片載入時文字才不會跳動。</li>
+</ul>
+
+<h2 id="details">摺疊區塊</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>想在裡面寫 Markdown，就在 <code>summary</code> 後面空一行。</li>
+</ul>

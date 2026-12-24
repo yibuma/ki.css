@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>Pulsa “Send”: la dirección está incompleta. El mensaje se ve mientras estás en el campo o pasas el puntero por encima.</li>
+  <li>Solo aparece después de salir del campo o de intentar enviar el formulario: eso es <code>:user-invalid</code>. Así, a nadie se le dice que una dirección está mal mientras todavía la está escribiendo.</li>
   <li>Que el mensaje ocupe una sola línea y diga qué hacer. Esa línea está siempre reservada, así que nada se mueve.</li>
   <li>Gracias a <code>aria-describedby</code>, los lectores de pantalla lo leen. Si el error lo encuentra el servidor, añade <code>aria-invalid="true"</code>, como en el campo “Title of the report”.</li>
   <li>El navegador añade su propio mensaje. <code>novalidate</code> en el <code>form</code> lo evita, pero entonces el formulario se envía aunque tenga errores.</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>Usa <code>progress</code> para algo que avanza hasta completarse y <code>meter</code> para un nivel que sube y baja.</li>
-  <li>En una tabla, <code>meter</code> sirve de pequeño gráfico: mira <a href="../blog/0-1-0.html#size">Cuánto pesa</a>.</li>
+  <li>En una tabla, <code>meter</code> sirve de pequeño gráfico: mira <a href="reference.html#files">Archivos</a>.</li>
 </ul>

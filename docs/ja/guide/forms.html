@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>「Send」を押してみてください。メールアドレスが途中までなので、エラーになります。メッセージが表示されるのは、入力欄にフォーカスがある間と、ポインターを合わせている間です。</li>
+  <li>メッセージが出るのは、入力欄を離れた後か、フォームを送信しようとした後だけです。これが <code>:user-invalid</code> です。そのため、まだ入力している途中で「間違っています」と言われることはありません。</li>
   <li>メッセージは 1 行に収め、どうすればよいかを書きます。その 1 行はいつも空けてあるので、表示されても何も動きません。</li>
   <li><code>aria-describedby</code> を付けると、スクリーンリーダーがメッセージを読み上げます。サーバーで見つかったエラーには、例の「Title of the report」のように <code>aria-invalid="true"</code> を付けます。</li>
   <li>ブラウザーも独自のメッセージを表示します。<code>form</code> に <code>novalidate</code> を付けると出なくなりますが、エラーがあっても送信されるようになります。</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>完了に向かって進むものには <code>progress</code> を、増えたり減ったりする量には <code>meter</code> を使います。</li>
-  <li>表の中の <code>meter</code> は、小さなグラフになります。例は「<a href="../blog/0-1-0.html#size">ファイルサイズ</a>」にあります。</li>
+  <li>表の中の <code>meter</code> は、小さなグラフになります。例は「<a href="reference.html#files">ファイル</a>」にあります。</li>
 </ul>

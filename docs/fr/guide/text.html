@@ -1,8 +1,8 @@
 <title>Texte · ki.css</title>
-<meta name="description" content="Tout ce qui compose un article, en Markdown et en HTML&nbsp;: titres, listes, citations, encadrés, code, tableaux, figures, notes de bas de page.">
+<meta name="description" content="Le texte d’un article, en Markdown et en HTML&nbsp;: titres, liens et mise en valeur, listes, citations, notes de bas de page.">
 
 <h1>Texte</h1>
-<p>Tout ce qui compose un article. Écrivez-le en Markdown ou en HTML, le résultat est le même. Quand seul le HTML est montré, c’est que Markdown n’a pas de syntaxe pour cela&nbsp;: écrivez alors le HTML dans votre fichier Markdown. Pour un article entier, consultez <a href="../blog/before-you-publish.html">Avant de publier</a>.</p>
+<p>Le texte d’un article. Écrivez-le en Markdown ou en HTML, le résultat est le même. Quand seul le HTML est montré, c’est que Markdown n’a pas de syntaxe pour cela&nbsp;: écrivez alors le HTML dans votre fichier Markdown. Pour les encadrés, le code, les tableaux et les images, consultez <a href="blocks.html">Blocs</a>&nbsp;; pour un article entier, <a href="../blog/markdown.html">Markdown en un article</a>.</p>
 
 <h2 id="headings">Titres</h2>
 <p><small>h1 à h6, hr</small></p>
@@ -19,6 +19,13 @@
   <li>Un <code>a</code> sans <code>href</code> représente une page qui n’est pas encore écrite. Il ressemble à un lien, mais ne fait rien.</li>
 </ul>
 
+<h3 id="keys">Touches</h3>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>Pour une combinaison de touches, ajoutez un <code>kbd</code> autour de l’ensemble.</li>
+</ul>
+
 <h2 id="lists">Listes</h2>
 <p><small>ul, ol, li</small></p>
 <!-- example: lists -->
@@ -26,7 +33,7 @@
   <li>En Markdown, décalez une liste imbriquée de deux espaces sous une puce, de trois sous un numéro.</li>
 </ul>
 
-<h2 id="tasks">Listes de tâches</h2>
+<h3 id="tasks">Listes de tâches</h3>
 <p><small>input type="checkbox" dans un li</small></p>
 <!-- example: tasks -->
 <ul>
@@ -34,7 +41,7 @@
   <li>Sans <code>disabled</code>, vos lecteurs peuvent cocher les cases.</li>
 </ul>
 
-<h2 id="terms">Définitions</h2>
+<h3 id="terms">Défini&shy;tions</h3>
 <p><small>dl, dt, dd</small></p>
 <!-- example: terms -->
 
@@ -42,62 +49,11 @@
 <p><small>blockquote</small></p>
 <!-- example: quote -->
 
-<h2 id="callouts">Encadrés</h2>
-<p><small>class="markdown-alert markdown-alert-note"</small></p>
-<!-- example: callouts -->
-<p>En HTML, vous pouvez aussi donner à un encadré le titre et la couleur de votre choix&nbsp;:</p>
-<!-- example: callout-own -->
-<ul>
-  <li>Si votre page affiche <code>[!NOTE]</code>, votre outil Markdown a besoin d’une extension&nbsp;: voir <a href="#tools">Outils Markdown</a>.</li>
-</ul>
-
-<h2 id="code">Code</h2>
-<p><small>code, pre, data-language</small></p>
-<!-- example: code -->
-<ul>
-  <li>Les longues lignes défilent. Mettez <code>tabindex="0"</code> sur le <code>pre</code>, pour qu’elles défilent aussi au clavier.</li>
-  <li>Pour attirer l’attention sur une partie du code, mettez-la dans <code>mark</code>.</li>
-  <li>Peu d’outils Markdown génèrent <code>data-language</code>&nbsp;: le nom du langage peut donc manquer.</li>
-</ul>
-
-<h2 id="keys">Touches</h2>
-<p><small>kbd</small></p>
-<!-- example: keys -->
-<ul>
-  <li>Pour une combinaison de touches, ajoutez un <code>kbd</code> autour de l’ensemble.</li>
-</ul>
-
-<h2 id="tables">Tableaux</h2>
-<p><small>table, caption, th, td</small></p>
-<!-- example: table -->
-<p>Un tableau trop large défile&nbsp;:</p>
-<!-- example: table-wide -->
-<ul>
-  <li>Les nombres s’alignent à droite&nbsp;: <code>---:</code> en Markdown. Pour centrer, utilisez <code>:---:</code>.</li>
-  <li>Avec <code>tabindex="0"</code>, le tableau défile aussi au clavier.</li>
-  <li><code>caption</code> n’existe qu’en HTML.</li>
-</ul>
-
-<h2 id="figures">Figures</h2>
-<p><small>figure, img, figcaption</small></p>
-<!-- example: figure -->
-<ul>
-  <li>Dans <code>alt</code>, dites ce que montre l’image, pour les personnes qui ne la voient pas.</li>
-  <li><code>width</code> et <code>height</code> évitent que le texte saute pendant le chargement de l’image.</li>
-</ul>
-
 <h2 id="footnotes">Notes de bas de page</h2>
 <p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
 <!-- example: footnotes -->
 <ul>
   <li>En Markdown, le nom de la note peut être n’importe quel mot, comme <code>[^font]</code>. Sur la page, les notes restent numérotées 1, 2, 3.</li>
-</ul>
-
-<h2 id="details">Blocs dépliables</h2>
-<p><small>details, summary</small></p>
-<!-- example: details -->
-<ul>
-  <li>Pour écrire du Markdown à l’intérieur, laissez une ligne vide après <code>summary</code>.</li>
 </ul>
 
 <h2 id="tools">Outils Markdown</h2>

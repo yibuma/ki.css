@@ -1,8 +1,8 @@
 <title>Text · ki.css</title>
-<meta name="description" content="Everything that goes into an article, in Markdown and in HTML: headings, lists, quotes, callouts, code, tables, figures, footnotes.">
+<meta name="description" content="The words of an article, in Markdown and in HTML: headings, links and emphasis, lists, quotes, footnotes.">
 
 <h1>Text</h1>
-<p>Everything that goes into an article. Write it in Markdown or in HTML; the result is the same. Where only HTML is shown, Markdown has no sign for it, so write the HTML in your Markdown file. For a whole article, see <a href="../blog/before-you-publish.html">Before you publish</a>.</p>
+<p>The words of an article. Write them in Markdown or in HTML; the result is the same. Where only HTML is shown, Markdown has no sign for it, so write the HTML in your Markdown file. For callouts, code, tables and pictures, see <a href="blocks.html">Blocks</a>; for a whole article, <a href="../blog/markdown.html">Markdown in one post</a>.</p>
 
 <h2 id="headings">Headings</h2>
 <p><small>h1 to h6, hr</small></p>
@@ -19,6 +19,13 @@
   <li>An <code>a</code> without <code>href</code> stands for a page that is not written yet. It looks like a link and does nothing.</li>
 </ul>
 
+<h3 id="keys">Keys</h3>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>For keys pressed together, put one more <code>kbd</code> around them all.</li>
+</ul>
+
 <h2 id="lists">Lists</h2>
 <p><small>ul, ol, li</small></p>
 <!-- example: lists -->
@@ -26,7 +33,7 @@
   <li>In Markdown, indent a nested list by two spaces under a bullet, by three under a number.</li>
 </ul>
 
-<h2 id="tasks">Task lists</h2>
+<h3 id="tasks">Task lists</h3>
 <p><small>input type="checkbox" in a li</small></p>
 <!-- example: tasks -->
 <ul>
@@ -34,7 +41,7 @@
   <li>Without <code>disabled</code>, your readers can tick the boxes.</li>
 </ul>
 
-<h2 id="terms">Terms</h2>
+<h3 id="terms">Terms</h3>
 <p><small>dl, dt, dd</small></p>
 <!-- example: terms -->
 
@@ -42,62 +49,11 @@
 <p><small>blockquote</small></p>
 <!-- example: quote -->
 
-<h2 id="callouts">Callouts</h2>
-<p><small>class="markdown-alert markdown-alert-note"</small></p>
-<!-- example: callouts -->
-<p>In HTML you can also give it a title and a color of your own:</p>
-<!-- example: callout-own -->
-<ul>
-  <li>If your page shows <code>[!NOTE]</code>, your Markdown tool needs a plugin: see <a href="#tools">Markdown tools</a>.</li>
-</ul>
-
-<h2 id="code">Code</h2>
-<p><small>code, pre, data-language</small></p>
-<!-- example: code -->
-<ul>
-  <li>Long lines scroll. Put <code>tabindex="0"</code> on the <code>pre</code>, so that the keyboard can scroll them too.</li>
-  <li>To point at a part of the code, put it in <code>mark</code>.</li>
-  <li>Few Markdown tools write <code>data-language</code>, so the language may be missing there.</li>
-</ul>
-
-<h2 id="keys">Keys</h2>
-<p><small>kbd</small></p>
-<!-- example: keys -->
-<ul>
-  <li>For keys pressed together, put one more <code>kbd</code> around them all.</li>
-</ul>
-
-<h2 id="tables">Tables</h2>
-<p><small>table, caption, th, td</small></p>
-<!-- example: table -->
-<p>A table that is too wide scrolls:</p>
-<!-- example: table-wide -->
-<ul>
-  <li>Numbers line up on the right: <code>---:</code> in Markdown. Use <code>:---:</code> for the middle.</li>
-  <li>With <code>tabindex="0"</code> the keyboard can scroll it too.</li>
-  <li>Only HTML has a <code>caption</code>.</li>
-</ul>
-
-<h2 id="figures">Figures</h2>
-<p><small>figure, img, figcaption</small></p>
-<!-- example: figure -->
-<ul>
-  <li>In <code>alt</code>, say what the picture shows, for readers who cannot see it.</li>
-  <li><code>width</code> and <code>height</code> keep the text from jumping while the picture loads.</li>
-</ul>
-
 <h2 id="footnotes">Footnotes</h2>
 <p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
 <!-- example: footnotes -->
 <ul>
   <li>In Markdown, the name can be any word, such as <code>[^font]</code>. The page still counts 1, 2, 3.</li>
-</ul>
-
-<h2 id="details">Details</h2>
-<p><small>details, summary</small></p>
-<!-- example: details -->
-<ul>
-  <li>To write Markdown inside, leave a blank line after <code>summary</code>.</li>
 </ul>
 
 <h2 id="tools">Markdown tools</h2>

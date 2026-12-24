@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>Clique em “Send”: o e-mail está incompleto. A mensagem aparece enquanto a pessoa está no campo ou passa o mouse sobre ele.</li>
+  <li>Ela só aparece depois que a pessoa sai do campo ou tenta enviar o formulário: isso é <code>:user-invalid</code>. Assim, ninguém recebe um aviso de erro enquanto ainda está digitando o e-mail.</li>
   <li>Escreva a mensagem em uma linha só e diga o que fazer. O espaço dela fica sempre reservado, então nada se mexe.</li>
   <li>Com <code>aria-describedby</code>, os leitores de tela leem a mensagem. Para um erro que o servidor encontra, acrescente <code>aria-invalid="true"</code>, como no campo “Title of the report”.</li>
   <li>O navegador também mostra uma mensagem própria. <code>novalidate</code> no <code>form</code> evita isso, mas aí o formulário é enviado mesmo com erros.</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>Use <code>progress</code> para algo que chega ao fim e <code>meter</code> para um nível que sobe e desce.</li>
-  <li>Em uma tabela, <code>meter</code> vira um pequeno gráfico, como em <a href="../blog/0-1-0.html#size">Quanto pesa</a>.</li>
+  <li>Em uma tabela, <code>meter</code> vira um pequeno gráfico, como em <a href="reference.html#files">Arquivos</a>.</li>
 </ul>

@@ -112,10 +112,7 @@ helps:&lt;/p&gt;
   </div>
 </div>
 
-<h2 id="try">Try it</h2>
-<p>There is no script behind any of this. To be sure, turn JavaScript off.</p>
-
-<h3 id="colors">Light, dark, more contrast</h3>
+<h2 id="colors">Light, dark, more contrast</h2>
 <p>A page follows the system of its reader. Here you can switch:</p>
 <div class="kicss-tabs" role="group" aria-label="Colors">
   <input type="radio" name="colors" id="colors-light" checked><label for="colors-light">Light</label>
@@ -164,51 +161,6 @@ helps:&lt;/p&gt;
     </div>
   </div>
 </div>
-
-<h3 id="form">A form that checks itself</h3>
-<p>Press Send: the address is not complete. This form is only here to try, so nothing is sent.</p>
-<form class="docs-demo" action="#form">
-  <div class="kicss-field">
-    <label for="email">Your email</label>
-    <input id="email" type="email" value="ada" required autocomplete="off" aria-describedby="email-error">
-    <small class="kicss-field-error" id="email-error">Enter an address like ada@example.com.</small>
-  </div>
-  <label for="browser">Browser</label>
-  <select id="browser">
-    <option>Chrome</option>
-    <option>Firefox</option>
-    <option>Safari</option>
-  </select>
-  <fieldset>
-    <legend>Where does it look wrong?</legend>
-    <label><input type="checkbox" checked> On a phone</label>
-    <label><input type="checkbox"> In the dark</label>
-  </fieldset>
-  <label for="problem">What do you see?</label>
-  <textarea id="problem" rows="3"></textarea>
-  <p>
-    <button type="reset">Clear</button>
-    <button data-variant="primary">Send</button>
-  </p>
-</form>
-
-<h3 id="dialog">A dialog</h3>
-<p>The button opens it, and <kbd>Esc</kbd> closes it.</p>
-<p><button type="button" commandfor="hello" command="show-modal" popovertarget="hello">Open it</button></p>
-<dialog id="hello" popover closedby="any" aria-labelledby="hello-title">
-  <h2 id="hello-title">Hello</h2>
-  <div>
-    <p>The browser opened this by itself. How that works is in <a href="blog/no-javascript.html">Tabs, menus and dialogs without JavaScript</a>.</p>
-    <button type="button" commandfor="hello" command="close" popovertarget="hello" popovertargetaction="hide" autofocus>Close</button>
-  </div>
-</dialog>
-
-<h2 id="blog">From the blog</h2>
-<ul class="kicss-posts">
-  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/before-you-publish.html">Before you publish</a></li>
-  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/no-javascript.html">Tabs, menus and dialogs without JavaScript</a></li>
-  <li><time datetime="2026-12-21">2026-12-21</time> <a href="blog/0-1-0.html">ki.css 0.1.0, the first release</a></li>
-</ul>
 
 <h2 id="take">Take it</h2>
 <p>This site is the demo. Every page is plain HTML with the same stylesheet: <a href="guide/start.html#copy">copy one of our pages</a>, and put in your own text.</p>

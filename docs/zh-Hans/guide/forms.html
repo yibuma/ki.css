@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>点“Send”试试：邮箱地址不完整。读者正在填这个字段，或者鼠标指着它时，提示就会显示。</li>
+  <li>读者离开字段，或者试着提交表单以后，才会报错：靠的是 <code>:user-invalid</code>。所以，没有人会在地址还没写完的时候，就被告知写错了。</li>
   <li>提示只写一行，说清楚该怎么做。这一行始终占着位置，所以什么都不会移动。</li>
   <li>有了 <code>aria-describedby</code>，读屏软件才会念出提示。服务器发现的错误，加上 <code>aria-invalid="true"</code>，就像示例里的“Title of the report”字段。</li>
   <li>浏览器还会显示它自己的提示。在 <code>form</code> 上加 <code>novalidate</code> 可以关掉，但这样有错也会提交。</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>有进度的事用 <code>progress</code>，时高时低的量用 <code>meter</code>。</li>
-  <li>在表格里，<code>meter</code> 就是一张小图表：见<a href="../blog/0-1-0.html#size">它有多大</a>。</li>
+  <li>在表格里，<code>meter</code> 就是一张小图表：见<a href="reference.html#files">文件</a>。</li>
 </ul>

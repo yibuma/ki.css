@@ -1,0 +1,93 @@
+<title>Navigation · ki.css</title>
+<meta name="description" content="Comment vos lecteurs s’orientent&nbsp;: choisir la navigation, sommaire, fil d’Ariane, onglets, menu déroulant.">
+
+<h1>Navigation</h1>
+<p>Pour que vos lecteurs s’y retrouvent. Les exemples viennent de ce site, vous pouvez donc voir chacun à l’œuvre. L’en-tête et le menu sont décrits dans <a href="pages.html">Pages</a>.</p>
+
+<h2 id="navigation">Choisir la navigation</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Pour montrer</th>
+      <th>Utilisez</th>
+      <th>Par exemple</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Les parties du site</td>
+      <td>En-tête</td>
+      <td>Documentation et Blog</td>
+    </tr>
+    <tr>
+      <td>Les pages d’une partie</td>
+      <td>Menu</td>
+      <td>Texte, Blocs, etc.</td>
+    </tr>
+    <tr>
+      <td>Les titres d’une page</td>
+      <td>Sommaire</td>
+      <td>À droite, si possible</td>
+    </tr>
+    <tr>
+      <td>Le chemin pour remonter</td>
+      <td>Fil d’Ariane</td>
+      <td><a href="../blog/markdown.html">Sur chaque article</a></td>
+    </tr>
+    <tr>
+      <td>Un choix</td>
+      <td>Menu déroulant</td>
+      <td>La langue, en haut</td>
+    </tr>
+    <tr>
+      <td>Des vues du même contenu</td>
+      <td>Onglets</td>
+      <td><a href="start.html#get">Bun, Fichiers</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> marque en gras la page où vous êtes.</li>
+  <li>Sur les autres pages d’une partie, marquez le lien vers cette partie avec <code>aria-current="true"</code>, comme «&nbsp;Documentation&nbsp;» en haut de cette page.</li>
+  <li>Un menu toujours visible se passe de fil d’Ariane. C’est pourquoi cette documentation n’en a pas.</li>
+</ul>
+
+<h2 id="contents">Sommaire</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>N’écrivez pas les <code>##</code>&nbsp;: la feuille de style les dessine.</li>
+  <li>Mettez les titres de niveau inférieur dans leur propre liste, à l’intérieur de l’élément du dessus. La feuille de style les décale.</li>
+  <li>Seul Chrome marque la section que vous lisez.</li>
+  <li>Un long article peut aussi en avoir un, <a href="../blog/markdown.html">après les premières lignes</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Fil d’Ariane</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Placez-le au-dessus du <code>h1</code>. Le dernier élément est la page elle-même et n’a pas besoin de lien.</li>
+</ul>
+
+<h2 id="tabs">Onglets</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Les onglets qui changent une partie de la page sont des boutons radio&nbsp;:</p>
+<!-- example: tabs-panels -->
+<p>Les onglets qui mènent à des pages sont des liens&nbsp;:</p>
+<!-- example: tabs -->
+<ul>
+  <li>Pour chaque onglet, écrivez un bouton radio, son <code>label</code> et un <code>div</code>, dans cet ordre. Cochez le premier bouton.</li>
+  <li>Le <code>name</code> est le même pour tout le groupe. Chaque <code>id</code> n’apparaît qu’une fois dans la page.</li>
+  <li>Choisissez des libellés courts&nbsp;: une rangée trop longue passe à la ligne. Une rangée de liens, elle, défile.</li>
+  <li>Aucun script n’est nécessaire&nbsp;: un seul bouton radio est coché à la fois, et la feuille de style ne montre que le <code>div</code> qui le suit. Les flèches du clavier mènent au suivant.</li>
+</ul>
+
+<h2 id="dropdown">Menu déroulant</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>Dans un en-tête, placez-le après le <code>nav</code>.</li>
+  <li><code>popovertarget</code> indique l’<code>id</code> de la liste. Le navigateur l’ouvre&nbsp;; <kbd>Échap</kbd> la ferme, un clic ailleurs aussi.</li>
+  <li>Deux lettres ne disent pas grand-chose. Ajoutez un mot d’explication dans <code>aria-label</code> et gardez-y les lettres, pour que la commande vocale trouve le bouton.</li>
+  <li>Écrivez le nom de chaque langue dans cette langue, avec <code>lang</code> et <code>hreflang</code>.</li>
+</ul>

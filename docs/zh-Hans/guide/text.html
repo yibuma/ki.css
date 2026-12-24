@@ -1,8 +1,8 @@
 <title>正文 · ki.css</title>
-<meta name="description" content="文章里会用到的一切，Markdown 和 HTML 两种写法：标题、列表、引用、提示框、代码、表格、图片、脚注。">
+<meta name="description" content="文章里的文字，Markdown 和 HTML 两种写法：标题、链接和强调、列表、引用、脚注。">
 
 <h1>正文</h1>
-<p>文章里会用到的一切。用 Markdown 写还是用 HTML 写，结果都一样。有些地方只给出 HTML，因为 Markdown 没有对应的符号，在 Markdown 文件里直接写 HTML 就行。完整的文章见<a href="../blog/before-you-publish.html">发布之前</a>。</p>
+<p>文章里的文字。用 Markdown 写还是用 HTML 写，结果都一样。有些地方只给出 HTML，因为 Markdown 没有对应的符号，在 Markdown 文件里直接写 HTML 就行。提示框、代码、表格和图片见<a href="blocks.html">内容块</a>，完整的文章见<a href="../blog/markdown.html">一篇文章里的 Markdown</a>。</p>
 
 <h2 id="headings">标题</h2>
 <p><small>h1 到 h6, hr</small></p>
@@ -19,6 +19,13 @@
   <li>没有 <code>href</code> 的 <code>a</code> 表示那个页面还没写。它看起来像链接，但点了没有反应。</li>
 </ul>
 
+<h3 id="keys">按键</h3>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>要一起按的几个键，在外面再套一个 <code>kbd</code>。</li>
+</ul>
+
 <h2 id="lists">列表</h2>
 <p><small>ul, ol, li</small></p>
 <!-- example: lists -->
@@ -26,7 +33,7 @@
   <li>在 Markdown 里，嵌套的列表要缩进：无序列表下面两个空格，有序列表下面三个。</li>
 </ul>
 
-<h2 id="tasks">任务列表</h2>
+<h3 id="tasks">任务列表</h3>
 <p><small>li 里的 input type="checkbox"</small></p>
 <!-- example: tasks -->
 <ul>
@@ -34,7 +41,7 @@
   <li>去掉 <code>disabled</code>，读者就可以自己打勾。</li>
 </ul>
 
-<h2 id="terms">术语</h2>
+<h3 id="terms">术语</h3>
 <p><small>dl, dt, dd</small></p>
 <!-- example: terms -->
 
@@ -42,62 +49,11 @@
 <p><small>blockquote</small></p>
 <!-- example: quote -->
 
-<h2 id="callouts">提示框</h2>
-<p><small>class="markdown-alert markdown-alert-note"</small></p>
-<!-- example: callouts -->
-<p>用 HTML 还可以自己定标题和颜色：</p>
-<!-- example: callout-own -->
-<ul>
-  <li>如果页面上直接显示 <code>[!NOTE]</code>，说明你的 Markdown 工具需要装插件：见 <a href="#tools">Markdown 工具</a>。</li>
-</ul>
-
-<h2 id="code">代码</h2>
-<p><small>code, pre, data-language</small></p>
-<!-- example: code -->
-<ul>
-  <li>太长的行可以滚动。给 <code>pre</code> 加上 <code>tabindex="0"</code>，用键盘也能滚动。</li>
-  <li>要突出代码里的某一部分，把它放进 <code>mark</code>。</li>
-  <li>很少有 Markdown 工具会输出 <code>data-language</code>，所以那里可能不显示语言。</li>
-</ul>
-
-<h2 id="keys">按键</h2>
-<p><small>kbd</small></p>
-<!-- example: keys -->
-<ul>
-  <li>要一起按的几个键，在外面再套一个 <code>kbd</code>。</li>
-</ul>
-
-<h2 id="tables">表格</h2>
-<p><small>table, caption, th, td</small></p>
-<!-- example: table -->
-<p>太宽的表格可以滚动：</p>
-<!-- example: table-wide -->
-<ul>
-  <li>数字靠右对齐：在 Markdown 里写 <code>---:</code>。居中写 <code>:---:</code>。</li>
-  <li>加上 <code>tabindex="0"</code>，用键盘也能滚动。</li>
-  <li>只有 HTML 才有 <code>caption</code>。</li>
-</ul>
-
-<h2 id="figures">图片</h2>
-<p><small>figure, img, figcaption</small></p>
-<!-- example: figure -->
-<ul>
-  <li>在 <code>alt</code> 里写明图片的内容，给看不到图片的读者。</li>
-  <li>有了 <code>width</code> 和 <code>height</code>，图片加载时文字不会跳动。</li>
-</ul>
-
 <h2 id="footnotes">脚注</h2>
 <p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
 <!-- example: footnotes -->
 <ul>
   <li>在 Markdown 里，名字可以随便取，比如 <code>[^font]</code>。页面上仍然按 1、2、3 编号。</li>
-</ul>
-
-<h2 id="details">折叠块</h2>
-<p><small>details, summary</small></p>
-<!-- example: details -->
-<ul>
-  <li>想在里面写 Markdown，在 <code>summary</code> 后面空一行。</li>
 </ul>
 
 <h2 id="tools">Markdown 工具</h2>

@@ -1,0 +1,60 @@
+<title>Seiten · ki.css</title>
+<meta name="description" content="Eine Seite zusammensetzen: Header und Footer, Startseite, Liste der Beiträge, Beitrag, Dokumentation mit Menü und Inhaltsverzeichnis, Spalten.">
+
+<h1>Seiten</h1>
+<p>So setzt du eine Seite zusammen. Die Beispiele sind Teile dieser Website, du siehst also jedes im Einsatz. Wie du eine ganze Seite übernimmst, steht unter <a href="start.html#copy">Eine unserer Seiten kopieren</a>.</p>
+
+<h2 id="page">Die Seite</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>Das sind Header und Footer dieser Seite. Setze deine auch direkt in <code>body</code>.</li>
+  <li>Das erste Element steht links, die übrigen stehen rechts.</li>
+  <li>Die Links dort sind nicht unterstrichen. Lass jeden für sich stehen: In einem Satz würde ihn niemand erkennen.</li>
+</ul>
+
+<h2 id="home">Startseite</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>Brich den Titel mit <code>br</code> um: Auf ein Handy passen 22 Zeichen pro Zeile.</li>
+  <li>Beginne danach jeden Abschnitt mit einem <code>h2</code>, wie auf unserer <a href="../">Startseite</a>.</li>
+</ul>
+
+<h2 id="posts">Liste der Beiträge</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>Für das Datum sind zehn Zeichen Platz.</li>
+  <li>Für jedes Jahr kommen ein <code>h2</code> und eine Liste dazu, wie in unserem <a href="../blog/">Blog</a>.</li>
+</ul>
+
+<h2 id="post">Beitrag</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>Was hineinkommt, steht unter <a href="text.html">Text</a> und <a href="blocks.html">Blöcke</a>. Alles zusammen zeigt ein Beitrag: <a href="../blog/markdown.html">Markdown in einem Beitrag</a>.</li>
+  <li>Die Tabs „Seite“ und „Markdown“ in unseren Beiträgen sind nur da, um dir den Quelltext zu zeigen. Deine brauchen sie nicht.</li>
+</ul>
+
+<h2 id="docs">Dokumen&shy;tation</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="Drei Kästen nebeneinander: ein schmaler, ein breiter und noch ein schmaler.">
+  <figcaption>Diese Seite in einem breiten Fenster: das Menü, der Text, das Inhaltsverzeichnis.</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>Setze das <code>div</code> direkt in <code>body</code>, nach dem <code>header</code>.</li>
+  <li>Für eine Gruppe im Menü setze ihren Namen in <code>small</code> und ihre Seiten in eine Liste im selben Eintrag.</li>
+  <li>Auf dem Handy öffnet der Button das Menü über dem Text. Er zeigt nur ein Symbol, <code>[≡]</code>, also gib ihm ein <code>aria-label</code>.</li>
+  <li>Das Menü erscheint ab einer Fensterbreite von 37.5rem, das Inhaltsverzeichnis ab 44rem. Das Menü ist so breit wie sein längster Eintrag, das Inhaltsverzeichnis bekommt den Rest. In einem breiten Fenster sind beide 24 Zeichen breit, längere Einträge brechen um.</li>
+  <li>Lass das Inhaltsverzeichnis vor <code>main</code> stehen, damit man mit der Tastatur zuerst dorthin kommt.</li>
+</ul>
+
+<h2 id="columns">Spalten</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>Eine Spalte ist mindestens 16 Zeichen breit. Ändern kannst du das mit <code>--kicss-column-width</code> an der Liste.</li>
+</ul>

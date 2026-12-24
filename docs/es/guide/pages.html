@@ -1,0 +1,60 @@
+<title>Páginas · ki.css</title>
+<meta name="description" content="Cómo construir una página: cabecera y pie, página de inicio, lista de entradas, entrada, documentación con menú e índice, y columnas.">
+
+<h1>Páginas</h1>
+<p>Cómo construir una página. Los ejemplos son partes de este sitio, así que puedes ver cada uno en acción. Si quieres una página entera, ve a <a href="start.html#copy">Copia una de nuestras páginas</a>.</p>
+
+<h2 id="page">La página</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>Estos son la cabecera y el pie de esta página. Pon los tuyos también directamente en <code>body</code>.</li>
+  <li>El primer elemento va a la izquierda y los demás, a la derecha.</li>
+  <li>Ahí los enlaces no van subrayados. Pon cada uno en su propio elemento: dentro de una frase, nadie lo vería.</li>
+</ul>
+
+<h2 id="home">Página de inicio</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>Divide el título con <code>br</code>: en un teléfono caben 22 caracteres por línea.</li>
+  <li>Después, empieza cada parte con un <code>h2</code>, como en nuestra <a href="../">página de inicio</a>.</li>
+</ul>
+
+<h2 id="posts">Lista de entradas</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>La fecha tiene espacio para diez caracteres.</li>
+  <li>Cada año se añaden otro <code>h2</code> y otra lista, como en nuestro <a href="../blog/">blog</a>.</li>
+</ul>
+
+<h2 id="post">Entrada</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>Todo lo que puede llevar está en <a href="text.html">Texto</a> y <a href="blocks.html">Bloques</a>. Y hay una entrada que lo reúne todo: <a href="../blog/markdown.html">Markdown en una entrada</a>.</li>
+  <li>Las pestañas “Página” y “Markdown” de nuestras entradas solo están para enseñarte el código fuente. Las tuyas no las necesitan.</li>
+</ul>
+
+<h2 id="docs">Documen&shy;tación</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="Tres recuadros, uno al lado del otro: uno estrecho, uno ancho y otro estrecho.">
+  <figcaption>Esta página en una ventana ancha: el menú, el texto y el índice.</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>Pon el <code>div</code> directamente en <code>body</code>, después del <code>header</code>.</li>
+  <li>Para agrupar páginas en el menú, pon el nombre del grupo en <code>small</code> y sus páginas en una lista dentro del mismo elemento.</li>
+  <li>En un teléfono, el botón abre el menú por encima del texto. Solo muestra un signo, <code>[≡]</code>, así que ponle un <code>aria-label</code>.</li>
+  <li>El menú aparece si la ventana mide al menos 37.5rem de ancho, y el índice, si mide al menos 44rem. El menú es tan ancho como su elemento más largo, y el índice se queda con el resto. En una ventana ancha, cada uno mide 24 caracteres de ancho; un elemento más largo ocupa varias líneas.</li>
+  <li>Deja el índice antes de <code>main</code>, para que el teclado llegue primero a él.</li>
+</ul>
+
+<h2 id="columns">Columnas</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>Cada columna mide al menos 16 caracteres de ancho. Para cambiarlo, define <code>--kicss-column-width</code> en la lista.</li>
+</ul>

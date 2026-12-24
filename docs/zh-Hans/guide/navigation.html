@@ -1,0 +1,93 @@
+<title>导航 · ki.css</title>
+<meta name="description" content="读者怎样找到想去的地方：选哪种导航、目录、面包屑、标签页、下拉菜单。">
+
+<h1>导航</h1>
+<p>读者怎样找到想去的地方。示例都来自这个网站，所以每一个都能看到实际的样子。页头和菜单见<a href="pages.html">页面</a>。</p>
+
+<h2 id="navigation">选哪种导航</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>要显示的</th>
+      <th>用什么</th>
+      <th>例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>网站的各个部分</td>
+      <td>页头</td>
+      <td>上面的“文档”和“博客”</td>
+    </tr>
+    <tr>
+      <td>一个部分里的各个页面</td>
+      <td>菜单</td>
+      <td>正文、内容块、表单</td>
+    </tr>
+    <tr>
+      <td>一个页面里的各个标题</td>
+      <td>目录</td>
+      <td>放得下时在右边</td>
+    </tr>
+    <tr>
+      <td>回到上一级的路径</td>
+      <td>面包屑</td>
+      <td><a href="../blog/markdown.html">每篇文章都有</a></td>
+    </tr>
+    <tr>
+      <td>一组选项</td>
+      <td>下拉菜单</td>
+      <td>上面的语言</td>
+    </tr>
+    <tr>
+      <td>同一内容的几种形式</td>
+      <td>标签页</td>
+      <td><a href="start.html#get">Bun、文件</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> 把当前页面标成粗体。</li>
+  <li>在同一部分的其他页面上，用 <code>aria-current="true"</code> 标出通向这个部分的链接，就像上面的“文档”。</li>
+  <li>菜单一直都在，就不需要面包屑，这份文档就没有。</li>
+</ul>
+
+<h2 id="contents">目录</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>不用写 <code>##</code>：样式表会自动加上。</li>
+  <li>下一级标题单独放进一个列表，写在上一级那一项里面。样式表会自动缩进。</li>
+  <li>只有 Chrome 会标出你正在读的部分。</li>
+  <li>长文章也可以有目录，<a href="../blog/markdown.html">放在开头几行后面</a>。</li>
+</ul>
+
+<h2 id="breadcrumb">面包屑</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>放在 <code>h1</code> 上面。最后一项就是页面自己，不需要链接。</li>
+</ul>
+
+<h2 id="tabs">标签页</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>切换页面里一部分内容的标签页，用单选按钮：</p>
+<!-- example: tabs-panels -->
+<p>通向各个页面的标签页，用链接：</p>
+<!-- example: tabs -->
+<ul>
+  <li>每个标签页依次写一个单选按钮、它的 <code>label</code> 和一个 <code>div</code>。默认选中第一个。</li>
+  <li>整组用同一个 <code>name</code>。每个 <code>id</code> 在页面上只出现一次。</li>
+  <li>标签页的名字要短：一行放不下就会换行。用链接的那种不换行，可以滚动。</li>
+  <li>不需要脚本：同一时间只有一个单选按钮被选中，样式表只显示它后面的 <code>div</code>。按方向键切换到下一个。</li>
+</ul>
+
+<h2 id="dropdown">下拉菜单</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>在页头里，把它放在 <code>nav</code> 后面。</li>
+  <li><code>popovertarget</code> 写的是列表的 <code>id</code>。浏览器会打开它；按 <kbd>Esc</kbd> 会关闭，点别处也会。</li>
+  <li>两个字母说明不了什么。在 <code>aria-label</code> 里加上完整的词，同时保留这两个字母，语音控制才找得到按钮。</li>
+  <li>每种语言的名称都用它自己的文字写，并加上 <code>lang</code> 和 <code>hreflang</code>。</li>
+</ul>

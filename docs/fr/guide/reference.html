@@ -5,33 +5,10 @@
 <p>Tous les noms au même endroit. Chaque classe et chaque attribut mène à un exemple.</p>
 
 <h2 id="classes">Classes</h2>
-<ul class="kicss-columns">
-  <li><a href="layout.html#breadcrumb">kicss-breadcrumb</a></li>
-  <li><a href="layout.html#columns">kicss-columns</a></li>
-  <li><a href="layout.html#docs">kicss-docs</a></li>
-  <li><a href="layout.html#docs">kicss-docs-nav</a></li>
-  <li><a href="layout.html#docs">kicss-docs-toggle</a></li>
-  <li><a href="layout.html#dropdown">kicss-dropdown</a></li>
-  <li><a href="forms.html#errors">kicss-field</a></li>
-  <li><a href="forms.html#errors">kicss-field-error</a></li>
-  <li><a href="layout.html#home">kicss-hero</a></li>
-  <li><a href="layout.html#posts">kicss-posts</a></li>
-  <li><a href="layout.html#tabs">kicss-tabs</a></li>
-  <li><a href="layout.html#contents">kicss-toc</a></li>
-  <li><a href="text.html#callouts">markdown-alert</a></li>
-  <li><a href="text.html#footnotes">footnotes</a></li>
-</ul>
+<!-- as in English -->
 
 <h2 id="attributes">Attributs</h2>
-<ul class="kicss-columns">
-  <li><a href="layout.html#navigation">aria-current</a></li>
-  <li><a href="forms.html#errors">aria-invalid</a></li>
-  <li><a href="customize.html#themes">data-contrast</a></li>
-  <li><a href="text.html#code">data-language</a></li>
-  <li><a href="customize.html#themes">data-theme</a></li>
-  <li><a href="forms.html#buttons">data-variant</a></li>
-  <li><a href="start.html#language">lang</a></li>
-</ul>
+<!-- as in English -->
 
 <h2 id="tokens">Variables</h2>
 <p>Définissez-les sur <code>:root</code>. La page <a href="customize.html">Personnaliser</a> montre comment faire.</p>
@@ -49,62 +26,42 @@
   <tbody>
     <tr>
       <td>--kicss-bg</td>
-      <td>#ffffff</td>
-      <td>#1c1917</td>
       <td>fond</td>
     </tr>
     <tr>
       <td>--kicss-fg</td>
-      <td>#44403c</td>
-      <td>#b0aaa4</td>
       <td>texte</td>
     </tr>
     <tr>
       <td>--kicss-muted</td>
-      <td>#78716c</td>
-      <td>#8f8882</td>
       <td>notes, signes</td>
     </tr>
     <tr>
       <td>--kicss-rule</td>
-      <td>#e7e5e4</td>
-      <td>#302c29</td>
       <td>traits</td>
     </tr>
     <tr>
       <td>--kicss-fill</td>
-      <td>#f2f1f0</td>
-      <td>#2b2725</td>
       <td>survol, surlignage</td>
     </tr>
     <tr>
       <td>--kicss-note</td>
-      <td>#4773ab</td>
-      <td>#7ea7dc</td>
       <td>encadré</td>
     </tr>
     <tr>
       <td>--kicss-tip</td>
-      <td>#428252</td>
-      <td>#7bb587</td>
       <td>encadré</td>
     </tr>
     <tr>
       <td>--kicss-important</td>
-      <td>#7f62a0</td>
-      <td>#b296d2</td>
       <td>encadré</td>
     </tr>
     <tr>
       <td>--kicss-warning</td>
-      <td>#936823</td>
-      <td>#c69d63</td>
       <td>encadré</td>
     </tr>
     <tr>
       <td>--kicss-caution</td>
-      <td>#a45951</td>
-      <td>#d78f86</td>
       <td>encadré, erreur</td>
     </tr>
   </tbody>
@@ -123,27 +80,22 @@
   <tbody>
     <tr>
       <td>--kicss-font-size</td>
-      <td>0.75rem</td>
       <td>texte</td>
     </tr>
     <tr>
       <td>--kicss-font-size-large</td>
-      <td>1.5rem</td>
       <td>h1, haut de deux lignes</td>
     </tr>
     <tr>
       <td>--kicss-line-height</td>
-      <td>1rem</td>
       <td>ligne de texte</td>
     </tr>
     <tr>
       <td>--kicss-line-height-cjk</td>
-      <td>1.25rem</td>
       <td>ligne de texte en CJK</td>
     </tr>
     <tr>
       <td>--kicss-measure</td>
-      <td>64ch</td>
       <td>largeur du texte</td>
     </tr>
   </tbody>
@@ -173,6 +125,34 @@
 
 <h2 id="files">Fichiers</h2>
 <!-- as in English -->
+<table>
+  <caption>Ce que charge une première visite, en ko</caption>
+  <thead>
+    <tr>
+      <th>Fichier</th>
+      <th style="text-align: end">Poids</th>
+      <th>Part</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Feuille de style</td>
+      <td style="text-align: end">7</td>
+      <td><meter max="200" value="7" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+    </tr>
+    <tr>
+      <td>Police normale</td>
+      <td style="text-align: end">96</td>
+      <td><meter max="200" value="96" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+    </tr>
+    <tr>
+      <td>Police grasse</td>
+      <td style="text-align: end">97</td>
+      <td><meter max="200" value="97" style="inline-size: 20ch" aria-hidden="true"></meter></td>
+    </tr>
+  </tbody>
+</table>
+<p>Presque tout vient des polices. Si c’est trop, <a href="customize.html#font">utilisez la police du système</a>&nbsp;: il ne reste alors que les 7&nbsp;ko.</p>
 
 <h2 id="browsers">Navigateurs</h2>
 <p>Chrome et Edge 125, Firefox 128, Safari 17.5, ou plus récents. Ces versions sont sorties entre mai et juillet 2024. Quelques détails en demandent de plus récentes&nbsp;:</p>
@@ -187,9 +167,18 @@
   <dd>Avant Chrome 134, une jauge affiche le texte qu’elle contient, pas une barre.</dd>
 </dl>
 
+<h2 id="script">Ce qui demande un script</h2>
+<p>Il n’y a pas de JavaScript ici, il manque donc certaines choses. Si vous en avez besoin, ajoutez votre propre script&nbsp;:</p>
+<ul>
+  <li>Des onglets qui se souviennent de votre choix d’une page à l’autre.</li>
+  <li>Un bouton qui copie le code.</li>
+  <li>Un champ de recherche.</li>
+</ul>
+
 <h2 id="access">Clavier et lecteurs d’écran</h2>
 <ul>
   <li>Tout fonctionne au clavier. Votre position se voit à un trait épais sous un lien, un trait plein sous un champ, un double cadre autour d’un bouton.</li>
+  <li>Sur un Mac, Safari saute les liens tant que vous n’avez pas activé l’option dans ses réglages, sous «&nbsp;Avancés&nbsp;».</li>
   <li>Ce qui peut défiler a besoin de <code>tabindex="0"</code>&nbsp;: le code long, les tableaux larges, et le <code>form</code> ou le <code>div</code> d’une longue boîte de dialogue. À ce dernier, ajoutez aussi <code>autofocus</code>, pour qu’il s’ouvre à sa première ligne.</li>
   <li>Les lecteurs d’écran ignorent les signes comme <code>##</code>, <code>&gt;</code> et <code>[+]</code>.</li>
   <li>Le texte a un contraste d’au moins 4,5:1. Les lecteurs qui en demandent plus à leur système le voient en noir et blanc.</li>

@@ -1,0 +1,49 @@
+<title>ブロック · ki.css</title>
+<meta name="description" content="記事の文章の間に置くものを、Markdown と HTML の両方で：コールアウト、コード、表、図、折りたたみ。">
+
+<h1>ブロック</h1>
+<p>記事の文章の間に置くものです。「<a href="text.html">本文</a>」と同じように、HTML の例しかないものは、Markdown ファイルの中に HTML を直接書いてください。</p>
+
+<h2 id="callouts">コールアウト</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>HTML では、タイトルと色を自分で決めることもできます。</p>
+<!-- example: callout-own -->
+<ul>
+  <li>ページに <code>[!NOTE]</code> がそのまま表示されるなら、Markdown ツールにプラグインが必要です。「<a href="text.html#tools">Markdown ツール</a>」を参照してください。</li>
+</ul>
+
+<h2 id="code">コード</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>長い行は横にスクロールします。キーボードでもスクロールできるように、<code>pre</code> に <code>tabindex="0"</code> を付けてください。</li>
+  <li>コードの一部を目立たせるには、<code>mark</code> で囲みます。</li>
+  <li><code>data-language</code> を出力する Markdown ツールは少ないので、言語名が表示されないことがあります。</li>
+</ul>
+
+<h2 id="tables">表</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>幅が広すぎる表は、横にスクロールします。</p>
+<!-- example: table-wide -->
+<ul>
+  <li>数字は右にそろえます。Markdown では <code>---:</code> と書きます。中央にそろえるなら <code>:---:</code> です。</li>
+  <li><code>tabindex="0"</code> を付けると、キーボードでもスクロールできます。</li>
+  <li><code>caption</code> は HTML でしか書けません。</li>
+</ul>
+
+<h2 id="figures">図</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li><code>alt</code> には、画像を見られない読者のために、画像の内容を書きます。</li>
+  <li><code>width</code> と <code>height</code> があると、画像の読み込み中に文章がずれません。</li>
+</ul>
+
+<h2 id="details">折りたたみ</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>中に Markdown を書くときは、<code>summary</code> の後を 1 行空けます。</li>
+</ul>

@@ -1,0 +1,60 @@
+<title>页面 · ki.css</title>
+<meta name="description" content="怎样搭一个页面：页头和页脚、首页、文章列表、文章、带菜单和目录的文档、分栏。">
+
+<h1>页面</h1>
+<p>怎样搭一个页面。示例都来自这个网站，所以每一个都能看到实际的样子。想直接用整个页面，见<a href="start.html#copy">复制我们的页面</a>。</p>
+
+<h2 id="page">页面骨架</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>这就是本页的页头和页脚。你的也要直接放在 <code>body</code> 里。</li>
+  <li>第一项靠左，其余的靠右。</li>
+  <li>页头和页脚里的链接没有下划线，所以每个链接要自成一项：夹在句子里，没人看得出是链接。</li>
+</ul>
+
+<h2 id="home">首页</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>标题用 <code>br</code> 换行：手机上一行放得下 13 个汉字，或者 22 个字母。</li>
+  <li>后面的每个部分都用 <code>h2</code> 开头，就像我们的<a href="../">首页</a>。</li>
+</ul>
+
+<h2 id="posts">文章列表</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>留给日期的位置有十个半角字符宽。</li>
+  <li>每过一年，就多加一个 <code>h2</code> 和一个列表，就像我们的<a href="../blog/">博客</a>。</li>
+</ul>
+
+<h2 id="post">文章</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>文章里可以写什么，见<a href="text.html">正文</a>和<a href="blocks.html">内容块</a>，或者看这篇什么都有的文章：<a href="../blog/markdown.html">一篇文章里的 Markdown</a>。</li>
+  <li>我们文章里的“页面”和“Markdown”标签页，只是为了让你看到源文件。你自己的文章不需要。</li>
+</ul>
+
+<h2 id="docs">文档</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="三个并排的方框：一个窄的，一个宽的，又一个窄的。">
+  <figcaption>宽窗口里的本页：菜单、正文、目录。</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>把 <code>div</code> 直接放在 <code>body</code> 里，跟在 <code>header</code> 后面。</li>
+  <li>菜单要分组时，把组名放进 <code>small</code>，把这组的页面放进同一项里的列表。</li>
+  <li>在手机上，按钮会打开菜单，盖在正文上面。它只显示一个符号 <code>[≡]</code>，所以要给它写 <code>aria-label</code>。</li>
+  <li>窗口至少 37.5rem 宽时显示菜单，至少 44rem 宽时显示目录。菜单和它最长的一项一样宽，剩下的都给目录。窗口够宽时，两栏都是 24 个字母（14 个汉字）宽，更长的项会换行。</li>
+  <li>把目录放在 <code>main</code> 前面，这样用键盘会先走到目录。</li>
+</ul>
+
+<h2 id="columns">分栏</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>每栏至少 16 个字母（9 个汉字）宽。想改的话，在列表上设置 <code>--kicss-column-width</code>。</li>
+</ul>

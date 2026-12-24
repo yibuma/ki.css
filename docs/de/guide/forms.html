@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>Drücke auf „Send“: Die Adresse ist unvollständig. Die Meldung ist zu sehen, solange man im Feld ist oder darauf zeigt.</li>
+  <li>Sie erscheint erst, wenn man das Feld verlassen hat oder das Formular abschicken wollte: Das ist <code>:user-invalid</code>. So gilt keine Adresse als falsch, die noch gar nicht fertig ist.</li>
   <li>Beschränke sie auf eine Zeile und sage, was zu tun ist. Der Platz für die Zeile ist immer da, deshalb verrutscht nichts.</li>
   <li>Dank <code>aria-describedby</code> lesen Screenreader sie vor. Bei einem Fehler, den erst der Server findet, ergänze <code>aria-invalid="true"</code>, wie bei „Title of the report“.</li>
   <li>Der Browser zeigt zusätzlich eine eigene Meldung. <code>novalidate</code> am <code>form</code> schaltet sie ab, aber dann wird das Formular auch mit Fehlern abgeschickt.</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>Nimm <code>progress</code> für etwas, das fertig wird, und <code>meter</code> für einen Stand, der steigt und fällt.</li>
-  <li>In einer Tabelle wird aus <code>meter</code> ein kleines Diagramm, siehe <a href="../blog/0-1-0.html#size">Wie groß es ist</a>.</li>
+  <li>In einer Tabelle wird aus <code>meter</code> ein kleines Diagramm, siehe <a href="reference.html#files">Dateien</a>.</li>
 </ul>

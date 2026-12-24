@@ -1,10 +1,10 @@
 <title>Text · ki.css</title>
-<meta name="description" content="Alles, was in einen Artikel kommt, in Markdown und in HTML: Überschriften, Listen, Zitate, Hinweiskästen, Code, Tabellen, Abbildungen, Fußnoten.">
+<meta name="description" content="Der Text eines Artikels, in Markdown und in HTML: Überschriften, Links und Hervorhebungen, Listen, Zitate, Fußnoten.">
 
 <h1>Text</h1>
-<p>Alles, was in einen Artikel kommt. Schreibe es in Markdown oder in HTML, das Ergebnis ist dasselbe. Wo nur HTML gezeigt wird, hat Markdown dafür keine Schreibweise: Dann kommt das HTML in deine Markdown-Datei. Einen ganzen Artikel findest du unter <a href="../blog/before-you-publish.html">Vor dem Veröffentlichen</a>.</p>
+<p>Der Text eines Artikels. Schreibe ihn in Markdown oder in HTML, das Ergebnis ist dasselbe. Wo nur HTML gezeigt wird, hat Markdown dafür keine Schreibweise: Dann kommt das HTML in deine Markdown-Datei. Hinweiskästen, Code, Tabellen und Bilder stehen unter <a href="blocks.html">Blöcke</a>, ein ganzer Artikel unter <a href="../blog/markdown.html">Markdown in einem Beitrag</a>.</p>
 
-<h2 id="headings">Überschriften</h2>
+<h2 id="headings">Über&shy;schriften</h2>
 <p><small>h1 bis h6, hr</small></p>
 <!-- example: headings -->
 <ul>
@@ -12,11 +12,18 @@
   <li>Lass in HTML das <code>##</code> weg. Das Stylesheet zeichnet es, und Screenreader überspringen es.</li>
 </ul>
 
-<h2 id="words">Links und Hervorhebungen</h2>
+<h2 id="words">Links und Hervor&shy;hebungen</h2>
 <p><small>a, strong, em, del, ins, mark, sub, sup, abbr, small</small></p>
 <!-- example: words -->
 <ul>
   <li>Ein <code>a</code> ohne <code>href</code> steht für eine Seite, die noch nicht geschrieben ist. Es sieht aus wie ein Link, tut aber nichts.</li>
+</ul>
+
+<h3 id="keys">Tasten</h3>
+<p><small>kbd</small></p>
+<!-- example: keys -->
+<ul>
+  <li>Um eine Tastenkombination kommt noch ein gemeinsames <code>kbd</code>.</li>
 </ul>
 
 <h2 id="lists">Listen</h2>
@@ -26,7 +33,7 @@
   <li>Rücke eine verschachtelte Liste in Markdown ein: unter einem Spiegelstrich um zwei Leerzeichen, unter einer Nummer um drei.</li>
 </ul>
 
-<h2 id="tasks">Aufgabenlisten</h2>
+<h3 id="tasks">Aufga&shy;ben&shy;listen</h3>
 <p><small>input type="checkbox" in einem li</small></p>
 <!-- example: tasks -->
 <ul>
@@ -34,7 +41,7 @@
   <li>Ohne <code>disabled</code> lassen sich die Kästchen auf der Seite abhaken.</li>
 </ul>
 
-<h2 id="terms">Begriffe</h2>
+<h3 id="terms">Begriffe</h3>
 <p><small>dl, dt, dd</small></p>
 <!-- example: terms -->
 
@@ -42,62 +49,11 @@
 <p><small>blockquote</small></p>
 <!-- example: quote -->
 
-<h2 id="callouts">Hinweiskästen</h2>
-<p><small>class="markdown-alert markdown-alert-note"</small></p>
-<!-- example: callouts -->
-<p>In HTML kannst du einem Hinweiskasten auch einen eigenen Titel und eine eigene Farbe geben:</p>
-<!-- example: callout-own -->
-<ul>
-  <li>Steht auf deiner Seite <code>[!NOTE]</code>, braucht dein Markdown-Tool ein Plugin, siehe <a href="#tools">Markdown-Tools</a>.</li>
-</ul>
-
-<h2 id="code">Code</h2>
-<p><small>code, pre, data-language</small></p>
-<!-- example: code -->
-<ul>
-  <li>Lange Zeilen lassen sich scrollen. Gib dem <code>pre</code> ein <code>tabindex="0"</code>, dann geht das auch mit der Tastatur.</li>
-  <li>Willst du einen Teil des Codes hervorheben, setze ihn in <code>mark</code>.</li>
-  <li>Nur wenige Markdown-Tools erzeugen <code>data-language</code>, deshalb kann die Sprache dort fehlen.</li>
-</ul>
-
-<h2 id="keys">Tasten</h2>
-<p><small>kbd</small></p>
-<!-- example: keys -->
-<ul>
-  <li>Um eine Tastenkombination kommt noch ein gemeinsames <code>kbd</code>.</li>
-</ul>
-
-<h2 id="tables">Tabellen</h2>
-<p><small>table, caption, th, td</small></p>
-<!-- example: table -->
-<p>Eine zu breite Tabelle lässt sich scrollen:</p>
-<!-- example: table-wide -->
-<ul>
-  <li>Zahlen richtest du rechts aus: in Markdown mit <code>---:</code>. Für die Mitte nimm <code>:---:</code>.</li>
-  <li>Mit <code>tabindex="0"</code> lässt sich die Tabelle auch mit der Tastatur scrollen.</li>
-  <li>Eine <code>caption</code> gibt es nur in HTML.</li>
-</ul>
-
-<h2 id="figures">Abbildungen</h2>
-<p><small>figure, img, figcaption</small></p>
-<!-- example: figure -->
-<ul>
-  <li>Beschreibe in <code>alt</code>, was das Bild zeigt, für alle, die es nicht sehen können.</li>
-  <li>Mit <code>width</code> und <code>height</code> springt der Text nicht, während das Bild lädt.</li>
-</ul>
-
 <h2 id="footnotes">Fußnoten</h2>
 <p><small>data-footnote-ref, data-footnotes, class="footnotes"</small></p>
 <!-- example: footnotes -->
 <ul>
   <li>In Markdown kann der Name ein beliebiges Wort sein, etwa <code>[^font]</code>. Nummeriert wird auf der Seite trotzdem mit 1, 2, 3.</li>
-</ul>
-
-<h2 id="details">Zum Aufklappen</h2>
-<p><small>details, summary</small></p>
-<!-- example: details -->
-<ul>
-  <li>Willst du darin Markdown schreiben, lass nach <code>summary</code> eine Zeile frei.</li>
 </ul>
 
 <h2 id="tools">Markdown-Tools</h2>

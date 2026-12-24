@@ -16,6 +16,6 @@
     "fonts"
   ],
   "scripts": {
-    "dev": "bun scripts/dev.ts"
+    "dev": "bun build.ts"
   }
 }

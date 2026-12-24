@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>Press Send: the address is not complete. The message shows while the reader is in the field or points at it.</li>
+  <li>It waits until the reader has left the field, or tried to send the form: that is <code>:user-invalid</code>. So nobody is told that an address is wrong while still writing it.</li>
   <li>Keep it to one line, and say what to do. The line is always there, so nothing moves.</li>
   <li><code>aria-describedby</code> lets screen readers read it. For an error the server finds, add <code>aria-invalid="true"</code>, as on the title.</li>
   <li>The browser adds a message of its own. <code>novalidate</code> on the <code>form</code> stops it, but then errors are sent too.</li>
@@ -101,5 +102,5 @@
 <!-- example: bars -->
 <ul>
   <li>Use <code>progress</code> for something that gets done, <code>meter</code> for a level that goes up and down.</li>
-  <li>In a table, <code>meter</code> makes a small chart: see <a href="../blog/0-1-0.html#size">How big it is</a>.</li>
+  <li>In a table, <code>meter</code> makes a small chart: see <a href="reference.html#files">Files</a>.</li>
 </ul>

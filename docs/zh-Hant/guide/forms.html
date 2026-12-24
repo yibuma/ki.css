@@ -37,6 +37,7 @@
 <!-- example: errors -->
 <ul>
   <li>按下「Send」看看：電子郵件地址不完整。讀者正在填這個欄位，或把滑鼠移到上面時，訊息就會出現。</li>
+  <li>讀者離開欄位，或是試著送出表單之後，才會顯示錯誤：靠的是 <code>:user-invalid</code>。所以，沒有人會在地址還沒打完時，就先被說寫錯了。</li>
   <li>訊息只寫一行，告訴讀者該怎麼做。這一行的位置一直都留著，所以畫面不會跳動。</li>
   <li>有了 <code>aria-describedby</code>，螢幕閱讀器才會唸出訊息。伺服器檢查出來的錯誤，要加上 <code>aria-invalid="true"</code>，就像範例裡的「Title of the report」欄位。</li>
   <li>瀏覽器還會顯示它自己的訊息。在 <code>form</code> 加上 <code>novalidate</code> 可以關掉，但這樣有錯也會照樣送出。</li>
@@ -60,5 +61,5 @@
 <!-- example: bars -->
 <ul>
   <li>會逐步完成的事用 <code>progress</code>，時高時低的數值用 <code>meter</code>。</li>
-  <li>在表格裡，<code>meter</code> 就是一張小圖表：請見<a href="../blog/0-1-0.html#size">檔案有多大</a>。</li>
+  <li>在表格裡，<code>meter</code> 就是一張小圖表：請見<a href="reference.html#files">檔案</a>。</li>
 </ul>

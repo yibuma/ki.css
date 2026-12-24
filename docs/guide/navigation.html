@@ -1,0 +1,93 @@
+<title>Navigation · ki.css</title>
+<meta name="description" content="How readers find their way: which navigation to use, contents, breadcrumb, tabs, drop-down.">
+
+<h1>Navigation</h1>
+<p>How readers find their way. The examples are parts of this site, so you can see each one at work. The header and the menu are in <a href="pages.html">Pages</a>.</p>
+
+<h2 id="navigation">Which navigation</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>To show</th>
+      <th>Use</th>
+      <th>For example</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>The parts of the site</td>
+      <td>Header</td>
+      <td>Docs and Blog, above</td>
+    </tr>
+    <tr>
+      <td>The pages of one part</td>
+      <td>Menu</td>
+      <td>Text, Blocks, Forms</td>
+    </tr>
+    <tr>
+      <td>The headings of a page</td>
+      <td>Contents</td>
+      <td>On the right, if it fits</td>
+    </tr>
+    <tr>
+      <td>The way back up</td>
+      <td>Breadcrumb</td>
+      <td><a href="../blog/markdown.html">On each post</a></td>
+    </tr>
+    <tr>
+      <td>A choice</td>
+      <td>Drop-down</td>
+      <td>The language, above</td>
+    </tr>
+    <tr>
+      <td>Views of one thing</td>
+      <td>Tabs</td>
+      <td><a href="start.html#get">Bun, Files</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> marks the page you are on, in bold.</li>
+  <li>On the other pages of a part, mark the link to that part with <code>aria-current="true"</code>, as Docs is above.</li>
+  <li>A menu that is always there needs no breadcrumb. That is why these docs have none.</li>
+</ul>
+
+<h2 id="contents">Contents</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>Leave out the <code>##</code>: the stylesheet draws it.</li>
+  <li>Put deeper headings in a list of their own, inside the item above them. The stylesheet indents them.</li>
+  <li>Only Chrome marks the section you are reading.</li>
+  <li>A long post can have them too, <a href="../blog/markdown.html">after the first lines</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Breadcrumb</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Put it above the <code>h1</code>. The last item is the page itself and needs no link.</li>
+</ul>
+
+<h2 id="tabs">Tabs</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Tabs that switch a part of the page are radio buttons:</p>
+<!-- example: tabs-panels -->
+<p>Tabs that lead to pages are links:</p>
+<!-- example: tabs -->
+<ul>
+  <li>For each tab, write a radio button, its <code>label</code> and a <code>div</code>, in this order. Check the first one.</li>
+  <li>The <code>name</code> is the same for the whole group. Each <code>id</code> is there once on the page.</li>
+  <li>Keep the labels short: a row that is too long wraps. A row of links scrolls instead.</li>
+  <li>No script is needed: one radio button is checked at a time, and the stylesheet shows only the <code>div</code> after it. The arrow keys lead to the next.</li>
+</ul>
+
+<h2 id="dropdown">Drop-down</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>In a header, put it after the <code>nav</code>.</li>
+  <li><code>popovertarget</code> names the <code>id</code> of the list. The browser opens it; <kbd>Esc</kbd> closes it, and so does a click elsewhere.</li>
+  <li>Two letters say little. Add the word in <code>aria-label</code>, and keep the letters in it, so that voice control finds the button.</li>
+  <li>Write each language in its own words, with <code>lang</code> and <code>hreflang</code>.</li>
+</ul>

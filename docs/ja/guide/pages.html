@@ -1,0 +1,60 @@
+<title>ページ · ki.css</title>
+<meta name="description" content="ページの組み立て方：ヘッダーとフッター、トップページ、記事の一覧、記事、メニューと目次の付いたドキュメント、段組み。">
+
+<h1>ページ</h1>
+<p>ページの組み立て方です。例はどれもこのサイトの一部なので、実際に動いているところを見られます。できあがったページから始めるなら、「<a href="start.html#copy">ページを丸ごとコピー</a>」を参照してください。</p>
+
+<h2 id="page">ページの骨組み</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>上のコードは、このページのヘッダーとフッターです。自分のサイトでも、<code>body</code> の直下に置いてください。</li>
+  <li>最初の項目は左に、残りは右に並びます。</li>
+  <li>ヘッダーとフッターのリンクには下線が付きません。文の中ではリンクだと気づかれないので、1 つずつ独立した項目にします。</li>
+</ul>
+
+<h2 id="home">トップページ</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>タイトルは <code>br</code> で改行します。スマートフォンの 1 行に入るのは、全角で 13 文字、半角で 22 文字です。</li>
+  <li>その後の各部分は、このサイトの<a href="../">トップページ</a>のように <code>h2</code> で始めます。</li>
+</ul>
+
+<h2 id="posts">記事の一覧</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>日付の幅は、半角 10 文字分です。</li>
+  <li>年が変わるごとに、このサイトの<a href="../blog/">ブログ</a>のように、<code>h2</code> とリストを 1 つずつ増やします。</li>
+</ul>
+
+<h2 id="post">記事</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>記事に書けるものは「<a href="text.html">本文</a>」と「<a href="blocks.html">ブロック</a>」を参照してください。すべてを使った例は「<a href="../blog/markdown.html">一つの記事で見る Markdown</a>」です。</li>
+  <li>このサイトの記事にある「ページ」と「Markdown」のタブは、元のファイルを見せるためのものです。自分の記事には必要ありません。</li>
+</ul>
+
+<h2 id="docs">ドキュメント</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="横に並んだ 3 つの枠。左から、狭い枠、広い枠、狭い枠。">
+  <figcaption>広いウィンドウで見たこのページ。左から、メニュー、本文、目次。</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li><code>div</code> は、<code>body</code> の直下で <code>header</code> の後に置きます。</li>
+  <li>メニューをグループに分けるには、グループの名前を <code>small</code> に入れ、同じ項目の中にページのリストを書きます。</li>
+  <li>スマートフォンでは、ボタンを押すとメニューが本文に重なって開きます。ボタンには記号 <code>[≡]</code> しか表示されないので、<code>aria-label</code> を付けてください。</li>
+  <li>メニューはウィンドウの幅が 37.5rem 以上、目次は 44rem 以上のときに表示されます。メニューの幅はいちばん長い項目で決まり、残りが目次の幅になります。広いウィンドウでは、どちらの幅も全角 14 文字分（半角 24 文字分）で、それより長い項目は折り返します。</li>
+  <li>目次は <code>main</code> より前に書きます。キーボードで操作するときに、先に目次へ移れるようにするためです。</li>
+</ul>
+
+<h2 id="columns">段組み</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>1 段の幅は、最小で全角 9 文字分（半角 16 文字分）です。変えるには、リストに <code>--kicss-column-width</code> を指定します。</li>
+</ul>

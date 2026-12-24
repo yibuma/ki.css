@@ -24,10 +24,7 @@
   </div>
 </div>
 
-<h2 id="try">试一试</h2>
-<p>这些都没有用到脚本。不信的话，关掉 JavaScript 再试。</p>
-
-<h3 id="colors">浅色、深色、高对比度</h3>
+<h2 id="colors">浅色、深色、高对比度</h2>
 <p>页面会跟随读者的系统设置。在这里可以切换：</p>
 <div class="kicss-tabs" role="group" aria-label="颜色">
   <input type="radio" name="colors" id="colors-light" checked><label for="colors-light">浅色</label>
@@ -43,28 +40,6 @@
     <!-- as in English -->
   </div>
 </div>
-
-<h3 id="form">自带校验的表单</h3>
-<p>点“Send”试试：邮箱地址不完整。这个表单只供试用，不会发送任何内容。</p>
-<!-- as in English -->
-
-<h3 id="dialog">对话框</h3>
-<p>点按钮打开，按 <kbd>Esc</kbd> 关闭。</p>
-<p><button type="button" commandfor="hello" command="show-modal" popovertarget="hello">打开</button></p>
-<dialog id="hello" popover closedby="any" aria-labelledby="hello-title">
-  <h2 id="hello-title">你好</h2>
-  <div>
-    <p>这是浏览器自己打开的。原理见<a href="blog/no-javascript.html">不用 JavaScript 的标签页、菜单和对话框</a>。</p>
-    <button type="button" commandfor="hello" command="close" popovertarget="hello" popovertargetaction="hide" autofocus>关闭</button>
-  </div>
-</dialog>
-
-<h2 id="blog">博客文章</h2>
-<ul class="kicss-posts">
-  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/before-you-publish.html">发布之前</a></li>
-  <li><time datetime="2026-12-22">2026-12-22</time> <a href="blog/no-javascript.html">不用 JavaScript 的标签页、菜单和对话框</a></li>
-  <li><time datetime="2026-12-21">2026-12-21</time> <a href="blog/0-1-0.html">ki.css 0.1.0，第一个版本</a></li>
-</ul>
 
 <h2 id="take">拿去用</h2>
 <p>这个网站本身就是演示。每个页面都是纯 HTML，用的是同一份样式表：<a href="guide/start.html#copy">复制我们的页面</a>，换上你自己的文字。</p>

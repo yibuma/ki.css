@@ -1,0 +1,93 @@
+<title>Navegación · ki.css</title>
+<meta name="description" content="Cómo orientarse en el sitio: qué navegación usar, índice, migas de pan, pestañas y menú desplegable.">
+
+<h1>Navegación</h1>
+<p>Para que nadie se pierda en tu sitio. Los ejemplos son partes de este sitio, así que puedes ver cada uno en acción. La cabecera y el menú están en <a href="pages.html">Páginas</a>.</p>
+
+<h2 id="navigation">Qué navegación usar</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Para mostrar</th>
+      <th>Usa</th>
+      <th>Por ejemplo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Partes del sitio</td>
+      <td>Cabecera</td>
+      <td>Documentación y Blog, arriba</td>
+    </tr>
+    <tr>
+      <td>Sus páginas</td>
+      <td>Menú</td>
+      <td>Texto, Bloques, Formularios</td>
+    </tr>
+    <tr>
+      <td>Encabezados</td>
+      <td>Índice</td>
+      <td>A la derecha, si cabe</td>
+    </tr>
+    <tr>
+      <td>Camino de vuelta</td>
+      <td>Migas de pan</td>
+      <td><a href="../blog/markdown.html">En cada entrada</a></td>
+    </tr>
+    <tr>
+      <td>Opciones</td>
+      <td>Menú desplegable</td>
+      <td>El idioma, arriba</td>
+    </tr>
+    <tr>
+      <td>Distintas vistas</td>
+      <td>Pestañas</td>
+      <td><a href="start.html#get">Bun, Archivos</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> marca en negrita la página en la que estás.</li>
+  <li>En las demás páginas de una parte, marca el enlace a esa parte con <code>aria-current="true"</code>, como “Documentación”, arriba.</li>
+  <li>Un menú que siempre está a la vista no necesita migas de pan. Por eso esta documentación no las tiene.</li>
+</ul>
+
+<h2 id="contents">Índice</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>No escribas <code>##</code>: lo dibuja la hoja de estilos.</li>
+  <li>Pon los encabezados de niveles inferiores en una lista propia, dentro del elemento anterior. La hoja de estilos les añade sangría.</li>
+  <li>Solo Chrome marca la sección que estás leyendo.</li>
+  <li>Una entrada larga también puede llevar índice, <a href="../blog/markdown.html">después de las primeras líneas</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Migas de pan</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Ponlas encima del <code>h1</code>. El último elemento es la propia página y no necesita enlace.</li>
+</ul>
+
+<h2 id="tabs">Pestañas</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Las pestañas que cambian una parte de la página son botones de radio:</p>
+<!-- example: tabs-panels -->
+<p>Las pestañas que llevan a otras páginas son enlaces:</p>
+<!-- example: tabs -->
+<ul>
+  <li>Para cada pestaña, escribe un botón de radio, su <code>label</code> y un <code>div</code>, en ese orden. Deja marcado el primero.</li>
+  <li>El <code>name</code> es el mismo para todo el grupo. Cada <code>id</code> aparece una sola vez en la página.</li>
+  <li>Usa nombres cortos: una fila demasiado larga ocupa varias líneas. Una fila de enlaces, en cambio, se desplaza en horizontal.</li>
+  <li>No hace falta ningún script: solo hay un botón de radio marcado a la vez, y la hoja de estilos muestra solo el <code>div</code> que lo sigue. Las flechas del teclado llevan al siguiente.</li>
+</ul>
+
+<h2 id="dropdown">Menú desplegable</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>En una cabecera, ponlo después del <code>nav</code>.</li>
+  <li><code>popovertarget</code> indica el <code>id</code> de la lista. La abre el navegador; se cierra con <kbd>Esc</kbd> o con un clic en otra parte.</li>
+  <li>Dos letras dicen poco. Añade la palabra en <code>aria-label</code> y pon ahí también las letras, para que el control por voz encuentre el botón.</li>
+  <li>Escribe el nombre de cada idioma en ese mismo idioma, con <code>lang</code> y <code>hreflang</code>.</li>
+</ul>

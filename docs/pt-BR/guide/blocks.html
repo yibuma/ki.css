@@ -1,0 +1,49 @@
+<title>Blocos · ki.css</title>
+<meta name="description" content="O que se destaca do texto de um artigo, em Markdown e em HTML: caixas de aviso, código, tabelas, figuras, blocos recolhíveis.">
+
+<h1>Blocos</h1>
+<p>O que se destaca do texto de um artigo. Como em <a href="text.html">Texto</a>, quando só aparece HTML, escreva o HTML direto no seu arquivo Markdown.</p>
+
+<h2 id="callouts">Caixas de aviso</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>Em HTML, você também pode escolher o título e a cor:</p>
+<!-- example: callout-own -->
+<ul>
+  <li>Se aparece <code>[!NOTE]</code> na sua página, falta um plugin na sua ferramenta de Markdown: veja <a href="text.html#tools">Ferramentas de Markdown</a>.</li>
+</ul>
+
+<h2 id="code">Código</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>Linhas longas rolam para o lado. Com <code>tabindex="0"</code> no <code>pre</code>, dá para rolar com o teclado também.</li>
+  <li>Para destacar um trecho do código, coloque-o em <code>mark</code>.</li>
+  <li>Poucas ferramentas de Markdown geram <code>data-language</code>, então a linguagem pode não aparecer.</li>
+</ul>
+
+<h2 id="tables">Tabelas</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>Uma tabela larga demais rola para o lado:</p>
+<!-- example: table-wide -->
+<ul>
+  <li>Alinhe os números à direita, com <code>---:</code> em Markdown. Para centralizar, use <code>:---:</code>.</li>
+  <li>Com <code>tabindex="0"</code>, a tabela também rola com o teclado.</li>
+  <li>Só o HTML tem <code>caption</code>.</li>
+</ul>
+
+<h2 id="figures">Figuras</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>Em <code>alt</code>, diga o que a imagem mostra, para quem não pode vê-la.</li>
+  <li><code>width</code> e <code>height</code> evitam que o texto pule enquanto a imagem carrega.</li>
+</ul>
+
+<h2 id="details">Blocos recolhíveis</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>Para escrever Markdown dentro deles, deixe uma linha em branco depois de <code>summary</code>.</li>
+</ul>

@@ -1,0 +1,60 @@
+<title>Pages · ki.css</title>
+<meta name="description" content="Assembler une page&nbsp;: en-tête et pied de page, page d’accueil, liste d’articles, article, documentation avec menu et sommaire, colonnes.">
+
+<h1>Pages</h1>
+<p>Comment assembler une page. Les exemples viennent de ce site, vous pouvez donc voir chacun à l’œuvre. Pour reprendre une page entière, consultez <a href="start.html#copy">Copier une de nos pages</a>.</p>
+
+<h2 id="page">La page</h2>
+<p><small>header, main, footer</small></p>
+<!-- as in English -->
+<ul>
+  <li>Voici l’en-tête et le pied de page de ce site. Placez aussi les vôtres directement dans <code>body</code>.</li>
+  <li>Le premier élément va à gauche, les autres à droite.</li>
+  <li>Les liens n’y sont pas soulignés. Donnez à chacun son propre élément&nbsp;: au milieu d’une phrase, personne ne les verrait.</li>
+</ul>
+
+<h2 id="home">Page d’accueil</h2>
+<p><small>class="kicss-hero"</small></p>
+<!-- example: hero -->
+<ul>
+  <li>Coupez le titre avec <code>br</code>&nbsp;: à cette taille, un téléphone affiche 22&nbsp;caractères par ligne.</li>
+  <li>Ensuite, commencez chaque partie par un <code>h2</code>, comme sur notre <a href="../">page d’accueil</a>.</li>
+</ul>
+
+<h2 id="posts">Liste d’articles</h2>
+<p><small>class="kicss-posts"</small></p>
+<!-- example: posts -->
+<ul>
+  <li>La colonne des dates fait dix caractères de large.</li>
+  <li>Chaque année, ajoutez un <code>h2</code> et une liste, comme sur notre <a href="../blog/">blog</a>.</li>
+</ul>
+
+<h2 id="post">Article</h2>
+<p><small>article, time, small</small></p>
+<!-- example: post -->
+<ul>
+  <li>Pour son contenu, consultez <a href="text.html">Texte</a> et <a href="blocks.html">Blocs</a>, ou un article qui réunit le tout&nbsp;: <a href="../blog/markdown.html">Markdown en un article</a>.</li>
+  <li>Les onglets «&nbsp;Page&nbsp;» et «&nbsp;Markdown&nbsp;» de nos articles ne servent qu’à vous montrer la source. Les vôtres n’en ont pas besoin.</li>
+</ul>
+
+<h2 id="docs">Documen&shy;tation</h2>
+<p><small>class="kicss-docs", kicss-docs-nav, kicss-docs-toggle, kicss-toc</small></p>
+<figure>
+  <img src="../assets/docs-layout.svg" width="600" height="240" alt="Trois cadres côte à côte&nbsp;: un étroit, un large et un autre étroit.">
+  <figcaption>Cette page dans une fenêtre large&nbsp;: le menu, le texte, le sommaire.</figcaption>
+</figure>
+<!-- as in English -->
+<ul>
+  <li>Placez le <code>div</code> directement dans <code>body</code>, après le <code>header</code>.</li>
+  <li>Pour former un groupe dans le menu, mettez son nom dans <code>small</code> et ses pages dans une liste, à l’intérieur du même élément.</li>
+  <li>Sur un téléphone, le bouton ouvre le menu par-dessus le texte. Il n’affiche qu’un signe, <code>[≡]</code>&nbsp;: donnez-lui donc un <code>aria-label</code>.</li>
+  <li>Le menu apparaît dans une fenêtre d’au moins 37.5rem de large, le sommaire à partir de 44rem. Le menu est aussi large que son entrée la plus longue, et le sommaire prend ce qui reste. Dans une fenêtre large, chacun occupe 24&nbsp;caractères&nbsp;; une entrée plus longue passe à la ligne.</li>
+  <li>Gardez le sommaire avant <code>main</code>, pour que le clavier l’atteigne en premier.</li>
+</ul>
+
+<h2 id="columns">Colonnes</h2>
+<p><small>class="kicss-columns", --kicss-column-width</small></p>
+<!-- example: columns -->
+<ul>
+  <li>Une colonne fait au moins 16&nbsp;caractères de large. Pour changer cela, définissez <code>--kicss-column-width</code> sur la liste.</li>
+</ul>

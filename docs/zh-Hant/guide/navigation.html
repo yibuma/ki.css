@@ -1,0 +1,93 @@
+<title>導覽 · ki.css</title>
+<meta name="description" content="讀者怎樣找到想去的地方：該用哪種導覽、目錄、麵包屑導覽、頁籤、下拉式選單。">
+
+<h1>導覽</h1>
+<p>讀者怎樣找到想去的地方。範例都取自這個網站，所以每一個都看得到實際的樣子。頁首和選單請見<a href="pages.html">頁面</a>。</p>
+
+<h2 id="navigation">該用哪種導覽</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>要呈現的內容</th>
+      <th>使用</th>
+      <th>例子</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>網站的各個部分</td>
+      <td>頁首</td>
+      <td>上方的「文件」和「部落格」</td>
+    </tr>
+    <tr>
+      <td>同一部分的各個頁面</td>
+      <td>選單</td>
+      <td>內文、內容區塊、表單</td>
+    </tr>
+    <tr>
+      <td>同一頁的各個標題</td>
+      <td>目錄</td>
+      <td>放得下的話，就在右側</td>
+    </tr>
+    <tr>
+      <td>回上一層的路</td>
+      <td>麵包屑導覽</td>
+      <td><a href="../blog/markdown.html">每篇文章都有</a></td>
+    </tr>
+    <tr>
+      <td>多選一</td>
+      <td>下拉式選單</td>
+      <td>上方的語言選單</td>
+    </tr>
+    <tr>
+      <td>同一件事的不同樣貌</td>
+      <td>頁籤</td>
+      <td><a href="start.html#get">Bun、檔案</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> 會把目前所在的頁面標成粗體。</li>
+  <li>在同一部分的其他頁面上，用 <code>aria-current="true"</code> 標出通往這個部分的連結，就像上方的「文件」。</li>
+  <li>選單一直都在的話，就不需要麵包屑導覽。這份文件沒有放，就是這個原因。</li>
+</ul>
+
+<h2 id="contents">目錄</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>不用寫 <code>##</code>：樣式表會畫上去。</li>
+  <li>下一層的標題要另外放進一份清單，寫在上一層的項目裡。樣式表會自動縮排。</li>
+  <li>只有 Chrome 會標出你正在讀的部分。</li>
+  <li>長文章也可以有目錄，<a href="../blog/markdown.html">放在開頭幾行之後</a>。</li>
+</ul>
+
+<h2 id="breadcrumb">麵包屑導覽</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>放在 <code>h1</code> 上方。最後一項就是頁面本身，不需要連結。</li>
+</ul>
+
+<h2 id="tabs">頁籤</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>切換頁面局部內容的頁籤，用單選按鈕來做：</p>
+<!-- example: tabs-panels -->
+<p>通往其他頁面的頁籤，用連結來做：</p>
+<!-- example: tabs -->
+<ul>
+  <li>每個頁籤依序寫一個單選按鈕、它的 <code>label</code> 和一個 <code>div</code>，並預先選取第一個按鈕。</li>
+  <li>整組共用同一個 <code>name</code>。每個 <code>id</code> 在頁面上只能出現一次。</li>
+  <li>頁籤上的字要簡短：一行放不下就會換行。用連結做的頁籤不會換行，而是可以捲動。</li>
+  <li>不需要 JavaScript：一次只會選取一個單選按鈕，樣式表只顯示它後面的 <code>div</code>。按方向鍵可以切換到下一個。</li>
+</ul>
+
+<h2 id="dropdown">下拉式選單</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>在頁首裡，把它放在 <code>nav</code> 後面。</li>
+  <li><code>popovertarget</code> 填的是清單的 <code>id</code>。瀏覽器會打開它；按 <kbd>Esc</kbd> 就會關閉，點別的地方也會。</li>
+  <li>光看兩個字母，看不出是什麼。在 <code>aria-label</code> 裡補上完整的詞，並保留那兩個字母，語音控制才找得到按鈕。</li>
+  <li>每種語言的名稱都用它自己的文字寫，並加上 <code>lang</code> 和 <code>hreflang</code>。</li>
+</ul>

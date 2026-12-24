@@ -1,0 +1,93 @@
+<title>ナビゲーション · ki.css</title>
+<meta name="description" content="読者が行きたい場所を見つける方法：ナビゲーションの選び方、目次、パンくずリスト、タブ、ドロップダウン。">
+
+<h1>ナビゲーション</h1>
+<p>読者が行きたい場所を見つけるためのものです。例はどれもこのサイトの一部なので、実際に動いているところを見られます。ヘッダーとメニューは「<a href="pages.html">ページ</a>」を参照してください。</p>
+
+<h2 id="navigation">ナビゲーションの選び方</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>見せたいもの</th>
+      <th>使うもの</th>
+      <th>例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>サイトの各セクション</td>
+      <td>ヘッダー</td>
+      <td>上部の「ドキュメント」と「ブログ」</td>
+    </tr>
+    <tr>
+      <td>セクション内のページ</td>
+      <td>メニュー</td>
+      <td>本文、ブロック、フォーム</td>
+    </tr>
+    <tr>
+      <td>ページ内の見出し</td>
+      <td>目次</td>
+      <td>右側（幅があるとき）</td>
+    </tr>
+    <tr>
+      <td>上の階層への戻り道</td>
+      <td>パンくずリスト</td>
+      <td><a href="../blog/markdown.html">ブログの各記事</a></td>
+    </tr>
+    <tr>
+      <td>選択肢</td>
+      <td>ドロップダウン</td>
+      <td>上部の言語</td>
+    </tr>
+    <tr>
+      <td>同じ内容の別の見せ方</td>
+      <td>タブ</td>
+      <td><a href="start.html#get">Bun、ファイル</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li>今いるページへのリンクに <code>aria-current="page"</code> を付けると、太字になります。</li>
+  <li>同じセクションのほかのページでは、そのセクションへのリンクに <code>aria-current="true"</code> を付けます。ページ上部の「ドキュメント」がその例です。</li>
+  <li>メニューがいつも見えているなら、パンくずリストは要りません。このドキュメントにないのは、そのためです。</li>
+</ul>
+
+<h2 id="contents">目次</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li><code>##</code> は書きません。スタイルシートが付けます。</li>
+  <li>下の階層の見出しは、上の階層の項目の中に、別のリストとして書きます。スタイルシートが字下げします。</li>
+  <li>今読んでいるところが太字になるのは、Chrome だけです。</li>
+  <li>長い記事なら、<a href="../blog/markdown.html">最初の数行の後</a>に目次を置くこともできます。</li>
+</ul>
+
+<h2 id="breadcrumb">パンくずリスト</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li><code>h1</code> の上に置きます。最後の項目はそのページ自身なので、リンクは要りません。</li>
+</ul>
+
+<h2 id="tabs">タブ</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>ページの一部を切り替えるタブは、ラジオボタンで作ります。</p>
+<!-- example: tabs-panels -->
+<p>別のページへ移るタブは、リンクで作ります。</p>
+<!-- example: tabs -->
+<ul>
+  <li>タブごとに、ラジオボタン、その <code>label</code>、<code>div</code> をこの順に書きます。最初のラジオボタンは、選択済みにします。</li>
+  <li><code>name</code> は、グループ全体で同じにします。<code>id</code> は、ページの中で重複しないようにします。</li>
+  <li>ラベルは短くします。全体が 1 行に入らないと、折り返されます。リンクのタブは折り返されず、横にスクロールします。</li>
+  <li>スクリプトは要りません。選択できるラジオボタンは一度に 1 つだけで、スタイルシートはその後の <code>div</code> だけを表示します。矢印キーで次のタブへ移れます。</li>
+</ul>
+
+<h2 id="dropdown">ドロップダウン</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>ヘッダーでは、<code>nav</code> の後に置きます。</li>
+  <li><code>popovertarget</code> には、リストの <code>id</code> を書きます。開くのはブラウザーです。<kbd>Esc</kbd> を押すか、ほかの場所をクリックすると閉じます。</li>
+  <li>「EN」の 2 文字だけでは、何のボタンか伝わりません。<code>aria-label</code> で言葉を補い、その 2 文字も含めます。音声操作でボタンを見つけられるようにするためです。</li>
+  <li>言語の名前はその言語で書き、<code>lang</code> と <code>hreflang</code> を付けます。</li>
+</ul>

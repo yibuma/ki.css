@@ -1,0 +1,49 @@
+<title>Blöcke · ki.css</title>
+<meta name="description" content="Was sich in einem Artikel vom Text abhebt, in Markdown und in HTML: Hinweiskästen, Code, Tabellen, Abbildungen, Text zum Aufklappen.">
+
+<h1>Blöcke</h1>
+<p>Was sich in einem Artikel vom Text abhebt. Wie bei <a href="text.html">Text</a> gilt: Wo nur HTML gezeigt wird, kommt das HTML in deine Markdown-Datei.</p>
+
+<h2 id="callouts">Hinweis&shy;kästen</h2>
+<p><small>class="markdown-alert markdown-alert-note"</small></p>
+<!-- example: callouts -->
+<p>In HTML kannst du einem Hinweiskasten auch einen eigenen Titel und eine eigene Farbe geben:</p>
+<!-- example: callout-own -->
+<ul>
+  <li>Steht auf deiner Seite <code>[!NOTE]</code>, braucht dein Markdown-Tool ein Plugin, siehe <a href="text.html#tools">Markdown-Tools</a>.</li>
+</ul>
+
+<h2 id="code">Code</h2>
+<p><small>code, pre, data-language</small></p>
+<!-- example: code -->
+<ul>
+  <li>Lange Zeilen lassen sich scrollen. Gib dem <code>pre</code> ein <code>tabindex="0"</code>, dann geht das auch mit der Tastatur.</li>
+  <li>Willst du einen Teil des Codes hervorheben, setze ihn in <code>mark</code>.</li>
+  <li>Nur wenige Markdown-Tools erzeugen <code>data-language</code>, deshalb kann die Sprache dort fehlen.</li>
+</ul>
+
+<h2 id="tables">Tabellen</h2>
+<p><small>table, caption, th, td</small></p>
+<!-- example: table -->
+<p>Eine zu breite Tabelle lässt sich scrollen:</p>
+<!-- example: table-wide -->
+<ul>
+  <li>Zahlen richtest du rechts aus: in Markdown mit <code>---:</code>. Für die Mitte nimm <code>:---:</code>.</li>
+  <li>Mit <code>tabindex="0"</code> lässt sich die Tabelle auch mit der Tastatur scrollen.</li>
+  <li>Eine <code>caption</code> gibt es nur in HTML.</li>
+</ul>
+
+<h2 id="figures">Abbildungen</h2>
+<p><small>figure, img, figcaption</small></p>
+<!-- example: figure -->
+<ul>
+  <li>Beschreibe in <code>alt</code>, was das Bild zeigt, für alle, die es nicht sehen können.</li>
+  <li>Mit <code>width</code> und <code>height</code> springt der Text nicht, während das Bild lädt.</li>
+</ul>
+
+<h2 id="details">Zum Aufklappen</h2>
+<p><small>details, summary</small></p>
+<!-- example: details -->
+<ul>
+  <li>Willst du darin Markdown schreiben, lass nach <code>summary</code> eine Zeile frei.</li>
+</ul>

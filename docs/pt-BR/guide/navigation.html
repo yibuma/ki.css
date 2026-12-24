@@ -1,0 +1,93 @@
+<title>Navegação · ki.css</title>
+<meta name="description" content="Como quem lê se orienta: qual navegação usar, sumário, trilha de navegação, abas, menu suspenso.">
+
+<h1>Navegação</h1>
+<p>Para que ninguém se perca no seu site. Os exemplos são partes deste site, então dá para ver cada um em uso. O cabeçalho e o menu estão em <a href="pages.html">Páginas</a>.</p>
+
+<h2 id="navigation">Qual navegação usar</h2>
+<table tabindex="0">
+  <thead>
+    <tr>
+      <th>Para mostrar</th>
+      <th>Use</th>
+      <th>Por exemplo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Seções do site</td>
+      <td>Cabeçalho</td>
+      <td>Documentação e Blog</td>
+    </tr>
+    <tr>
+      <td>Páginas da seção</td>
+      <td>Menu</td>
+      <td>Texto, Blocos, Formulários</td>
+    </tr>
+    <tr>
+      <td>Títulos da página</td>
+      <td>Sumário</td>
+      <td>À direita, se couber</td>
+    </tr>
+    <tr>
+      <td>Caminho de volta</td>
+      <td>Trilha de navegação</td>
+      <td><a href="../blog/markdown.html">Em cada post</a></td>
+    </tr>
+    <tr>
+      <td>Uma escolha</td>
+      <td>Menu suspenso</td>
+      <td>O idioma, acima</td>
+    </tr>
+    <tr>
+      <td>Formas de ver algo</td>
+      <td>Abas</td>
+      <td><a href="start.html#get">Bun, Arquivos</a></td>
+    </tr>
+  </tbody>
+</table>
+<ul>
+  <li><code>aria-current="page"</code> marca em negrito a página em que você está.</li>
+  <li>Nas outras páginas de uma seção, marque o link dessa seção com <code>aria-current="true"</code>, como em “Documentação”, acima.</li>
+  <li>Um menu sempre visível dispensa a trilha de navegação. Por isso esta documentação não tem nenhuma.</li>
+</ul>
+
+<h2 id="contents">Sumário</h2>
+<p><small>class="kicss-toc"</small></p>
+<!-- example: toc -->
+<ul>
+  <li>Deixe o <code>##</code> de fora: quem o desenha é a folha de estilos.</li>
+  <li>Coloque os títulos de nível inferior em uma lista própria, dentro do item acima deles. A folha de estilos faz o recuo.</li>
+  <li>Só o Chrome marca a parte que você está lendo.</li>
+  <li>Um post longo também pode ter sumário, <a href="../blog/markdown.html">depois das primeiras linhas</a>.</li>
+</ul>
+
+<h2 id="breadcrumb">Trilha de navegação</h2>
+<p><small>class="kicss-breadcrumb"</small></p>
+<!-- example: breadcrumb -->
+<ul>
+  <li>Coloque-a acima do <code>h1</code>. O último item é a própria página e não precisa de link.</li>
+</ul>
+
+<h2 id="tabs">Abas</h2>
+<p><small>class="kicss-tabs"</small></p>
+<p>Abas que trocam uma parte da página são botões de opção:</p>
+<!-- example: tabs-panels -->
+<p>Abas que levam a outras páginas são links:</p>
+<!-- example: tabs -->
+<ul>
+  <li>Para cada aba, escreva um botão de opção, o <code>label</code> dele e uma <code>div</code>, nesta ordem. Deixe o primeiro marcado.</li>
+  <li>O <code>name</code> é o mesmo para o grupo todo. Cada <code>id</code> aparece só uma vez na página.</li>
+  <li>Use rótulos curtos: uma fileira longa demais quebra em duas. Já uma fileira de links rola para o lado.</li>
+  <li>Não é preciso script: só um botão de opção fica marcado por vez, e a folha de estilos mostra apenas a <code>div</code> que vem depois dele. As setas do teclado levam ao próximo.</li>
+</ul>
+
+<h2 id="dropdown">Menu suspenso</h2>
+<p><small>class="kicss-dropdown", popover</small></p>
+<!-- example: dropdown -->
+<ul>
+  <li>No cabeçalho, coloque-o depois do <code>nav</code>.</li>
+  <li><code>popovertarget</code> indica o <code>id</code> da lista. Quem a abre é o navegador; <kbd>Esc</kbd> a fecha, e um clique em outro lugar também.</li>
+  <li>Duas letras dizem pouco. Acrescente em <code>aria-label</code> a palavra que falta, mas mantenha as letras, para que o controle por voz encontre o botão.</li>
+  <li>Escreva o nome de cada idioma no próprio idioma, com <code>lang</code> e <code>hreflang</code>.</li>
+</ul>
