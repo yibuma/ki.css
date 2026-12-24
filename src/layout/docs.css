@@ -126,7 +126,10 @@
     display: none;
   }
 
-  /* In its column the menu shows without being open. The rest undoes what browsers give a popover. */
+  /*
+   * In its column the menu shows without being open. Chinese and Japanese break between any two characters, so without
+   * keep-all the column could shrink to one. The rest undoes what browsers give a popover.
+   */
   .kicss-docs > .kicss-docs-nav {
     display: block;
     position: sticky;
@@ -139,6 +142,13 @@
     padding: 0;
     overflow-y: auto;
     border: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* A long title still wraps, and does not take more from the text than this. */
+  .kicss-docs-nav > * {
+    max-inline-size: 24ch;
   }
 }
 

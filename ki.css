@@ -489,17 +489,18 @@ caption {
 }
 }
 @layer kicss.base {
+details {
+  padding-inline-start: 4ch;
+}
 summary {
   display: block;
+  margin-inline-start: -4ch;
   padding-inline-start: 4ch;
   text-indent: -4ch;
   cursor: pointer;
   &::-webkit-details-marker {
     display: none;
   }
-}
-details > :not(summary) {
-  margin-inline-start: 4ch;
 }
 }
 @layer kicss.base {
@@ -1022,6 +1023,11 @@ body > footer {
     padding: 0;
     overflow-y: auto;
     border: 0;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .kicss-docs-nav > * {
+    max-inline-size: 24ch;
   }
 }
 @media screen and (width >= 44rem) {

@@ -1,6 +1,12 @@
+/* The space is that of the details, so what is as wide as it can be, like a table or a field, ends where the text does. */
+details {
+  padding-inline-start: 4ch;
+}
+
 /* Wrapped lines of a summary hang under its text, clear of the [+]. */
 summary {
   display: block;
+  margin-inline-start: -4ch;
   padding-inline-start: 4ch;
   text-indent: -4ch;
   cursor: pointer;
@@ -8,8 +14,4 @@ summary {
   &::-webkit-details-marker {
     display: none;
   }
-}
-
-details > :not(summary) {
-  margin-inline-start: 4ch;
 }

@@ -109,6 +109,28 @@ test.each([
   expect(await shows()).toBe(true);
 });
 
+test("what is in a details ends where the text does", async () => {
+  await open("/");
+  await view.resize(360, 720);
+  const ends: number[] = await view.evaluate(`(() => {
+    const inside = ["<p>Text</p>", "<input>", "<textarea></textarea>", "<table><tr>" + "<td>A wide cell</td>".repeat(9) + "</tr></table>"];
+    document.body.innerHTML = "<main>" + inside.map((html) => "<details open><summary>More</summary>" + html + "</details>").join("") + "</main>";
+    const { right } = document.querySelector("main").getBoundingClientRect();
+    return [...document.querySelectorAll("details > :last-child")].map((element) => Math.round(element.getBoundingClientRect().right - right));
+  })()`);
+  expect(ends).toEqual([0, 0, 0, 0]);
+});
+
+test("a menu in Japanese keeps its words whole beside wide text", async () => {
+  await open("/ja/guide/start.html");
+  await view.resize(700, 720);
+  const lines: number[] = await view.evaluate(`(() => {
+    document.documentElement.style.setProperty("--kicss-measure", "100ch");
+    return [...document.querySelectorAll(".kicss-docs-nav a")].map((link) => new Set([...link.getClientRects()].map(({ top }) => top)).size);
+  })()`);
+  expect(Math.max(...lines)).toBe(1);
+});
+
 test("the text after every example stays on the line grid, in English and Chinese", async () => {
   // A picture has a height of its own, text in another language has taller lines, contents may have an even number of
   // links half a line apart, and a scrollbar takes 6px. Safari sizes the rows of a list box itself.
