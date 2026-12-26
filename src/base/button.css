@@ -82,16 +82,18 @@ input[type="file"]:focus-visible::file-selector-button {
 :is(button, [type="submit"], [type="button"], [type="reset"]):disabled,
 input[type="file"]:disabled::file-selector-button {
   --_kicss-edge: 1px;
-  border-color: var(--kicss-rule);
+  border-color: var(--_kicss-disabled, var(--kicss-rule));
 }
 
+/* A disabled one, of either kind, is a plain disabled key. */
 :is(button, [type="submit"], [type="button"], [type="reset"]) {
-  &[data-variant="primary"] {
+  /* With :enabled outside :where(), this would win over the border of a pressed key, above. */
+  &[data-variant="primary"]:where(:enabled) {
     font-weight: var(--kicss-font-weight-bold);
     border-color: currentColor;
   }
 
-  /* For an action that deletes something or cannot be undone. A disabled one is a plain disabled key. */
+  /* For an action that deletes something or cannot be undone. */
   &[data-variant="danger"]:enabled {
     color: var(--kicss-caution);
     border-color: currentColor;

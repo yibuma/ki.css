@@ -37,7 +37,7 @@ textarea {
   }
 
   &:disabled {
-    border-color: var(--kicss-rule);
+    border-color: var(--_kicss-disabled, var(--kicss-rule));
   }
 }
 
@@ -147,7 +147,7 @@ input:is([type="checkbox"], [type="radio"]) {
 
   &:disabled:not(li *) + label,
   label:has(> &:disabled):not(li *) {
-    color: var(--kicss-muted);
+    color: var(--_kicss-disabled, var(--kicss-muted));
 
     @media (forced-colors: active) {
       color: GrayText;
@@ -314,7 +314,7 @@ legend {
 /* An iPhone fades a disabled field to 40%, and Chrome a disabled select to 70%: too pale for gray text. */
 :is(input, select, textarea, button):disabled,
 input[type="file"]:disabled::file-selector-button {
-  color: var(--kicss-muted);
+  color: var(--_kicss-disabled, var(--kicss-muted));
   opacity: 1;
   cursor: not-allowed;
 }

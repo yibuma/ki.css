@@ -131,6 +131,25 @@ test("a menu in Japanese keeps its words whole beside wide text", async () => {
   expect(Math.max(...lines)).toBe(1);
 });
 
+test.each(["", "more"])("what is disabled looks different, and every disabled button the same, with data-contrast=\"%s\"", async (contrast) => {
+  await open("/");
+  const look = (html: string): Promise<{ color: string; border: string; weight: string }> => view.evaluate(`(() => {
+    document.documentElement.dataset.contrast = "${contrast}";
+    document.body.innerHTML = ${JSON.stringify(html)};
+    const { color, borderBlockEndColor: border, fontWeight: weight } = getComputedStyle(document.body.firstElementChild);
+    return { color, border, weight };
+  })()`);
+
+  for (const tag of ["input", "button"]) {
+    const enabled = await look(`<${tag}>`);
+    const disabled = await look(`<${tag} disabled>`);
+    expect(disabled.color, tag).not.toBe(enabled.color);
+    expect(disabled.border, tag).not.toBe(enabled.border);
+  }
+  const plain = await look("<button disabled>");
+  for (const variant of ["primary", "danger"]) expect(await look(`<button data-variant="${variant}" disabled>`), variant).toEqual(plain);
+});
+
 test("the text after every example stays on the line grid, in English and Chinese", async () => {
   // A picture has a height of its own, text in another language has taller lines, contents may have an even number of
   // links half a line apart, and a scrollbar takes 6px. Safari sizes the rows of a list box itself.

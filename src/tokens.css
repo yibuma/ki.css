@@ -49,13 +49,14 @@
   }
 }
 
-/* More contrast: pure black and white, and no grays for text or rules. */
+/* More contrast: pure black and white, and no grays for text or rules. Only what is disabled is gray, to tell it apart. */
 @media (prefers-contrast: more) {
   :root {
     --kicss-fg: light-dark(#000, #fff);
     --kicss-bg: light-dark(#fff, #000);
     --kicss-muted: var(--kicss-fg);
     --kicss-rule: var(--kicss-fg);
+    --_kicss-disabled: light-dark(#666, #999);
   }
 }
 
@@ -75,4 +76,5 @@
   --kicss-bg: light-dark(#fff, #000);
   --kicss-muted: var(--kicss-fg);
   --kicss-rule: var(--kicss-fg);
+  --_kicss-disabled: light-dark(#666, #999);
 }

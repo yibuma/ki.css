@@ -115,6 +115,7 @@ table {
     --kicss-bg: light-dark(#fff, #000);
     --kicss-muted: var(--kicss-fg);
     --kicss-rule: var(--kicss-fg);
+    --_kicss-disabled: light-dark(#666, #999);
   }
 }
 [data-theme="light"] {
@@ -130,6 +131,7 @@ table {
   --kicss-bg: light-dark(#fff, #000);
   --kicss-muted: var(--kicss-fg);
   --kicss-rule: var(--kicss-fg);
+  --_kicss-disabled: light-dark(#666, #999);
 }
 }
 @layer kicss.base {
@@ -569,10 +571,10 @@ input[type="file"]:focus-visible::file-selector-button {
 :is(button, [type="submit"], [type="button"], [type="reset"]):disabled,
 input[type="file"]:disabled::file-selector-button {
   --_kicss-edge: 1px;
-  border-color: var(--kicss-rule);
+  border-color: var(--_kicss-disabled, var(--kicss-rule));
 }
 :is(button, [type="submit"], [type="button"], [type="reset"]) {
-  &[data-variant="primary"] {
+  &[data-variant="primary"]:where(:enabled) {
     font-weight: var(--kicss-font-weight-bold);
     border-color: currentColor;
   }
@@ -614,7 +616,7 @@ textarea {
     border-style: solid;
   }
   &:disabled {
-    border-color: var(--kicss-rule);
+    border-color: var(--_kicss-disabled, var(--kicss-rule));
   }
 }
 input:is([type="date"], [type="time"], [type="datetime-local"], [type="month"], [type="week"]) {
@@ -692,7 +694,7 @@ input:is([type="checkbox"], [type="radio"]) {
   }
   &:disabled:not(li *) + label,
   label:has(> &:disabled):not(li *) {
-    color: var(--kicss-muted);
+    color: var(--_kicss-disabled, var(--kicss-muted));
     @media (forced-colors: active) {
       color: GrayText;
     }
@@ -810,7 +812,7 @@ legend {
 }
 :is(input, select, textarea, button):disabled,
 input[type="file"]:disabled::file-selector-button {
-  color: var(--kicss-muted);
+  color: var(--_kicss-disabled, var(--kicss-muted));
   opacity: 1;
   cursor: not-allowed;
 }
