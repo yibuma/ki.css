@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>Enlázalo tal cual y vuelve a copiarlo después de cada actualización. No dejes que Bun lo empaquete: las seis fuentes acabarían dentro de la hoja de estilos y la página seguiría en blanco hasta recibir 600 KB.</p>
+    <p>Enlázalo tal cual y vuelve a copiarlo después de cada actualización. No dejes que Bun lo empaquete: todas las fuentes acabarían dentro de la hoja de estilos y la página seguiría en blanco hasta recibir 500 KB.</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Archivos</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>Cada <code>href</code> debe apuntar al mismo archivo que usa la hoja de estilos.</li>
   <li>Cada visitante carga dos de los tres archivos: las páginas oscuras usan un grosor más fino. Si <code>html</code> tiene <code>data-theme</code>, deja solo la línea de ese tema y la de la negrita, sin <code>media</code>.</li>
-  <li>El texto en cursiva carga un archivo más, de 107 KB.</li>
+  <li>El texto en cursiva carga un archivo más, de 26 KB.</li>
+  <li>Los caracteres poco comunes, como la mayoría de los símbolos matemáticos, cargan otro, de hasta 60 KB.</li>
 </ul>
 
 <h2 id="language">Indica el idioma</h2>

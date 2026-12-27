@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>直接引入它，更新后再复制一次。不要让 Bun 打包它：六个字体会全部写进样式表，600 KB 加载完之前，页面一直是空白的。</p>
+    <p>直接引入它，更新后再复制一次。不要让 Bun 打包它：所有字体都会写进样式表，500 KB 加载完之前，页面一直是空白的。</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">文件</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>每个 <code>href</code> 指向的文件，必须和样式表用的是同一个。</li>
   <li>访客只会加载三个文件里的两个：深色页面用的字重更细。如果 <code>html</code> 上有 <code>data-theme</code>，就只留下这个主题和粗体的两行，并去掉 <code>media</code>。</li>
-  <li>有斜体文字时，会再加载一个 107 KB 的文件。</li>
+  <li>有斜体文字时，会再加载一个 26 KB 的文件。</li>
+  <li>有少见的字符时，比如大多数数学符号，还会加载一个最大 60 KB 的文件。</li>
 </ul>
 
 <h2 id="language">设置语言</h2>

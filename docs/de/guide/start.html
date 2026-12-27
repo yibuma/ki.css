@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>Binde es direkt ein und kopiere es nach jedem Update neu. Lass es nicht von Bun bündeln: Sonst landen alle sechs Schriften im Stylesheet, und die Seite bleibt leer, bis 600&nbsp;KB geladen sind.</p>
+    <p>Binde es direkt ein und kopiere es nach jedem Update neu. Lass es nicht von Bun bündeln: Sonst landen alle Schriften im Stylesheet, und die Seite bleibt leer, bis 500&nbsp;KB geladen sind.</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Dateien</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>Jedes <code>href</code> muss zu der Datei führen, die auch das Stylesheet lädt.</li>
   <li>Der Browser lädt nur zwei der drei Dateien: Dunkle Seiten nutzen einen leichteren Schnitt. Hat <code>html</code> ein <code>data-theme</code>, behalte nur die Zeile für dieses Theme und die für fetten Text, ohne <code>media</code>.</li>
-  <li>Kursiver Text lädt eine weitere Datei mit 107&nbsp;KB.</li>
+  <li>Kursiver Text lädt eine weitere Datei mit 26&nbsp;KB.</li>
+  <li>Seltene Zeichen, etwa die meisten mathematischen Symbole, laden noch eine mit bis zu 60&nbsp;KB.</li>
 </ul>
 
 <h2 id="language">Sprache festlegen</h2>

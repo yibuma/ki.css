@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>Ajoutez-le tel quel, et copiez-le de nouveau après chaque mise à jour. Ne laissez pas Bun le regrouper avec d’autres fichiers&nbsp;: les six polices finiraient dans la feuille de style, et la page resterait vide jusqu’à l’arrivée de 600&nbsp;ko.</p>
+    <p>Ajoutez-le tel quel, et copiez-le de nouveau après chaque mise à jour. Ne laissez pas Bun le regrouper avec d’autres fichiers&nbsp;: toutes les polices finiraient dans la feuille de style, et la page resterait vide jusqu’à l’arrivée de 500&nbsp;ko.</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Fichiers</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>Chaque <code>href</code> doit pointer vers le fichier qu’utilise la feuille de style.</li>
   <li>Le navigateur ne charge que deux des trois fichiers&nbsp;: les pages sombres utilisent une graisse plus fine. Si <code>html</code> porte <code>data-theme</code>, gardez seulement la ligne de ce thème et celle du gras, sans <code>media</code>.</li>
-  <li>Un texte en italique charge un fichier de plus, de 107&nbsp;ko.</li>
+  <li>Un texte en italique charge un fichier de plus, de 26&nbsp;ko.</li>
+  <li>Les caractères rares, comme la plupart des symboles mathématiques, en chargent un autre, de 60&nbsp;ko au maximum.</li>
 </ul>
 
 <h2 id="language">Indiquer la langue</h2>

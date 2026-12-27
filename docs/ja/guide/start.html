@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>そのまま読み込み、更新したらもう一度コピーします。Bun にはバンドルさせないでください。6 つのフォントがすべてスタイルシートに入り、600 KB を読み込み終わるまでページが真っ白になります。</p>
+    <p>そのまま読み込み、更新したらもう一度コピーします。Bun にはバンドルさせないでください。フォントがすべてスタイルシートに入り、500 KB を読み込み終わるまでページが真っ白になります。</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">ファイル</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>どの <code>href</code> も、スタイルシートが読み込むのと同じファイルを指すようにします。</li>
   <li>実際に読み込まれるのは、3 つのうち 2 つです。ダークモードでは、標準の代わりに少し細いフォントを使います。<code>html</code> に <code>data-theme</code> を付けるなら、そのテーマの行と太字の行だけを残し、<code>media</code> を消します。</li>
-  <li>斜体の文字があると、さらに 107 KB のファイルを 1 つ読み込みます。</li>
+  <li>斜体の文字があると、さらに 26 KB のファイルを 1 つ読み込みます。</li>
+  <li>数学記号の多くなど、あまり使わない文字があると、最大 60 KB のファイルも読み込みます。</li>
 </ul>
 
 <h2 id="language">言語の指定</h2>

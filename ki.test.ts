@@ -94,6 +94,17 @@ test("on a phone no page scrolls sideways, and the font loads", async () => {
   }
 }, 60_000);
 
+test("a page loads the second file of a font only when it has a rare character", async () => {
+  await open("/");
+  // How many font files are loaded once the page has only this text. In bold italics, because its own may have such a character.
+  const loaded = (text: string): Promise<number> => view.evaluate(`(document.body.innerHTML = "<b><i>${text}</i></b>", document.body.offsetWidth, document.fonts.ready)
+    .then(() => [...document.fonts].filter(({ status }) => status === "loaded").length)`);
+  const files = await loaded("a");
+  // ⇒ and ├ are in the ranges of both files.
+  expect(await loaded("a é ⇒ ├ ạ ※")).toBe(files);
+  expect(await loaded("a ∑")).toBe(files + 1);
+});
+
 test.each([
   ["a tab", "/guide/text.html", "label[for=quote-html]", "#quote-html + label + div"],
   ["the Markdown of a post", "/blog/markdown.html", "label[for=post-markdown]", "#post-markdown + label + div"],

@@ -1,10 +1,13 @@
-/*
- * Ioskeley Mono v2.2.0 by Ahmed Hatem, unmodified. The text is 350 in dark mode and 400 in light mode, and 700 is bold; a
- * page downloads only the faces it uses. The paths lead from ki.css, not from here.
- *
- * fallback waits 0.1s for the font, enough for a cached one, so a page does not redraw its text when it is loaded again.
- * font-size-adjust would also keep the lines of a first visit, but in Safari it shrinks emoji to less than half.
- */
+/* Made by fonts.ts: change it there. The paths lead from ki.css, not from here. */
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 350;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-SemiLight-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
+}
 
 @font-face {
   font-family: "Ioskeley Mono";
@@ -12,6 +15,16 @@
   font-weight: 350;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-SemiLight.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 350;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-SemiLightItalic-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
 }
 
 @font-face {
@@ -20,6 +33,16 @@
   font-weight: 350;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-SemiLightItalic.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-Regular-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
 }
 
 @font-face {
@@ -28,6 +51,16 @@
   font-weight: 400;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-Regular.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-Italic-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
 }
 
 @font-face {
@@ -36,6 +69,16 @@
   font-weight: 400;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-Italic.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-Bold-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
 }
 
 @font-face {
@@ -44,6 +87,16 @@
   font-weight: 700;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-Bold.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
+}
+
+@font-face {
+  font-family: "Ioskeley Mono";
+  font-style: italic;
+  font-weight: 700;
+  font-display: fallback;
+  src: url("fonts/ioskeley-mono/IoskeleyMono-BoldItalic-More.woff2") format("woff2");
+  unicode-range: U+256, U+26B-288, U+290, U+2AF-2B5, U+300-36F, U+1D6C-1D76, U+1D80-1D9A, U+1DA9-1DB5, U+1DBC, U+203C-2064, U+2070-2079, U+2080-2089, U+20A1-20BF, U+20D2-20D8, U+20EB, U+219A-225F, U+2266-22FF, U+2501-25FF, U+2948, U+2ADC, U+2AEE, U+2B30, U+2C62-2C64, U+A78E-A795, U+A7BA-A7C6, U+AB39, U+AB5E, U+AB66-AB68, U+E0B8-E0BE, U+F882-F883, U+F891-F892, U+10788-1078D, U+1079D-1079F, U+107A7-107AF, U+107B9, U+1DF05-1DF0A, U+1DF12-1DF1D;
 }
 
 @font-face {
@@ -52,4 +105,5 @@
   font-weight: 700;
   font-display: fallback;
   src: url("fonts/ioskeley-mono/IoskeleyMono-BoldItalic.woff2") format("woff2");
+  unicode-range: U+0-24F, U+1E00-1EFF, U+300-304, U+306-30C, U+30F, U+311, U+31B, U+323-328, U+32D-32E, U+330-331, U+342, U+2000-203B, U+20AC, U+2190-2199, U+21A9, U+21D2, U+2212, U+221E, U+2248, U+2260-2265, U+2500, U+2502, U+250C, U+2510, U+2514, U+2518, U+251C, U+2524, U+252C, U+2534, U+253C, U+25B3, U+25BC, U+25CB, U+FE00;
 }

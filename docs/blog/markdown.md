@@ -73,7 +73,7 @@ const row = (name, size) =>
   name.padEnd(12) + size.padStart(6);
 
 console.log(row("ki.css", "7 KB"));
-console.log(row("fonts", "193 KB"));
+console.log(row("fonts", "47 KB"));
 ```
 
 ## Tables

@@ -10,7 +10,7 @@
   <input type="radio" name="get" id="get-bun" checked><label for="get-bun">Bun</label>
   <div>
     <!-- as in English -->
-    <p>直接載入它，更新後再複製一次。不要讓 Bun 打包它：六個字型會全部寫進樣式表，600 KB 載入完之前，頁面會一直空白。</p>
+    <p>直接載入它，更新後再複製一次。不要讓 Bun 打包它：所有字型都會寫進樣式表，500 KB 載入完之前，頁面會一直空白。</p>
     <!-- as in English -->
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">檔案</label>
@@ -44,7 +44,8 @@
 <ul>
   <li>每個 <code>href</code> 指向的檔案，都必須和樣式表用的相同。</li>
   <li>訪客只會載入三個檔案中的兩個：深色頁面用的字重比較細。如果 <code>html</code> 上有 <code>data-theme</code>，就只留下這個主題和粗體的兩行，並拿掉 <code>media</code>。</li>
-  <li>有斜體文字時，會再載入一個 107 KB 的檔案。</li>
+  <li>有斜體文字時，會再載入一個 26 KB 的檔案。</li>
+  <li>有少見的字元時，例如大多數的數學符號，還會載入一個最大 60 KB 的檔案。</li>
 </ul>
 
 <h2 id="language">設定語言</h2>

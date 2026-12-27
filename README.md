@@ -22,7 +22,7 @@ bun add github:yibuma/ki.css#v0.1.0
 cp -r node_modules/ki.css/{ki.css,fonts} public/
 ```
 
-Link it as it is, and copy it again after an update. Do not let Bun bundle it: all six fonts would go into the stylesheet, and the page would stay empty until 600 KB are there.
+Link it as it is, and copy it again after an update. Do not let Bun bundle it: all the fonts would go into the stylesheet, and the page would stay empty until 500 KB are there.
 
 Or download it [from GitHub](https://github.com/yibuma/ki.css/tags), and copy `ki.css` and `fonts/` into your site, side by side.
 
@@ -77,6 +77,7 @@ bun test      # links, translations, Reference, the line grid, phone width, and 
 ```
 
 - `src/` is the source. Both commands join it into `ki.css`, which is committed because people install straight from GitHub.
+- `fonts.ts` makes `fonts/` and `src/fonts.css` from a release of the font. It cuts each font in two, so that most pages load only the common characters. How to cut it is a first choice: the file says how to change it.
 - `docs/` has the text of each page, and `build.ts` puts the rest around it. A post is a Markdown file in `docs/blog/`, and the list of posts comes from their titles and dates. `<!-- example: name -->` shows an example from `examples/`, with its code. The tables of tokens in Reference get their values from `src/tokens.css`.
 - `docs/de/` and so on are translations, line by line. `<!-- as in English -->` stands for the next block of code, demo or list in columns of the English page. A new post can be in English first.
 
@@ -84,7 +85,7 @@ People install a tag, so a change reaches them with the next release. To make on
 
 ## Credits
 
-The font is [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) v2.2.0 by Ahmed Hatem, unmodified, in `fonts/ioskeley-mono/` with its license.
+The font is [Ioskeley Mono](https://github.com/ahatem/IoskeleyMono) by Ahmed Hatem, cut into smaller files without ligatures, in `fonts/ioskeley-mono/` with its license.
 
 The design takes cues from the website of [Commit Mono](https://commitmono.com).
 

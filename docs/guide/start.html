@@ -11,7 +11,7 @@
   <div>
     <pre data-language="sh" tabindex="0"><code>bun add github:yibuma/ki.css#v0.1.0
 cp -r node_modules/ki.css/{ki.css,fonts} public/</code></pre>
-    <p>Link it as it is, and copy it again after an update. Do not let Bun bundle it: all six fonts would go into the stylesheet, and the page would stay empty until 600 KB are there.</p>
+    <p>Link it as it is, and copy it again after an update. Do not let Bun bundle it: all the fonts would go into the stylesheet, and the page would stay empty until 500 KB are there.</p>
     <pre data-language="html" tabindex="0"><code>&lt;link rel="stylesheet" href="ki.css"&gt;</code></pre>
   </div>
   <input type="radio" name="get" id="get-files"><label for="get-files">Files</label>
@@ -71,7 +71,8 @@ cp -r node_modules/ki.css/{ki.css,fonts} public/</code></pre>
 <ul>
   <li>Each <code>href</code> must lead to the same file as the stylesheet does.</li>
   <li>A visitor loads two of the three: dark pages use a lighter weight. If <code>html</code> has <code>data-theme</code>, keep only the line for that theme and the one for bold, without <code>media</code>.</li>
-  <li>Text in italics loads one more file, of 107 KB.</li>
+  <li>Text in italics loads one more file, of 26 KB.</li>
+  <li>Rare characters, such as most mathematical symbols, load another, of up to 60 KB.</li>
 </ul>
 
 <h2 id="language">Set the language</h2>
