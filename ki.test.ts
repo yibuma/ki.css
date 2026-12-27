@@ -132,6 +132,27 @@ test("what is in a details ends where the text does", async () => {
   expect(ends).toEqual([0, 0, 0, 0]);
 });
 
+test("on a phone a wide formula scrolls, a video keeps its ratio, and focus shows on a linked picture", async () => {
+  await open("/");
+  await view.resize(360, 720);
+  const found = await view.evaluate(`(() => {
+    const math = '<math display="block"><mrow>' + "<mi>abc</mi><mo>+</mo>".repeat(30) + "</mrow></math>";
+    // As KaTeX writes it: in MathML alone, and in its default, where the text beside the MathML is what shows.
+    const katex = '<span class="katex">' + math + "</span>";
+    const both = '<span class="katex-display" style="display: block; white-space: nowrap">' + "abc+".repeat(60) + "</span>";
+    document.body.innerHTML = "<p>" + [math, katex, both].join("</p><p>") + '</p><iframe width="560" height="315"></iframe><a href="/"><img alt="A picture"></a>';
+    document.querySelector("a").focus({ focusVisible: true });
+    const { width, height } = document.querySelector("iframe").getBoundingClientRect();
+    return {
+      sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      scrolls: [...document.querySelectorAll("p:has(math), .katex-display")].map((element) => element.scrollWidth > element.clientWidth),
+      ratio: (width / height).toFixed(2),
+      outline: getComputedStyle(document.querySelector("img")).outlineStyle,
+    };
+  })()`);
+  expect(found).toEqual({ sideways: false, scrolls: [true, true, true], ratio: "1.78", outline: "solid" });
+});
+
 test("a menu in Japanese keeps its words whole beside wide text", async () => {
   await open("/ja/guide/start.html");
   await view.resize(700, 720);

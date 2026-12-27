@@ -139,10 +139,18 @@ a {
     text-decoration-color: currentColor;
   }
 
-  /* Links around images have no underline to thicken, so they get an outline. */
-  &:has(img, svg, video):focus-visible {
+  /*
+   * Links around images have no underline to thicken, so they get an outline. An img is a block, and Chrome draws no
+   * outline for a link around a block, so there the image itself has it.
+   */
+  &:has(svg):focus-visible,
+  &:focus-visible :is(img, video) {
     outline: 1px solid;
     outline-offset: 2px;
+  }
+
+  &:has(img, video):focus-visible {
+    outline: none;
   }
 }
 
@@ -244,4 +252,9 @@ hr {
 figcaption {
   margin-block-start: 0.5rlh;
   color: var(--kicss-muted);
+}
+
+/* A formula wider than the column scrolls. What is around it does that, as math itself cannot in Safari. */
+:is(p:has(math[display="block"]), .katex-display) {
+  overflow: auto hidden;
 }

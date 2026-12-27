@@ -61,7 +61,7 @@ pre:focus-visible::after {
  * A scrollbar of our own stays visible where macOS would hide it: a 2px line at the outer edge of 6px, and all 6px under
  * the pointer. Firefox cannot draw that, so it gets a thin gray one.
  */
-:is(pre, table, .kicss-tabs > ul, dialog > :is(form, div)) {
+:is(pre, table, p:has(math[display="block"]), .katex-display, .kicss-tabs > ul, dialog > :is(form, div)) {
   &::-webkit-scrollbar {
     inline-size: 6px;
     block-size: 6px;
